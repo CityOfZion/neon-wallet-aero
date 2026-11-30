@@ -400,7 +400,10 @@
     "amount": "Betrag",
     "swapTo": "Tauschen nach",
     "receivingAddress": "Empfangsadresse",
-    "confirmButtonLabel": "Swap bestätigen"
+    "confirmButtonLabel": "Swap bestätigen",
+    "errors": {
+      "executionFailed": "Der Swap konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support, wenn das Problem weiterhin besteht."
+    }
   },
   "networkSelection": {
     "title": "Netzwerk",

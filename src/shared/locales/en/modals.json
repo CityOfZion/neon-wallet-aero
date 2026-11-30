@@ -400,7 +400,10 @@
     "amount": "Amount",
     "swapTo": "Swap to",
     "receivingAddress": "Receiving address",
-    "confirmButtonLabel": "Confirm swap"
+    "confirmButtonLabel": "Confirm swap",
+    "errors": {
+      "executionFailed": "The swap could not be completed. Please try again or contact support if the problem persists."
+    }
   },
   "networkSelection": {
     "title": "Network",

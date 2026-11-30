@@ -116,7 +116,7 @@ export const SwapPage = () => {
       .with('AMOUNT_EXCEEDS_BALANCE', () => t('form.errors.insufficientFunds'))
       .with('FEE_EXCEEDS_BALANCE', 'FEE_CALCULATION_FAILED', () => t('form.errors.insufficientFundsFee'))
       .with('NO_QUOTES_AVAILABLE', () => t('form.errors.noQuotesAvailable'))
-      .otherwise(() => error.message)
+      .otherwise(() => t('form.errors.generic'))
   }
 
   const isLoadingOrValidating = Object.values(state).some(
