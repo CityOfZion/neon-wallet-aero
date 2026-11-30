@@ -434,7 +434,8 @@
         "insufficientFunds": "余额不足",
         "insufficientFundsFee": "余额不足以支付手续费",
         "amountZero": "数量必须大于零",
-        "noQuotesAvailable": "此兑换没有可用报价，请尝试其他数量或代币"
+        "noQuotesAvailable": "此兑换没有可用报价，请尝试其他数量或代币",
+        "generic": "无法准备此兑换。请尝试增加金额、选择其他代币，或稍后重试"
       },
       "hints": {
         "enterValidAddress": "请输入有效地址"

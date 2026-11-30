@@ -439,7 +439,8 @@
         "insufficientFunds": "You don't have enough balance",
         "insufficientFundsFee": "You don't have enough balance to pay the fee",
         "amountZero": "Amount must be greater than zero",
-        "noQuotesAvailable": "No quotes available for this swap, try a different amount or token"
+        "noQuotesAvailable": "No quotes available for this swap, try a different amount or token",
+        "generic": "Unable to prepare this swap. Try increasing the amount, choosing a different token, or try again later"
       },
       "hints": {
         "enterValidAddress": "Enter a valid address"

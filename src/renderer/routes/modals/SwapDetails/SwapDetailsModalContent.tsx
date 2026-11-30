@@ -14,7 +14,7 @@ import { Tooltip } from '@renderer/components/Tooltip'
 
 import { useContactByAddressSelector } from '@renderer/hooks/useContactSelector'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
-import { PENDING_SWAP_STATUSES } from '@renderer/hooks/useSwapOrder'
+import type { TSwapOrderResult } from '@renderer/hooks/useSwapOrder'
 
 import MdRefresh from '@renderer/assets/images/md-refresh.svg?react'
 import TbCircleX from '@renderer/assets/images/tb-circle-x.svg?react'
@@ -36,7 +36,7 @@ const STEPS_BY_STATUS: Record<TSwapResult['status'], number> = {
 
 type TProps = {
   orderId: string
-  swapResult: TSwapResult
+  swapResult: TSwapOrderResult
 }
 
 export const SwapDetailsModalContent = ({ orderId, swapResult }: TProps) => {
@@ -64,6 +64,10 @@ export const SwapDetailsModalContent = ({ orderId, swapResult }: TProps) => {
         )}
       </div>
 
+      {swapResult.executionError && (
+        <p className="text-pink mb-6 w-full text-center text-sm">{swapResult.executionError}</p>
+      )}
+
       <Accordion.Root type="multiple" className="mb-6 w-full" defaultChecked>
         <Accordion.Item value="details">
           <Details.Root className="py-4">
@@ -77,8 +81,7 @@ export const SwapDetailsModalContent = ({ orderId, swapResult }: TProps) => {
                 steps={t('statusPanelSteps', { returnObjects: true })}
                 currentStep={STEPS_BY_STATUS[swapResult.status]}
                 currentState={
-                  ['failed', 'refunded'].includes(swapResult.status) ||
-                  (!PENDING_SWAP_STATUSES.includes(swapResult.status) && !swapResult.txIdFrom)
+                  ['failed', 'refunded'].includes(swapResult.status) || !!swapResult.executionError
                     ? 'error'
                     : 'success'
                 }

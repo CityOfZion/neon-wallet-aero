@@ -434,7 +434,8 @@
         "insufficientFunds": "Você não tem saldo suficiente",
         "insufficientFundsFee": "Você não tem saldo suficiente para pagar a taxa",
         "amountZero": "A quantidade deve ser maior que zero",
-        "noQuotesAvailable": "Nenhuma cotação disponível para este swap, tente uma quantidade ou token diferente"
+        "noQuotesAvailable": "Nenhuma cotação disponível para este swap, tente uma quantidade ou token diferente",
+        "generic": "Não foi possível preparar este swap. Tente aumentar a quantidade, escolher outro token ou tente novamente mais tarde"
       },
       "hints": {
         "enterValidAddress": "Digite um endereço válido"

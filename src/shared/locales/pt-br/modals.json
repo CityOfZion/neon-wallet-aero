@@ -400,7 +400,10 @@
     "amount": "Quantidade",
     "swapTo": "Trocar para",
     "receivingAddress": "Endereço de recebimento",
-    "confirmButtonLabel": "Confirmar troca"
+    "confirmButtonLabel": "Confirmar troca",
+    "errors": {
+      "executionFailed": "Não foi possível concluir o swap. Tente novamente ou entre em contato com o suporte se o problema persistir."
+    }
   },
   "networkSelection": {
     "title": "Rede",

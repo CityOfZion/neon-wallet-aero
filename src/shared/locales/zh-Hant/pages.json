@@ -434,7 +434,8 @@
         "insufficientFunds": "餘額不足",
         "insufficientFundsFee": "餘額不足以支付手續費",
         "amountZero": "金額必須大於零",
-        "noQuotesAvailable": "此兌換沒有可用報價，請嘗試其他金額或代幣"
+        "noQuotesAvailable": "此兌換沒有可用報價，請嘗試其他金額或代幣",
+        "generic": "無法準備此兌換。請嘗試增加金額、選擇其他代幣，或稍後再試"
       },
       "hints": {
         "enterValidAddress": "輸入有效地址"

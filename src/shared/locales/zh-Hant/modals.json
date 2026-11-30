@@ -400,7 +400,10 @@
     "amount": "金額",
     "swapTo": "交換至",
     "receivingAddress": "接收地址",
-    "confirmButtonLabel": "確認交換"
+    "confirmButtonLabel": "確認交換",
+    "errors": {
+      "executionFailed": "無法完成兌換。請重試，若問題持續發生，請聯絡支援團隊。"
+    }
   },
   "networkSelection": {
     "title": "網路",

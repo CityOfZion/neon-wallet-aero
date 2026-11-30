@@ -15,6 +15,7 @@ import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
 import { useConfirmAction } from '@renderer/hooks/useConfirmAction'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
+import { setSwapOrderExecutionError } from '@renderer/hooks/useSwapOrder'
 import { useWalletByIdSelector } from '@renderer/hooks/useWalletSelector'
 
 import { BottomModalLayout } from '@renderer/layouts/BottomModalLayout'
@@ -55,18 +56,19 @@ export const SwapConfirmationModal = () => {
 
       const { swapId: orderId } = await swapOrchestrator.createOrder()
 
+      const handleExecuteOrderError = (error: unknown) => {
+        LoggerHelper.sentry(error, { where: 'SwapConfirmation', operation: 'executeOrder' })
+        setSwapOrderExecutionError(orderId, AppError.wrap(error).message)
+      }
+
+      // Not awaited, as executing can take a while (e.g. waiting for an approval to be confirmed) and the order can be tracked by its ID
       swapOrchestrator
         .executeOrder()
         .then(swapResult => {
-          if (swapResult.status !== 'failed') return
-
-          LoggerHelper.sentry(new Error(swapResult.log), { where: 'SwapConfirmation', operation: 'executeOrder' })
-          ToastHelper.error({ message: AppError.wrap(new Error(swapResult.log)).message })
+          // The orchestrator catches execution errors and returns them as a failed result
+          if (swapResult.status === 'failed') throw new AppError(t('errors.executionFailed'))
         })
-        .catch(error => {
-          LoggerHelper.sentry(error, { where: 'SwapConfirmation', operation: 'executeOrder' })
-          ToastHelper.error({ message: AppError.wrap(error).message })
-        })
+        .catch(handleExecuteOrderError)
 
       modalNavigate('swap-details', { state: { orderId }, replace: true })
 

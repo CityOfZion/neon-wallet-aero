@@ -400,7 +400,10 @@
     "amount": "金额",
     "swapTo": "交换至",
     "receivingAddress": "接收地址",
-    "confirmButtonLabel": "确认交换"
+    "confirmButtonLabel": "确认交换",
+    "errors": {
+      "executionFailed": "无法完成兑换。请重试，如问题仍然存在，请联系支持团队。"
+    }
   },
   "networkSelection": {
     "title": "网络",

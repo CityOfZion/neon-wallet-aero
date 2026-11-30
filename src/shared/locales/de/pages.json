@@ -440,7 +440,8 @@
         "insufficientFunds": "Sie haben nicht genügend Guthaben",
         "insufficientFundsFee": "Sie haben nicht genügend Guthaben, um die Gebühr zu bezahlen",
         "amountZero": "Betrag muss größer als null sein",
-        "noQuotesAvailable": "Keine Angebote für diesen Swap verfügbar, versuchen Sie einen anderen Betrag oder Token"
+        "noQuotesAvailable": "Keine Angebote für diesen Swap verfügbar, versuchen Sie einen anderen Betrag oder Token",
+        "generic": "Dieser Swap kann nicht vorbereitet werden. Versuchen Sie, den Betrag zu erhöhen, einen anderen Token zu wählen, oder versuchen Sie es später erneut"
       },
       "hints": {
         "enterValidAddress": "Geben Sie eine gültige Adresse ein"
