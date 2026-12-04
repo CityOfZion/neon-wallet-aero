@@ -20,7 +20,7 @@ npm run create-release            # From dev: open PR `<version>-rc` → main (r
 
 CircleCI (`.circleci/config.yml`) runs lint + typecheck on every commit and builds only on tags, never on branch pushes. The `v<version>-rc` tag pushed by `create-release:candidate` builds the zip for QA (stored as a build artifact). The `v<version>` tag pushed by `create-release` builds the production zip and creates a **draft** GitHub release (published manually), with a description holding the zip SHA256 checksum and the version's entry from the English changelog `src/shared/locales/en/changelog.json` (written by `scripts/generate-release-notes.ts`). Re-running `create-release` moves the tag and recreates the draft; published releases are never touched. `create-release:candidate` prompts for the English entry and runs `npm run translate` to fill the other locales' `changelog.json`. Env vars (`.env` keys + `GITHUB_TOKEN`) come from CircleCI project settings.
 
-Node/npm versions are enforced (`engines` in `package.json` + `engine-strict` in `.npmrc`): run `nvm use` (Node 22.14, npm 10, same as the CircleCI image) before `npm install`. A lockfile written by npm 11 drops optional peer entries and makes `npm ci` fail in CI.
+Node/npm versions are enforced (`engines` in `package.json` + `engine-strict` in `.npmrc`): run `nvm use` (Node 26.14, npm 11, same as the CircleCI image) before `npm install`. A lockfile written by a different npm major can make `npm ci` fail in CI (npm 10 and 11 resolve optional peer dependencies differently).
 
 There is no test framework configured. Pre-commit hooks (Husky + lint-staged) run lint and typecheck on staged `.ts`/`.tsx` files.
 
