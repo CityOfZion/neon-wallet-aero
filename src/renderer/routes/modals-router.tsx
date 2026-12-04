@@ -31,8 +31,11 @@ const ImportAccountsSelectionModal = lazy(() => import('./modals/ImportAccountsS
 const MenuModal = lazy(() => import('./modals/Menu'))
 const MigrateFromNeon2Step3Modal = lazy(() => import('./modals/MigrateFromNeon2Step3'))
 const MigrateFromNeon2Step4Modal = lazy(() => import('./modals/MigrateFromNeon2Step4'))
+const Nep6BackupImportStep3Modal = lazy(() => import('./modals/Nep6BackupImportStep3'))
+const Nep6BackupImportStep4Modal = lazy(() => import('./modals/Nep6BackupImportStep4'))
 const NetworkUrlSelectionModal = lazy(() => import('./modals/NetworkUrlSelection'))
 const NetworkSelectionModal = lazy(() => import('./modals/NetworkSelection'))
+const SaveCustomNetworkModal = lazy(() => import('./modals/SaveCustomNetwork'))
 const SaveContactModal = lazy(() => import('./modals/SaveContact'))
 const SearchModal = lazy(() => import('./modals/Search'))
 const SuccessModal = lazy(() => import('./modals/Success'))
@@ -62,7 +65,6 @@ const AccountSelectionByBlockchainModal = lazy(() => import('./modals/AccountSel
 const ConfirmActionBottomModal = lazy(() => import('./modals/ConfirmAction/ConfirmActionBottom'))
 const ConfirmActionSideModal = lazy(() => import('./modals/ConfirmAction/ConfirmActionSide'))
 const HideFraudulentTokenModal = lazy(() => import('./modals/HideFraudulentToken'))
-const SupportTicketModal = lazy(() => import('./modals/SupportTicket'))
 const ExportTransactionsModal = lazy(() => import('./modals/ExportTransactions'))
 const SurveyModal = lazy(() => import('./modals/Survey'))
 const StellarPersistTrustlineModal = lazy(() => import('./modals/StellarPersistTrustline'))
@@ -92,6 +94,8 @@ export const modalsRouter: TRoute[] = [
   { name: 'export-key', type: 'bottom', element: ExportKeyModal },
   { name: 'migrate-from-neon2-3', type: 'bottom', element: MigrateFromNeon2Step3Modal },
   { name: 'migrate-from-neon2-4', type: 'bottom', element: MigrateFromNeon2Step4Modal },
+  { name: 'nep6-backup-import-step-3', type: 'bottom', element: Nep6BackupImportStep3Modal },
+  { name: 'nep6-backup-import-step-4', type: 'bottom', element: Nep6BackupImportStep4Modal },
   { name: 'success', type: 'bottom', element: SuccessModal },
   { name: 'error', type: 'bottom', element: ErrorModal },
   { name: 'contact-details', type: 'bottom', element: ContactDetailsModal },
@@ -111,6 +115,7 @@ export const modalsRouter: TRoute[] = [
   { name: 'swap-confirmation', type: 'bottom', element: SwapConfirmationModal },
   { name: 'network-selection', type: 'bottom', element: NetworkSelectionModal },
   { name: 'network-url-selection', type: 'bottom', element: NetworkUrlSelectionModal },
+  { name: 'save-custom-network', type: 'bottom', element: SaveCustomNetworkModal },
   { name: 'account-receive-selection', type: 'bottom', element: AccountReceiveSelectionModal },
   { name: 'neo3-neox-bridge-info', type: 'bottom', element: Neo3NeoXBridgeInfoModal },
   { name: 'neo3-neox-bridge-confirmation', type: 'bottom', element: Neo3NeoXBridgeConfirmationModal },
@@ -127,7 +132,6 @@ export const modalsRouter: TRoute[] = [
   { name: 'neo3-vote-success', type: 'bottom', element: Neo3VoteSuccessModal },
   { name: 'search', type: 'bottom', element: SearchModal },
   { name: 'hide-fraudulent-token', type: 'bottom', element: HideFraudulentTokenModal },
-  { name: 'support-ticket', type: 'bottom', element: SupportTicketModal },
   { name: 'export-transactions', type: 'bottom', element: ExportTransactionsModal },
   { name: 'survey', type: 'bottom', element: SurveyModal },
   { name: 'stellar-persist-trustline', type: 'bottom', element: StellarPersistTrustlineModal },

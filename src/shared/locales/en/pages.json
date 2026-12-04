@@ -9,6 +9,10 @@
       "requestingPermission": "Waiting hardware device confirmation…"
     },
     "accountTasksManagerSetup": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "BNeo is shutting down on August 1st, 2026. GAS distribution has already stopped. Swap your BNeo now to avoid losing access to your funds.",
+        "title": "BNeo is shutting down!"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationTitle": "\"{{ value }}\" is a fraudulent token!",
         "notificationDescription": "We've identified \"{{ value }}\" that has been flagged as fraudulent token by the community, we suggest hiding it and avoiding any other kind of interaction with it."
@@ -58,9 +62,9 @@
   },
   "login": {
     "title": "Welcome to",
-    "neonAccountTabLabel": "Neon Account",
-    "hardwareWalletTabLabel": "Hardware Wallet",
-    "addressOrKeyTabLabel": "Address or Key"
+    "neonAccountTabLabel": "Neon account",
+    "hardwareWalletTabLabel": "Hardware wallet",
+    "addressOrKeyTabLabel": "Address or key"
   },
   "loginNeonAccountPassword": {
     "description": "Login to your wallet",
@@ -75,8 +79,14 @@
   "loginKey": {
     "description": "Enter an address, key or mnemonic words:",
     "inputPlaceholder": "Enter an address, key or mnemonic…",
+    "inputLabel": "Address, key or mnemonic",
     "buttonContinueLabel": "Continue",
-    "shouldConfirmActionKeyCheckboxLabel": "Ask to confirm actions"
+    "shouldConfirmActionKeyCheckboxLabel": "Ask to confirm actions",
+    "encryptedKey": {
+      "title": "Import encrypted key",
+      "blockchainSelectionDescription": "Select the desired blockchain for your encrypted key:",
+      "decryptKeyDescription": "Enter the password for your encrypted key:"
+    }
   },
   "loginHardware": {
     "title": "Connect your hardware wallet",
@@ -145,8 +155,9 @@
     "errors": {
       "passwordsDoNotMatch": "Passwords do not match"
     },
-    "blockchainSelectionModalDescription": "Select the blockchains which you want to create an account for",
-    "blockchainSelectionModalTitle": "Select blockchains"
+    "blockchainSelectionModalDescription": "Select the blockchains which you want to create an account for:",
+    "blockchainSelectionModalTitle": "Select blockchains",
+    "createNewWalletButtonLabel": "Create new wallet"
   },
   "onboardingLoginNewWalletStep3": {
     "description": "Your wallet is now created!",
@@ -166,13 +177,12 @@
       "inputPlaceholder": "Enter an address, key or mnemonic…",
       "importEncryptedDescription": "Select the desired blockchain for your new account",
       "importEncryptedTitle": "Import a wallet",
-      "importEncryptedSubtitle": "Your encrypted key has been recognised, please complete the below fields to continue.",
+      "importEncryptedSubtitle": "Your encrypted key has been recognised, please select your account's blockchain and enter your password to continue",
       "invalidAddress": "Invalid address",
       "unexpectedError": "Unexpected error",
       "locateFileButtonLabel": "Locate file…",
       "neon2Warning": "This file is created during the migration process in your Neon 2 wallet. Start the process in Neon 2 to create the file.",
-      "importSuccess": "Compatible file identified!",
-      "importError": "Compatible file not recognised"
+      "fileSelected": "File selected"
     },
     "step4": {
       "title": "Please be patient, we are now setting up your wallet"
@@ -186,8 +196,8 @@
   },
   "help": {
     "title": "Help",
-    "chatWithUsItemLabel": "Chat with us",
-    "openSupportTicketItemLabel": "Open support ticket"
+    "liveSupportItemLabel": "Live support",
+    "discordItemLabel": "Join our Discord"
   },
   "import": {
     "title": "Import",
@@ -223,15 +233,15 @@
     },
     "settingsRestoreWallet": {
       "title": "Restore",
-      "description": "In the event that you lose access to you wallet, you can import it from a local backup file. Simply locate your local backup file and enter the password you used when you created the backup file and your access will be restored.",
+      "description": "Whether you've lost access to your wallet or simply want to open one from a backup, you can import it from a local backup file — including Neon and NEP-6 backups. Just locate the file and enter the password you set when creating it.",
       "saveBackupLabel": "Locate your backup file",
       "browse": "Browse…",
       "backup": "Import backup",
       "compatibleFile": "Compatible file identified!",
-      "nameExtension": "NEON Backup Files"
+      "nameExtension": "Neon backup files"
     },
     "confirmPasswordRecover": {
-      "title": "Import NEON Backup",
+      "title": "Import Neon Backup",
       "description": "In order to import your backup file, please provide the password you used to create the backup:",
       "subtitle": "Backup Password",
       "passwordInputLabel": "Provide your backup password",
@@ -242,27 +252,27 @@
       "returnToSettings": "Return to settings"
     },
     "migrateFromNeon2": {
-      "title": "Migrate from NEON 2.0",
-      "subtitleWhy": "Why migrate to NEON 3?",
-      "descriptionWhy": "Migrating your NEON 2 wallet will give you access to a broader range of supported assets, and a sleeker, improved user experience that will make the management of your assets a breeze!",
+      "title": "Migrate from Neon 2",
+      "subtitleWhy": "Why migrate to Neon?",
+      "descriptionWhy": "Migrating your Neon 2 wallet will give you access to a broader range of supported assets, and a sleeker, improved user experience that will make the management of your assets a breeze!",
       "subtitleHow": "How do I migrate from Neon 2?",
-      "importButtonLabel": "Import your NEON 2 wallet",
+      "importButtonLabel": "Import your Neon 2 wallet",
       "migrateSteps": {
         "inNeon2": {
-          "label": "In NEON 2",
-          "step1": "Export your NEON 2 wallet"
+          "label": "In Neon 2",
+          "step1": "Export your Neon 2 wallet"
         },
-        "inNeon3": {
-          "label": "In NEON 3",
-          "step2": "Import your NEON 2 accounts",
+        "inNeon": {
+          "label": "In Neon",
+          "step2": "Import your Neon 2 accounts",
           "step3": "Choose the accounts to migrate",
           "step4": "Enter your account passwords"
         }
       },
       "step2": {
-        "title": "Import your NEON 2 accounts",
-        "description": "In order to complete the NEON 2 migration process, please locate your NEON 2 wallet migration file:",
-        "inputLabel": "Locate your NEON 2 migration file",
+        "title": "Import your Neon 2 accounts",
+        "description": "In order to complete the Neon 2 migration process, please locate your Neon 2 wallet migration file:",
+        "inputLabel": "Locate your Neon 2 migration file",
         "buttonBrowseLabel": "Browse…",
         "buttonImportLabel": "Import",
         "buttonPlaceholder": "Browse files…",
@@ -292,9 +302,9 @@
     "title": "Change Password",
     "step1": {
       "subtitle": "If you’d like to create a new password, simply change it here and confirm the change with your current password!",
-      "titleInput1": "New password",
+      "inputNewPasswordLabel": "New password",
       "inputNewPasswordPlaceholder": "Enter a new password…",
-      "titleInput2": "Current Neon password",
+      "inputCurrentPasswordLabel": "Current password",
       "inputCurrentPasswordPlaceholder": "Enter your current password…",
       "generatePassword": "Generate password",
       "buttonContinue": "Continue",
@@ -307,7 +317,7 @@
       "error": "There was a problem on saving changes"
     },
     "step3": {
-      "subtitle": "Your NEON 3 password has been successfully changed!",
+      "subtitle": "Your Neon password has been successfully changed!",
       "buttonLabel": "Return to settings"
     }
   },
@@ -319,6 +329,7 @@
       "step1": {
         "description": "In order to create your backup file, please provide your Neon password below:",
         "passwordInputLabel": "Current Neon password",
+        "passwordInputPlaceholder": "Enter your current password…",
         "backup": "Backup",
         "warning": "You’ll need this password to restore your wallet. <1>Please keep it safe!</1>",
         "error": {
@@ -341,7 +352,7 @@
     "sendRecipient": {
       "title": "Recipient {{order}}",
       "addressPlaceholder": "Enter recipient…",
-      "myAccountButtonLabel": "My account",
+      "myAccountsButtonLabel": "My accounts",
       "tokenToReceiveLabel": "Token to receive",
       "receivingAddressLabel": "Receiving address",
       "amountLabel": "Amount",
@@ -352,7 +363,9 @@
       }
     },
     "sendTip": {
-      "supportLabel": "I want to support COZ with a tip of",
+      "customAmountLabel": "Amount",
+      "supportLabel": "I want to support COZ with a {{percentage}}% tip of",
+      "supportCustomAmountLabel": "I want to support COZ with a tip of",
       "optionalLabel": "*Optional"
     },
     "sendSuccess": {
@@ -376,8 +389,9 @@
       "amountIsLessOrEqualZero": "The amount is less than or equal to zero",
       "hardwareWalletShouldBeValid": "To proceed with this operation, please make sure your hardware wallet is unlocked",
       "noTokenToTip": "No token to pay the tip",
-      "noAmountToTip": "No enough amount to pay the tip",
-      "noFiatPriceToTip": "Fiat price not found to the tip"
+      "noAmountToTip": "Insufficient balance to pay the tip",
+      "noFiatPriceToTip": "Fiat price not found to the tip",
+      "memoRequired": "The recipient requires a memo, please fill in the memo field and try again"
     }
   },
   "contacts": {
@@ -405,7 +419,6 @@
       "tokenToReceiveTitle": "Receive this",
       "receiveHere": "Receive here",
       "addressToReceivePlaceholder": "Enter address…",
-      "myAccountButtonLabel": "My account",
       "extraIdToReceive": "Destination tag/memo",
       "extraIdToReceivePlaceholder": "Enter tag/memo…",
       "openSwapAboutExtraIdToReceiveModal": "Open destination tag/memo about modal",
@@ -414,13 +427,20 @@
       "submitLabel": "Swap now",
       "max": "Max",
       "receiverAddressPlaceholder": "Select…",
+      "stellarTrustlineWarnings": {
+        "source": "To swap {{token}} on Stellar, the source account must have an active trustline for this token. Otherwise the swap will fail. You can set up a trustline on your account screen.",
+        "receiver": "To receive {{token}} on Stellar, the receiving account must have an active trustline for this token. Otherwise the swap will fail. You can set up a trustline on your account screen."
+      },
       "errors": {
         "invalidAddress": "Invalid address",
         "invalidExtraIdToReceive": "Invalid destination tag/memo",
         "amountMin": "Amount is too low. Minimum amount is {{amount}}",
         "amountMax": "Amount is too high. Maximum amount is {{amount}}",
         "insufficientFunds": "You don't have enough balance",
-        "insufficientFundsFee": "You don't have enough balance to pay the fee"
+        "insufficientFundsFee": "You don't have enough balance to pay the fee",
+        "amountZero": "Amount must be greater than zero",
+        "noQuotesAvailable": "No quotes available for this swap, try a different amount or token",
+        "generic": "Unable to prepare this swap. Try increasing the amount, choosing a different token, or try again later"
       },
       "hints": {
         "enterValidAddress": "Enter a valid address"
@@ -433,7 +453,7 @@
       "title": "How does it work?",
       "description1": "Easily bridge your crypto assets between networks, without ever leaving your wallet.",
       "description2": "Blockchains are independent of each other, and can’t interact with each other - That's where bridges come in. It’s similar in principle to exchanging money while traveling to different countries, a bridge allows you to transfer assets across various blockchains.",
-      "description3": "Directly and immediately bridging tokens in NEON is convenient and allows you to save time and pay lower fees.",
+      "description3": "Directly and immediately bridging tokens in Neon is convenient and allows you to save time and pay lower fees.",
       "alert": "COZ are not maintainers of this bridging process - Neo Global Development is the maintainer."
     },
     "form": {
@@ -474,13 +494,13 @@
     }
   },
   "buyAndSellTokens": {
-    "title": "Buy & Sell Tokens",
+    "title": "Buy & sell tokens",
     "aboutButtonLabel": "About your data",
     "howItWorks": {
       "title": "How does it work?",
       "description": "Buy and sell tokens without relying on an exchange! Neon provides an effortless and secure way to buy and sell digital assets using fiat money.",
       "observation": "After the transfer has been completed, your new tokens will take a few moments to arrive.",
-      "helpButtonLabel": "Need help? Chat with us",
+      "helpButtonLabel": "Need help? Live support",
       "processBuyTokens": {
         "text": "<1>This process uses an embedded widget.</1> When buying tokens, some personal data might be requested for KYC purposes. <2>Larger sales require a greater amount of KYC data.</2>",
         "kyc": "<1>Once the KYC process is complete:</1> You will need to provide a destination address for your tokens. From the 'Wallets & Accounts' panel, copy the destination address of your desired Neon account.",
@@ -500,9 +520,12 @@
       "walletsAndAccountsClosedLabel": "Wallets & accounts accordion is closed",
       "restartButtonLabel": "Restart"
     },
+    "buyContent": {
+      "iframeError": "An error occurred while buying tokens, please, try again."
+    },
     "sellContent": {
       "depositButtonLabel": "Make deposit",
-      "iframeError": "There is an error with Sell Tokens, please, try again."
+      "iframeError": "An error occurred while selling tokens, please, try again."
     },
     "accordionAccounts": {
       "title": "Your wallet(s) & account(s)",
@@ -519,6 +542,7 @@
     "title": "Voting",
     "howDoesItWorkButtonLabel": "How does it work?",
     "searchPlaceholder": "Search for a candidate…",
+    "searchLabel": "Search candidates",
     "changeAccountButtonLabel": "Change",
     "selectAccountButtonLabel": "Select account",
     "voteErrorMessages": {
@@ -574,6 +598,7 @@
     }
   },
   "connectHardwareWallet": {
+    "pageTitle": "Connect hardware wallet",
     "title": "Looking for your hardware wallet",
     "searchUsbButtonLabel": "Search connected devices",
     "searchBluetoothButtonLabel": "Search nearby devices",
@@ -585,5 +610,51 @@
     "title": "Trustlines",
     "emptyMessage": "No trustlines found",
     "addTrustlineButtonLabel": "Add trustline"
+  },
+  "liveSupport": {
+    "title": "Live support",
+    "error": "There is an error with live support, please, try again.",
+    "howItWorks": {
+      "title": "Live support",
+      "description": "Need help? You can chat with our team <1>directly and securely</1> right from the wallet — no need to leave. Feel free to ask anything about the wallet and features. <1>Never share your private keys, mnemonics or personal data</1> with anyone — including our support team. Our team will <1>never</1> ask for this information. Your security always comes first.",
+      "takeCareAlert": "Joining our Discord is a great way to talk in a public chat and interact with the community. However, <1>watch out for scammers</1> who may send private messages impersonating our team. Our team will never DM you asking for sensitive information.",
+      "discordLinkLabel": "Join our Discord"
+    }
+  },
+  "dapiPermission": {
+    "title": "Allow dApp request",
+    "dappDetails": {
+      "dappLabel": "dApp"
+    },
+    "genericContent": {
+      "description": "Confirm that you’d like to allow this action",
+      "rejectButtonLabel": "Reject",
+      "acceptButtonLabel": "Accept",
+      "infosLabel": "Infos",
+      "currentNetworkLabel": "Current network",
+      "requestLabel": "Request",
+      "methodLabel": "Method"
+    },
+    "authenticateContent": {
+      "description": "Select an account to authenticate",
+      "rejectButtonLabel": "Cancel",
+      "acceptButtonLabel": "Confirm",
+      "networksLabel": "Networks",
+      "infosLabel": "Infos"
+    },
+    "pickAddressContent": {
+      "infosLabel": "Infos",
+      "chooseAddressLabel": "Choose an address",
+      "description": "dApp wants to pick an address",
+      "rejectButtonLabel": "Cancel",
+      "acceptButtonLabel": "Select"
+    },
+    "feeLabel": "Fee",
+    "feeOverridesMessage": "The dApp has overwritten the fees",
+    "errors": {
+      "expired": "The request has expired",
+      "cancelled": "Request cancelled",
+      "fee": "Error to calculate fee. The request was cancelled."
+    }
   }
 }

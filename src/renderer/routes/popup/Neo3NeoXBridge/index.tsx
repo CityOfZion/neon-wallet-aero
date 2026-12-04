@@ -21,11 +21,11 @@ import { GreyAmountInput } from '@renderer/components/GreyAmountInput'
 import { GreyTokenSelect } from '@renderer/components/GreyTokenSelect'
 import { IconButton } from '@renderer/components/IconButton'
 import { Separator } from '@renderer/components/Separator'
+import { Tooltip } from '@renderer/components/Tooltip'
 import { TransactionFeeActionStep } from '@renderer/components/TransactionFeeActionStep'
 
 import { AccountHelper } from '@renderer/helpers/AccountHelper'
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
-import { AppError } from '@renderer/helpers/ErrorHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
@@ -51,6 +51,7 @@ import TbReplace2 from '@renderer/assets/images/tb-replace-2.svg?react'
 import TbWallet from '@renderer/assets/images/tb-wallet.svg?react'
 import VscCircleFilled from '@renderer/assets/images/vsc-circle-filled.svg?react'
 
+import { AppError } from '@shared/helpers/ErrorHelper'
 import type { TAccount } from '@shared/types/store'
 
 type TActionsData = {
@@ -349,13 +350,15 @@ export const Neo3NeoXBridgePage = () => {
     <ScreenLayout
       heading={t('title')}
       rightComponent={
-        <IconButton
-          aria-label={t('form.restartButtonLabel')}
-          icon={<MdRestartAlt aria-hidden />}
-          colorSchema={isRestartDisabled ? 'gray' : 'neon'}
-          disabled={isRestartDisabled}
-          onClick={initializeOrRestartBridgeService}
-        />
+        <Tooltip title={isRestartDisabled ? '' : t('form.restartButtonLabel')}>
+          <IconButton
+            aria-label={t('form.restartButtonLabel')}
+            icon={<MdRestartAlt aria-hidden />}
+            colorSchema={isRestartDisabled ? 'gray' : 'neon'}
+            disabled={isRestartDisabled}
+            onClick={initializeOrRestartBridgeService}
+          />
+        </Tooltip>
       }
     >
       <div>
@@ -393,14 +396,16 @@ export const Neo3NeoXBridgePage = () => {
                   </ActionStep>
 
                   <div className="relative z-10 w-full">
-                    <IconButton
-                      aria-label={t('form.switchTokensButtonLabel')}
-                      onClick={handleSwitchTokens}
-                      size="sm"
-                      className="hover:bg-neon/60 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                      clickableProps={{ className: 'p-1.5 rounded-full text-black bg-neon' }}
-                      icon={<TbArrowsSort aria-hidden />}
-                    />
+                    <Tooltip title={t('form.switchTokensButtonLabel')}>
+                      <IconButton
+                        aria-label={t('form.switchTokensButtonLabel')}
+                        onClick={handleSwitchTokens}
+                        size="sm"
+                        className="hover:bg-neon/60 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                        clickableProps={{ className: 'p-1.5 rounded-full text-black bg-neon' }}
+                        icon={<TbArrowsSort aria-hidden />}
+                      />
+                    </Tooltip>
 
                     <Separator />
                   </div>
@@ -495,6 +500,7 @@ export const Neo3NeoXBridgePage = () => {
                   >
                     <div className="flex gap-2.5">
                       <GreyAmountInput
+                        aria-label={t('form.amountToUseTitle')}
                         className="w-36"
                         value={actionData.amountToUse.value || ''}
                         onChange={handleChangeAmountToUse}
@@ -535,11 +541,13 @@ export const Neo3NeoXBridgePage = () => {
                     leftIcon={<VscCircleFilled aria-hidden className="size-2 text-gray-300" />}
                   >
                     <GreyAmountInput
+                      aria-label={t('form.amountToReceiveTitle')}
                       readOnly
                       className="w-28 bg-transparent"
                       inputClassName="text-right"
                       disabled={isAmountsDisabled}
-                      value={actionData.amountToReceive.value || t('form.amountToReceivePlaceholder')}
+                      placeholder={t('form.amountToReceivePlaceholder')}
+                      value={actionData.amountToReceive.value || ''}
                       loading={actionData.amountToReceive.loading}
                     />
                   </ActionStep>

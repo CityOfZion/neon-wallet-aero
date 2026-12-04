@@ -1,11 +1,12 @@
-import type { TBlockchainServiceKey } from '@shared/types/blockchain'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 
 import { BlockchainServiceHelper } from './BlockchainServiceHelper'
 
 export class TokenHelper {
-  static isNativeToken(tokenHash: string, blockchain: TBlockchainServiceKey): boolean {
+  static getKey(tokenHash: string, blockchain: TBSServiceName): string {
     const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
+    const normalizedTokenHash = service.tokenService.normalizeHash(tokenHash)
 
-    return service.nativeTokens.some(token => service.tokenService.predicateByHash(tokenHash, token))
+    return `${normalizedTokenHash}-${blockchain}`
   }
 }

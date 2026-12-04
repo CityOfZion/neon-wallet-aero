@@ -9,7 +9,8 @@
     "exportButtonLabel": "匯出",
     "exportWalletTitle": "匯出錢包",
     "exportError": "匯出錢包時發生錯誤",
-    "walletWithoutBackupLabel": "未備份的錢包"
+    "walletWithoutBackupLabel": "未備份的錢包",
+    "backupButtonLabel": "備份錢包"
   },
   "stellarPersistTrustlines": {
     "title": "信任額度",
@@ -95,7 +96,9 @@
     "subtitle": "選擇您想要匯入的地址：",
     "form": {
       "submitButtonLabel": "匯入",
-      "notFoundLabel": "未找到帳戶或已存在，請檢查您的輸入並稍後再試。"
+      "notFoundLabel": "未找到帳戶或已存在，請檢查您的輸入並稍後再試。",
+      "selectAllButtonLabel": "全選",
+      "deselectAllButtonLabel": "取消全選"
     },
     "accordionItem": {
       "accountsSizeLabel": "找到 {{ size }} 個地址",
@@ -112,13 +115,13 @@
     }
   },
   "blockchainSelection": {
-    "nextButtonLabel": "下一步"
+    "nextButtonLabel": "下一步",
+    "selectAllButtonLabel": "全選",
+    "deselectAllButtonLabel": "取消全選"
   },
   "decryptKey": {
     "title": "匯入",
-    "description": "為您的加密金鑰輸入密碼：",
-    "inputPlaceholder": "輸入您的密碼…",
-    "buttonContinueLabel": "匯入",
+    "description": "請輸入您的加密金鑰密碼：",
     "passwordLabel": "密碼",
     "passwordPlaceholder": "輸入密碼",
     "nextButtonLabel": "下一步",
@@ -155,6 +158,9 @@
     "walletNameText": "請為您的錢包取一個容易記住的名稱，例如「投資」或「交易錢包」等。",
     "cancelButtonLabel": "取消",
     "createNewWalletButtonLabel": "建立新錢包",
+    "nextButtonLabel": "下一步",
+    "blockchainSelectionModalTitle": "選擇區塊鏈",
+    "blockchainSelectionModalDescription": "選擇您想要建立帳戶的區塊鏈：",
     "walletNameLabel": "錢包名稱",
     "errors": {
       "walletNameEmpty": "請輸入錢包名稱"
@@ -219,14 +225,16 @@
     "error": "導出密鑰時出現問題，請稍後再試。"
   },
   "migrateWallets": {
-    "title": "從 NEON 2 遷移",
+    "title": "從 Neon 2 遷移",
     "instructionTitle": "說明",
     "step3": {
       "title": "選擇要遷移的帳戶",
       "selectTitle": "選擇您要匯入的帳戶",
       "selectLabel": "帳戶",
       "selectAllButtonLabel": "全選",
-      "selectedQuantity": "已選擇 {{selected}} 個，共 {{total}} 個帳戶",
+      "deselectAllButtonLabel": "取消全選",
+      "selectedQuantity_one": "已選擇 {{selected}} 個，共 {{count}} 個帳戶",
+      "selectedQuantity_other": "已選擇 {{selected}} 個，共 {{count}} 個帳戶",
       "alreadyImportedLabel": "已匯入",
       "buttonLabel": "選擇已選帳戶"
     },
@@ -240,7 +248,37 @@
       "migrateError": "遷移時出現錯誤，請重試。",
       "success": {
         "title": "遷移成功",
-        "subtitle": "您的 NEON 2 帳戶已成功遷移！",
+        "subtitle": "您的 Neon 2 帳戶已成功遷移！",
+        "returnToSettingsButtonLabel": "返回設定"
+      },
+      "useSamePasswordLabel": "對所有帳戶使用相同的密碼"
+    }
+  },
+  "nep6BackupImport": {
+    "title": "匯入錢包",
+    "step3": {
+      "title": "選擇要匯入的帳戶",
+      "selectTitle": "選擇您要匯入的帳戶",
+      "selectLabel": "帳戶",
+      "selectAllButtonLabel": "全選",
+      "deselectAllButtonLabel": "取消全選",
+      "selectedQuantity_one": "已選擇 {{selected}} 個，共 {{count}} 個帳戶",
+      "selectedQuantity_other": "已選擇 {{selected}} 個，共 {{count}} 個帳戶",
+      "alreadyImportedLabel": "已匯入",
+      "buttonLabel": "選擇已選帳戶"
+    },
+    "step4": {
+      "title": "輸入您的帳戶密碼",
+      "description": "為每個要匯入的帳戶輸入密碼",
+      "inputLabel": "密碼",
+      "inputPlaceholder": "輸入帳戶密碼…",
+      "buttonLabel": "匯入帳戶",
+      "passwordError": "密碼無法識別！",
+      "importError": "匯入時出現錯誤，請重試。",
+      "useSamePasswordLabel": "對所有帳戶使用相同的密碼",
+      "success": {
+        "title": "匯入成功",
+        "subtitle": "您的帳戶已匯入！",
         "returnToSettingsButtonLabel": "返回設定"
       }
     }
@@ -250,6 +288,7 @@
     "description": "所有由已連接 dApp 請求的交易在廣播到區塊鏈之前都<strong>需要您的許可</strong>。",
     "disclaimer": "沒有您的直接批准，dApp 發起的任何操作都不會發生。",
     "inputPlaceholder": "在此輸入您的 URL…",
+    "inputLabel": "dApp 連線 URL",
     "buttonConnectLabel": "連接",
     "errors": {
       "errorToConnect": "糟糕！我們遇到了一個錯誤。請嘗試生成新的 URI 並重試。",
@@ -343,13 +382,13 @@
     },
     "where": {
       "title": "我在哪裡可以找到我的目的地標籤/備註？",
-      "description": "它通常是一个唯一的标识字符串，可以在您的收款人账户信息中找到。"
+      "description": "它通常是一個唯一的識別字串，可以在您的收款人帳戶資訊中找到。"
     }
   },
   "swapInfo": {
     "title": "這是如何運作的？",
     "description1": "在不使用交易所的情況下，跨鏈交換代幣。",
-    "description2": "在 NEON 中直接和立即交換代幣非常方便，並且可以節省時間和支付更低的費用。"
+    "description2": "在 Neon 中直接和立即交換代幣非常方便，並且可以節省時間和支付更低的費用。"
   },
   "swapConfirmation": {
     "heading": "交換確認",
@@ -361,11 +400,32 @@
     "amount": "金額",
     "swapTo": "交換至",
     "receivingAddress": "接收地址",
-    "confirmButtonLabel": "確認交換"
+    "confirmButtonLabel": "確認交換",
+    "errors": {
+      "executionFailed": "無法完成兌換。請重試，若問題持續發生，請聯絡支援團隊。"
+    }
   },
   "networkSelection": {
     "title": "網路",
-    "selectNetwork": "選擇網路"
+    "selectNetwork": "選擇網路",
+    "addCustomNetworkButtonLabel": "新增自訂網路",
+    "editCustomNetworkButtonLabel": "編輯自訂網路"
+  },
+  "saveCustomNetwork": {
+    "title": "自訂網路",
+    "nameLabel": "名稱",
+    "namePlaceholder": "輸入名稱",
+    "urlLabel": "URL",
+    "urlPlaceholder": "輸入 URL",
+    "urlHint": "URL 範例（RPC）：https://mainnet1.neo.coz.io:443",
+    "successUrl": "已成功連接到網路",
+    "deleteNetworkButtonLabel": "刪除網路",
+    "errors": {
+      "invalidURL": "請輸入有效的 URL",
+      "notConnect": "無法連接到此網路",
+      "nameIsRequired": "名稱為必填項",
+      "nameIsTooLong": "名稱過長"
+    }
   },
   "networkUrlSelection": {
     "title": "網路 URL 選擇",
@@ -382,7 +442,8 @@
     "enterAddressLabel": "輸入地址",
     "myAccountsLabel": "我的帳戶",
     "myContactsLabel": "我的聯絡人",
-    "enterRecipientAddressPlaceholder": "輸入收款人地址…",
+    "recipientAddressLabel": "收款人地址",
+    "recipientAddressPlaceholder": "輸入收款人地址…",
     "noContactsFound": "未找到聯絡人",
     "noAccountsFound": "未找到帳戶",
     "useThisAddressButtonLabel": "使用此地址",
@@ -398,7 +459,7 @@
     "title": "工作原理？",
     "description1": "輕鬆在網路之間橋接您的加密資產，無需離開您的錢包。",
     "description2": "區塊鏈彼此獨立，無法相互交互 - 這就是跨鏈橋的作用所在。其原理類似於在不同國家旅行時兌換貨幣，跨鏈橋允許您在各種區塊鏈之間轉移資產。",
-    "description3": "在NEON中直接即時橋接代幣既方便又能節省時間和費用。",
+    "description3": "在Neon中直接即時橋接代幣既方便又能節省時間和費用。",
     "alert": "COZ不是此橋接過程的維護者 - Neo全球開發是維護者。"
   },
   "neo3NeoXBridgeConfirmation": {
@@ -426,7 +487,7 @@
     "toAddressDetailsItemLabel": "接收位址",
     "toTokenDetailsItemLabel": "代幣",
     "saveContactButtonLabel": "儲存聯絡人",
-    "helpButtonLabel": "需要幫助？與我們聊天",
+    "helpButtonLabel": "需要幫助？即時支援",
     "errorsByCode": {
       "FAILED_TO_GET_NONCE": "無法取得該交易的隨機數",
       "INVALID_TRANSACTION": "交易未被網路成功確認",
@@ -442,8 +503,8 @@
     "alertLabel": "COZ 不會儲存您的任何資料！",
     "sumbsubText": "您的 KYC 資料已加密，並由我們的 KYC 合作夥伴使用：",
     "sumbsubLinkLabel": "關於 Sumsub 的服務",
-    "unlimitText": "所有其他資料由我們的上下車合作夥伴處理：",
-    "unlimitLinkLabel": "關於 Unlimit 的服務"
+    "mercuryoText": "所有其他資料由我們的上下車合作夥伴處理：",
+    "mercuryoLinkLabel": "關於 Mercuryo 的服務"
   },
   "sellTokensDeposit": {
     "title": "進行存款",
@@ -494,28 +555,6 @@
     "errorMessageLabel": "錯誤訊息",
     "unknownError": "未知錯誤"
   },
-  "supportTicket": {
-    "cancelButtonLabel": "取消",
-    "descriptionLabel": "描述",
-    "descriptionPlaceholder": "描述您的問題…",
-    "emailLabel": "電子郵件",
-    "emailPlaceholder": "輸入您的電子郵件…",
-    "errors": {
-      "emailRequired": "電子郵件為必填",
-      "nameRequired": "姓名為必填",
-      "descriptionRequired": "描述為必填",
-      "submitError": "提交工單時發生錯誤。請稍後再試。"
-    },
-    "nameLabel": "姓名",
-    "namePlaceholder": "輸入您的姓名…",
-    "submitTicketButtonLabel": "提交工單",
-    "successContent": {
-      "description": "我們已收到您的支援工單，將盡快與您聯絡。",
-      "title": "工單提交成功！",
-      "closeButtonLabel": "關閉"
-    },
-    "title": "提交支援工單"
-  },
   "swapDetails": {
     "title": "您的兌換",
     "detailsHeaderLabel": "詳情",
@@ -529,10 +568,11 @@
     "receivePanelTokenLabel": "代幣",
     "receivePanelAddressLabel": "接收地址",
     "extraIdToLabel": "目標標籤/備註",
-    "helpButtonLabel": "需要協助？與我們聯絡",
+    "helpButtonLabel": "需要幫助？即時支援",
     "swapLogButtonLabel": "兌換紀錄",
     "saveContactButtonLabel": "保存聯絡人",
-    "contactSavedTooltipLabel": "{{name}} 已被保存到您的聯絡人中。"
+    "contactSavedTooltipLabel": "{{name}} 已被保存到您的聯絡人中。",
+    "notFound": "我們無法載入此兌換的詳情"
   },
   "swapDetailsLog": {
     "title": "兌換紀錄",
@@ -609,6 +649,9 @@
     "unsupportedMethodError": "不支援的方法：{{method}}",
     "rejectButtonLabel": "拒絕",
     "acceptButtonLabel": "接受",
+    "antiMevDisableUrlNotFoundError": "無法停用防MEV：所選網路沒有可用的標準 RPC URL",
+    "antiMevEnableUrlNotFoundError": "無法啟用防MEV：所選網路沒有可用的防MEV RPC URL",
+    "antiMevSwitchLabel": "使用防MEV",
     "feeLabel": "手續費",
     "feeOverridesMessage": "該 dApp 已覆寫手續費設定",
     "errors": {
@@ -663,12 +706,12 @@
   },
   "neo3VoteInfo": {
     "title": "它是如何工作的？",
-    "description": "您持有的 NEO 数量等于您可以投票支持候选人的票数。",
-    "whyVoteLabel": "为什么要投票？",
-    "whyVoteResponseLabel": "通过投票，您积极参与 NEO 生态系统，并因此有资格作为持有者获得 GAS 奖励。",
+    "description": "您持有的 NEO 數量等於您可以投票支持候選人的票數。",
+    "whyVoteLabel": "為什麼要投票？",
+    "whyVoteResponseLabel": "透過投票，您積極參與 NEO 生態系統，並因此有資格作為持有者獲得 GAS 獎勵。",
     "noteLabel": "注意：",
-    "noteResponseLabel": "如果您不投票，您将失去这一好处。",
-    "alertDescription": "如果您出售您的 NEO，您的投票将减少您出售的数量，您的 GAS 奖励也将相应减少。"
+    "noteResponseLabel": "如果您不投票，您將失去這項好處。",
+    "alertDescription": "如果您出售您的 NEO，您的投票將減少您出售的數量，您的 GAS 獎勵也將相應減少。"
   },
   "accountSelectionByBlockchain": {
     "title": "更改帳戶",
@@ -682,6 +725,7 @@
     "descriptionPassword": "為了您的安全，請輸入密碼以確認此操作。",
     "descriptionNoPassword": "為了您的安全，請確認您的操作。",
     "inputPlaceholder": "輸入您的密碼…",
+    "inputLabel": "密碼",
     "passwordError": "密碼不正確！",
     "confirmButtonLabel": "確認",
     "cancelButtonLabel": "取消"
@@ -690,6 +734,7 @@
     "title": "搜尋 Neon",
     "closeButtonLabel": "關閉",
     "inputPlaceholder": "輸入您的搜尋…",
+    "inputLabel": "搜尋",
     "idleResultDescription": "在找什麼嗎？",
     "emptyResultDescription": "未找到任何結果！",
     "resultDescription": "您可能對這些主題感興趣：",
@@ -732,7 +777,7 @@
     }
   },
   "survey": {
-    "description": "我們很想聽聽您迄今為止對 NEON 的體驗。您的反饋幫助我們改進，如果您喜歡這款應用，在 Chrome 線上應用程式商店留下一條簡短的評價將大有幫助！",
+    "description": "我們很想聽聽您迄今為止對 Neon 的體驗。您的反饋幫助我們改進，如果您喜歡這款應用，在 Chrome 線上應用程式商店留下一條簡短的評價將大有幫助！",
     "descriptionFeedbackSubmitted": "非常感謝您的反饋！",
     "detailsInputLabel": "我們可以做得更好？",
     "detailsInputPlaceholder": "在此添加更多詳情…",

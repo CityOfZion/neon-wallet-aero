@@ -1,4 +1,5 @@
 import { BSKeychainHelper } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Location } from 'react-router-dom'
@@ -13,7 +14,7 @@ import { useSignup } from '@renderer/hooks/useLogin'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
 import { useNavigateReset } from '@renderer/hooks/useNavigateReset'
 
-import type { TBlockchainServiceKey } from '@shared/types/blockchain'
+import TbWand from '@renderer/assets/images/tb-wand.svg?react'
 
 type TFormData = {
   confirmPassword: string
@@ -58,7 +59,12 @@ export const OnboardingLoginNewWalletStep2Page = ({ onSubmit }: TProps) => {
         heading: t('blockchainSelectionModalTitle'),
         description: t('blockchainSelectionModalDescription'),
         isMulti: true,
-        onSelect: async (blockchains: TBlockchainServiceKey[]) => {
+        submitButtonProps: {
+          label: t('createNewWalletButtonLabel'),
+          iconsOnEdge: false,
+          leftIcon: <TbWand aria-hidden className="size-5" />,
+        },
+        onSelect: async (blockchains: TBSServiceName[]) => {
           await signup(data.confirmPassword)
 
           const mnemonic = BSKeychainHelper.generateMnemonic()
@@ -87,7 +93,7 @@ export const OnboardingLoginNewWalletStep2Page = ({ onSubmit }: TProps) => {
   }
 
   return (
-    <form className="flex w-full flex-grow flex-col justify-between" onSubmit={handleAct(handleSubmit)}>
+    <form className="flex w-full grow flex-col justify-between" onSubmit={handleAct(handleSubmit)}>
       <Input
         name="password"
         id="name"

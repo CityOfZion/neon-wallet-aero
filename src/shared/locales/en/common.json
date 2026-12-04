@@ -24,14 +24,15 @@
     "neo3NeoXBridge": "Bridge"
   },
   "wallet": {
-    "firstWalletName": "My First Wallet",
-    "mnemonicWalletName": "Mnemonic Wallet",
-    "watchAccount": "Watch Account",
-    "watchWalletName": "Watch Wallet",
-    "importedWalletName": "Imported Wallet",
-    "encryptedName": "Encrypted Wallet",
-    "migratedWalletName": "Migrated Wallet",
-    "hardwareName": "{{blockchain}} Hardware Wallet"
+    "firstWalletName": "My first wallet",
+    "mnemonicWalletName": "Mnemonic wallet",
+    "watchAccount": "Watch account",
+    "watchWalletName": "Watch wallet",
+    "importedWalletName": "Imported wallet",
+    "encryptedName": "Encrypted wallet",
+    "migratedWalletName": "Migrated wallet",
+    "migratedAccountLabel": "Migrated account",
+    "hardwareName": "{{blockchain}} hardware wallet"
   },
   "account": {
     "defaultName": "Account {{accountNumber}}"
@@ -81,7 +82,8 @@
   "walletConnect": {
     "errorsByCode": {
       "UNEXPECTED_ERROR": "An unexpected error occurred. Please try again or contact support.",
-      "NO_SERVICE": "The dApp is trying to connect to a different blockchain or network than the one selected."
+      "NO_SERVICE": "The dApp is trying to connect to a different blockchain or network than the one selected.",
+      "NO_ACCOUNTS": "No account was found for this connection. Please select a valid account and try again."
     }
   },
   "synonyms": {

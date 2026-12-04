@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 
 import type { BSBigNumber, TTransferIntent } from '@cityofzion/blockchain-service'
-import { BSBigHumanAmount, isCalculableFee } from '@cityofzion/blockchain-service'
+import { BSBigHumanAmount, BSError, hasMemo, isCalculableFee } from '@cityofzion/blockchain-service'
 import lte from 'lodash/lte'
 import { useTranslation } from 'react-i18next'
 import type { Location } from 'react-router-dom'
@@ -13,12 +13,13 @@ import { AlertErrorBanner } from '@renderer/components/AlertErrorBanner'
 import { Button } from '@renderer/components/Button'
 import { GreyAccountSelect } from '@renderer/components/GreyAccountSelect'
 import { IconButton } from '@renderer/components/IconButton'
+import { Tooltip } from '@renderer/components/Tooltip'
 import { TransactionFeeActionStep } from '@renderer/components/TransactionFeeActionStep'
+import type { TTransactionMemo } from '@renderer/components/TransactionMemoActionStep'
+import { TransactionMemoActionStep } from '@renderer/components/TransactionMemoActionStep'
 
 import { AnalyticsHelper } from '@renderer/helpers/AnalyticsHelper'
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
-import { ConstantsHelper } from '@renderer/helpers/ConstantsHelper'
-import { AppError } from '@renderer/helpers/ErrorHelper'
 import { ExchangeHelper } from '@renderer/helpers/ExchangeHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
@@ -40,6 +41,8 @@ import TbSend from '@renderer/assets/images/tb-send.svg?react'
 import TbStepOut from '@renderer/assets/images/tb-step-out.svg?react'
 
 import { thunks } from '@renderer/store/thunks'
+import { ConstantsHelper } from '@shared/helpers/ConstantsHelper'
+import { AppError } from '@shared/helpers/ErrorHelper'
 import type { TAccount } from '@shared/types/store'
 
 import type { TSendRecipient } from './SendRecipient'
@@ -56,8 +59,10 @@ type TActionsData = {
   isTipChecked: boolean
   isTipDisabled: boolean
   tipAmountBn?: BSBigNumber
+  tipCustomAmountBn?: BSBigNumber
   tipFiatPriceBn?: BSBigNumber
   tipError?: string
+  memo?: TTransactionMemo
 }
 
 type TLocationState = {
@@ -110,6 +115,22 @@ const SendPage = () => {
   const isAccountDisabled = !actionData.selectedAccount || isCalculatingForm
   const isAmountsLoading = actionData.recipients.some(recipient => !!recipient.isAmountLoading)
 
+  const isSubmitDisabled =
+    !actionState.isValid ||
+    actionState.isActing ||
+    !actionData.selectedAccount ||
+    !!actionState.errors.recipients ||
+    !service ||
+    isCalculatingForm ||
+    isFeeInvalid ||
+    !!actionData.tipError ||
+    (!!actionData.memo && !actionData.memo.isReady) ||
+    !!actionState.errors.memo
+
+  const tipAmount = actionData.tipAmountBn?.toFixed()
+
+  const errorBannerMessage = actionData.tipError || actionState.errors.fee || actionState.errors.selectedAccount
+
   const getSendFields = async () => {
     if (
       !actionData.selectedAccount ||
@@ -127,8 +148,9 @@ const SendPage = () => {
       token: recipient.token!.token,
     }))
 
-    const { isTipChecked, isTipDisabled, tipAmountBn, tipFiatPriceBn } = actionData
-    if (isTipChecked && !isTipDisabled && tipAmountBn && tipFiatPriceBn && tipConfig) {
+    const { isTipChecked, isTipDisabled, tipAmountBn, tipFiatPriceBn, tipError } = actionData
+
+    if (isTipChecked && !isTipDisabled && !tipError && tipAmountBn && tipFiatPriceBn && tipConfig) {
       intents.push({
         amount: tipAmountBn.toFixed(),
         receiverAddress: tipConfig.address,
@@ -137,17 +159,19 @@ const SendPage = () => {
     }
 
     const serviceAccount = await BlockchainServiceHelper.getServiceAccount(actionData.selectedAccount)
+    const memo = hasMemo(service) ? actionData.memo?.value : undefined
 
     return {
       service,
       serviceAccount,
       selectedAccount: actionData.selectedAccount,
       intents,
+      memo,
     }
   }
 
   const handleSetRecipients = (setRecipients: (prevRecipients: TSendRecipient[]) => TSendRecipient[]) => {
-    setData({ isTipChecked: false })
+    handleToggleTip(false)
 
     let recipients: TSendRecipient[] = []
 
@@ -183,7 +207,7 @@ const SendPage = () => {
 
   const handleSelectAccount = (account?: TAccount) => {
     handleSetRecipients(() => [{ id: UtilsHelper.uuid() }])
-    setData({ selectedAccount: account })
+    setData({ selectedAccount: account, memo: undefined })
   }
 
   const handleRemoveRecipient = (id: string) => {
@@ -281,13 +305,29 @@ const SendPage = () => {
   }
 
   const handleToggleTip = (isTipChecked: boolean) => {
-    if (isTipChecked && actionData.tipError) {
-      ToastHelper.error({ id: 'send-tip-error', message: actionData.tipError })
+    setData({ isTipChecked, tipError: undefined })
+  }
+
+  const handleTipCustomAmountChange = (tipCustomAmount?: string) => {
+    if (!tipCustomAmount || !tipConfig) {
+      setData({ tipCustomAmountBn: undefined })
 
       return
     }
 
-    setData({ isTipChecked })
+    const tipCustomAmountBn = new BSBigHumanAmount(tipCustomAmount, tipConfig.token.decimals)
+
+    if (!tipCustomAmountBn.isGreaterThan('0')) {
+      setData({ tipCustomAmountBn: undefined })
+
+      return
+    }
+
+    setData({
+      tipCustomAmountBn: tipCustomAmountBn.isGreaterThanOrEqualTo(tipConfig.minBn)
+        ? tipCustomAmountBn
+        : tipConfig.minBn,
+    })
   }
 
   const handleReset = () => {
@@ -298,14 +338,14 @@ const SendPage = () => {
   const handleSubmit = async () => {
     const fields = await getSendFields()
 
-    if (!fields || isCalculatingForm || actionState.isActing || isFeeInvalid) return
+    if (!fields || isSubmitDisabled) return
 
-    const { selectedAccount, serviceAccount, intents, service } = fields
+    const { selectedAccount, serviceAccount, intents, service, memo } = fields
 
     await confirmAction({ account: selectedAccount })
 
     try {
-      const transactions = await service.transfer({ senderAccount: serviceAccount, intents })
+      const transactions = await service.transfer({ senderAccount: serviceAccount, intents, memo })
 
       const notificationPrefix = 'pages:send'
       const notificationSuccessPrefix = `${notificationPrefix}.successNotification`
@@ -333,11 +373,19 @@ const SendPage = () => {
 
       // TODO: Uncomment and it is published to chrome web store
       // modalNavigate('survey')
+
+      handleReset()
     } catch (error: any) {
       LoggerHelper.sentry(error, { where: 'SendPage', operation: 'handleSubmit' })
+
+      if (error instanceof BSError && error.code === 'MEMO_REQUIRED') {
+        setError('memo', t('errors.memoRequired'))
+        ToastHelper.error({ message: t('errors.memoRequired') })
+
+        return
+      }
+
       ToastHelper.error({ message: AppError.wrap(error, t('sendFail.toast')).message })
-    } finally {
-      handleReset()
     }
   }
 
@@ -363,6 +411,7 @@ const SendPage = () => {
         const fee = await fields.service.calculateTransferFee({
           senderAccount: fields.serviceAccount,
           intents: fields.intents,
+          memo: fields.memo,
         })
 
         setData({ fee })
@@ -402,7 +451,7 @@ const SendPage = () => {
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actionData.recipients, balanceQuery.data, actionData.isTipChecked])
+  }, [balanceQuery.data, actionData.recipients, actionData.isTipChecked, tipAmount, actionData.memo?.value])
 
   useEffect(() => {
     if (!service || !isMainnetNetwork || !tipConfig) {
@@ -410,6 +459,7 @@ const SendPage = () => {
         isTipChecked: false,
         isTipDisabled: true,
         tipAmountBn: undefined,
+        tipCustomAmountBn: undefined,
         tipFiatPriceBn: undefined,
         tipError: undefined,
       })
@@ -446,7 +496,13 @@ const SendPage = () => {
 
     const isTipDisabled = isFeeInvalid || !actionState.isValid || !!actionState.errors.recipients
 
-    if (totalFiatPricesBn.isLessThanOrEqualTo('0')) {
+    if (!actionData.isTipChecked && isTipDisabled) {
+      setData({ isTipDisabled, tipError: undefined })
+
+      return
+    }
+
+    if (actionData.isTipChecked && totalFiatPricesBn.isLessThanOrEqualTo('0')) {
       setData({
         isTipChecked: false,
         isTipDisabled,
@@ -462,7 +518,7 @@ const SendPage = () => {
       service.tokenService.predicateByHash(tokenBalance.token, tipConfig.token)
     )
 
-    if (!tipTokenBalance) {
+    if (actionData.isTipChecked && !tipTokenBalance) {
       setData({
         isTipChecked: false,
         isTipDisabled,
@@ -480,8 +536,16 @@ const SendPage = () => {
       exchangeQuery.data
     )
 
-    let tipFiatPriceBn = totalFiatPricesBn.multipliedBy(ConstantsHelper.tipPercentageBn)
-    let tipAmountBn = new BSBigHumanAmount(tipFiatPriceBn.toFixed(), tipConfig.token.decimals).dividedBy(tokenFiatPrice)
+    let tipFiatPriceBn: BSBigNumber
+    let tipAmountBn: BSBigNumber
+
+    if (actionData.tipCustomAmountBn) {
+      tipAmountBn = actionData.tipCustomAmountBn
+      tipFiatPriceBn = tipAmountBn.multipliedBy(tokenFiatPrice)
+    } else {
+      tipFiatPriceBn = totalFiatPricesBn.multipliedBy(ConstantsHelper.tipPercentageBn)
+      tipAmountBn = new BSBigHumanAmount(tipFiatPriceBn.toFixed(), tipConfig.token.decimals).dividedBy(tokenFiatPrice)
+    }
 
     if (tipAmountBn.isLessThan(tipConfig.minBn)) {
       tipFiatPriceBn = tipConfig.minBn.multipliedBy(tokenFiatPrice)
@@ -490,8 +554,13 @@ const SendPage = () => {
 
     totalAmountsBn = totalAmountsBn.plus(tipAmountBn)
 
-    if (totalAmountsBn.isGreaterThan(tipTokenBalance.amount)) {
-      setData({ isTipChecked: false, isTipDisabled, tipAmountBn, tipFiatPriceBn, tipError: t('errors.noAmountToTip') })
+    if (actionData.isTipChecked && tipTokenBalance && totalAmountsBn.isGreaterThan(tipTokenBalance.amount)) {
+      setData({
+        isTipDisabled,
+        tipAmountBn,
+        tipFiatPriceBn,
+        tipError: t('errors.noAmountToTip'),
+      })
 
       return
     }
@@ -501,7 +570,9 @@ const SendPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     actionData.fee,
+    actionData.isTipChecked,
     actionData.recipients,
+    actionData.tipCustomAmountBn,
     actionState.errors.recipients,
     actionState.isActing,
     actionState.isValid,
@@ -518,6 +589,7 @@ const SendPage = () => {
 
   useEffect(() => {
     handleSelectAccount(state?.account)
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state?.account])
 
@@ -525,12 +597,14 @@ const SendPage = () => {
     <ScreenLayout heading={t('title')} className="text-white">
       <div className="relative flex flex-col items-center justify-center">
         <div className="absolute top-0 right-0 z-10 -mt-13 flex justify-end">
-          <IconButton
-            icon={<MdRestart className="text-neon" />}
-            aria-label={tCommon('general.reset')}
-            type="button"
-            onClick={handleReset}
-          />
+          <Tooltip title={tCommon('general.reset')}>
+            <IconButton
+              icon={<MdRestart className="text-neon" />}
+              aria-label={tCommon('general.reset')}
+              type="button"
+              onClick={handleReset}
+            />
+          </Tooltip>
         </div>
         <div className="flex w-full flex-col">
           <ActionStep
@@ -543,6 +617,7 @@ const SendPage = () => {
               selectedAccount={actionData.selectedAccount}
               disabled={isCalculatingForm}
               onSelect={handleSelectAccount}
+              placement="overlap"
             />
           </ActionStep>
 
@@ -568,15 +643,25 @@ const SendPage = () => {
         </div>
 
         <Button
-          leftIcon={<TbPlus aria-hidden />}
           label={t('addRecipientButtonLabel')}
           variant="text"
           iconsOnEdge={false}
           disabled={isAccountDisabled}
           colorSchema={isAccountDisabled ? 'white' : 'neon'}
           className="mt-2 w-64"
+          leftIcon={<TbPlus aria-hidden />}
           onClick={handleAddRecipient}
         />
+
+        {service && hasMemo(service) && (
+          <TransactionMemoActionStep
+            service={service}
+            memo={actionData.memo}
+            disabled={isAccountDisabled}
+            errorMessage={actionState.errors.memo}
+            onChange={memo => setData({ memo })}
+          />
+        )}
 
         {(!service || (service && isCalculableFee(service))) && (
           <TransactionFeeActionStep
@@ -590,21 +675,18 @@ const SendPage = () => {
           <SendTip
             className="mt-2"
             amountBn={actionData.tipAmountBn}
+            customAmountBn={actionData.tipCustomAmountBn}
             fiatPriceBn={actionData.tipFiatPriceBn}
             token={tipConfig.token}
             isChecked={actionData.isTipChecked}
             isDisabled={actionData.isTipDisabled}
             isLoading={exchangeQuery.isLoading}
             onChange={handleToggleTip}
+            onCustomAmountChange={handleTipCustomAmountChange}
           />
         )}
 
-        {(actionState.errors.fee || actionState.errors.selectedAccount) && (
-          <AlertErrorBanner
-            className="mt-2 w-full"
-            message={actionState.errors.fee || actionState.errors.selectedAccount || ''}
-          />
-        )}
+        {errorBannerMessage && <AlertErrorBanner className="mt-2 w-full" message={errorBannerMessage} />}
 
         <Button
           label={t('sendTokensButtonLabel')}
@@ -612,14 +694,7 @@ const SendPage = () => {
           variant="text"
           iconsOnEdge={false}
           loading={actionState.isActing}
-          disabled={
-            !actionState.isValid ||
-            !actionData.selectedAccount ||
-            !!actionState.errors.recipients ||
-            !service ||
-            isCalculatingForm ||
-            isFeeInvalid
-          }
+          disabled={isSubmitDisabled}
           leftIcon={<TbSend className="text-neon" />}
           onClick={handleAct(handleSubmit)}
         />

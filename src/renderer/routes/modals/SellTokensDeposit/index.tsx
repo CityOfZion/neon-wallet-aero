@@ -18,7 +18,6 @@ import { TransactionFeeActionStep } from '@renderer/components/TransactionFeeAct
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { CurrencyHelper } from '@renderer/helpers/CurrencyHelper'
-import { AppError } from '@renderer/helpers/ErrorHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
@@ -40,6 +39,7 @@ import TbStepOut from '@renderer/assets/images/tb-step-out.svg?react'
 import VscCircleFilled from '@renderer/assets/images/vsc-circle-filled.svg?react'
 
 import { thunks } from '@renderer/store/thunks'
+import { AppError } from '@shared/helpers/ErrorHelper'
 import type { TModalState } from '@shared/types/modal'
 import type { TAccount } from '@shared/types/store'
 
@@ -149,16 +149,20 @@ export const SellTokensDepositModal = () => {
     })
   }
 
-  const handleChangeAmount = (value: string) => {
-    value = StringHelper.removeSpecialCharacters(value, { allowSpaces: false, allowDots: true, allowCommas: true })
+  const handleChangeAmount = (amount: string) => {
+    amount = amount.trim()
 
-    setData({ amount: value, isAmountLoading: !!value })
+    const isAmountLoading = !!amount
+
+    setData({ amount, isAmountLoading })
 
     debounceAmount(() => {
-      const token = actionData.token
-      const nextValue = new BSBigHumanAmount(value, token?.token?.decimals).toFormatted()
+      if (!isAmountLoading) return
 
-      setData({ amount: nextValue === '0' ? '' : nextValue, isAmountLoading: false })
+      setData({
+        amount: new BSBigHumanAmount(amount, actionData.token?.token?.decimals).toFormatted(),
+        isAmountLoading: false,
+      })
     })
   }
 
@@ -247,7 +251,7 @@ export const SellTokensDepositModal = () => {
     })
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actionData.address, actionData.account, service])
+  }, [actionData.address, actionData.account])
 
   useEffect(() => {
     const handleCalculateFee = async () => {
@@ -360,6 +364,8 @@ export const SellTokensDepositModal = () => {
               selectedAccount={actionData.account}
               triggerClassName="h-10 w-28 max-w-28 min-w-28 text-xs"
               onSelect={handleChangeAccount}
+              placement="overlap"
+              popoverContentProps={{ sideOffset: -40 }}
             />
           </ActionStep>
 
@@ -448,7 +454,9 @@ export const SellTokensDepositModal = () => {
                   }
                 >
                   <GreyAmountInput
+                    aria-label={t('form.amountLabel')}
                     value={actionData.amount}
+                    maxLength={18}
                     className="h-10 w-28 max-w-28 min-w-28"
                     disabled={isRecipientDisabled || !actionData.token}
                     onChange={handleChangeAmount}

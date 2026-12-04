@@ -19,7 +19,7 @@
     },
     "failureNotification": {
       "title": "Claim error",
-      "previewBody": "We couldn't verify the completion of your claim"
+      "previewBody": "We couldn't verify the completion of your claim."
     }
   },
   "useLogin": {
@@ -32,22 +32,19 @@
       "empty": "Please enter some value",
       "invalidMnemonic": "Invalid mnemonic",
       "mnemonicIncomplete": "Mnemonic incomplete",
-      "typeNotSupported": "The provided import type is not supported"
+      "typeNotSupported": "The provided import type is not supported or already exists"
     }
   },
-  "useBackupOrMigrate": {
-    "neon3BackupFileDetected": "NEON3 backup file detected",
-    "neon2MigrateFileDetected": "NEON2 migrate file detected",
+  "useImportFromFile": {
     "filterName": "Neon backup or migration file",
     "error": "File not recognised",
-    "defaultAccountLabel": "Migrated account",
-    "defaultContactName": "Migrated contact"
+    "migratedContactName": "Migrated contact"
   },
-  "useNeonImportBackup": {
+  "useNeonBackupFile": {
     "errors": {
       "wrongPassword": "The password is incorrect. Please try again.",
-      "wrongVersion": "The backup file version is not supported. Please try to generate a new backup in the latest NEON version.",
-      "importData": "There was an error importing the data (It might imported partially)."
+      "wrongVersion": "The backup file version is not supported. Please try to generate a new backup in the latest Neon version.",
+      "importData": "There was an error importing the data (it might have been imported partially)."
     }
   },
   "useWalletUtils": {
@@ -69,17 +66,17 @@
     "unauthorizedAction": "Unauthorized. Please try again or contact support."
   },
   "useExportMnemonic": {
-    "fileTemplate": "Important: Keep this file secure and never share it with anyone! Anyone with this mnemonic will be able to access your assets.\n\n--- MNEMONIC PHRASE ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
+    "fileTemplate": "Important: Keep this file secure and never share it with anyone! Anyone with this mnemonic will be able to access your assets.\n\n--- Mnemonic ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
   },
   "usePersistTrustlineMutation": {
     "errorToastMessage": "Failed to persist trustline",
     "failureNotification": {
-      "previewBody": "We couldn't verify the completion of your trustline",
-      "title": "Change Trustline failed"
+      "previewBody": "We couldn't verify the completion of your trustline.",
+      "title": "Change trustline failed"
     },
     "successNotification": {
-      "previewBody": "Your trustline has been changed successfully",
-      "title": "Change Trustline completed"
+      "previewBody": "Your trustline has been changed successfully.",
+      "title": "Change trustline completed"
     },
     "successToastMessage": "Trustline persisted successfully"
   }

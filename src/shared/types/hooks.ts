@@ -1,21 +1,16 @@
 import type { TBSToken, TTransactionDefault, TTransactionUtxo } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { TBSNeo3Name } from '@cityofzion/bs-neo3'
 import type { TBSStellarName } from '@cityofzion/bs-stellar'
 import type zod from 'zod'
 
 import type { neonBackupContentSchema, neonBackupDataSchema } from '@shared/schemas/neon-backup'
 
-import type {
-  TAccountsToImport,
-  TBlockchainServiceKey,
-  TCreateWalletAndAccountParam,
-  TNetwork,
-  TWalletToCreate,
-} from './blockchain'
+import type { TAccountsToImport, TCreateWalletAndAccountParam, TNetwork, TWalletToCreate } from './blockchain'
 import type { TModalRouterContextNavigateOptions, TRouteType } from './modal'
 import type { TModalRouterRouteTypes } from './modal-router'
 import type { TUseBalanceResult } from './query'
-import type { TAccount, TContact, TSwapRecord } from './store'
+import type { TAccount, TContact } from './store'
 
 export type TUseActionsData = Record<string, any>
 
@@ -61,8 +56,8 @@ export type TUseTransactionsProps = {
   dateTo: Date
 }
 
-export type TUseTransactionsTransaction = TBlockchainServiceKey extends infer N
-  ? N extends TBlockchainServiceKey
+export type TUseTransactionsTransaction = TBSServiceName extends infer N
+  ? N extends TBSServiceName
     ? TTransactionDefault<N> | TTransactionUtxo<N>
     : never
   : never
@@ -74,7 +69,7 @@ export type TUseTransactionsGroupedTransactionsByDate = {
 
 export type TUseTransactionsBuildTransactionsQueryKeyParams = {
   address: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   network: TNetwork
   dateFrom?: Date
   dateTo?: Date
@@ -89,30 +84,37 @@ export type TUseNeonBackupData = { content: TUseNeonBackupContentSchema; type: '
 
 export type TUseNeonBackupGeneratedData = {
   wallets: TCreateWalletAndAccountParam[]
-  swapRecords?: TSwapRecord[]
   contacts?: TContact[]
 }
 
-export type TUseNeonMigrateAccountsSchema = {
+//* Backup and migrate types *//
+
+export type TUseImportNep6Account = {
   address: string
   label: string
   key: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
 }
 
-export type TUseNeonMigrateContactsSchema = {
-  addresses: { address: string; blockchain: TBlockchainServiceKey }[]
+export type TUseNeonMigrateContacts = {
+  addresses: { address: string; blockchain: TBSServiceName }[]
   name: string
 }
 
+export type TUseNep6ParsedContent = {
+  accounts: TUseImportNep6Account[]
+}
+
 export type TUseNeonMigrateParsedContent = {
-  accounts: TUseNeonMigrateAccountsSchema[]
-  contacts: TUseNeonMigrateContactsSchema[]
+  accounts: TUseImportNep6Account[]
+  contacts: TUseNeonMigrateContacts[]
 }
 
 export type TUseNeonMigrateData = { content: TUseNeonMigrateParsedContent; type: 'migrate' }
 
-export type TUseNeonMigrateDecryptedAccountSchema = TUseNeonMigrateAccountsSchema & {
+export type TUseNep6Data = { content: TUseNep6ParsedContent; type: 'nep6' }
+
+export type TUseImportNep6DecryptedAccount = TUseImportNep6Account & {
   decryptedKey: string
 }
 
@@ -120,6 +122,11 @@ export type TUseNeonMigrateGeneratedData = {
   walletToCreate: TWalletToCreate
   accountsToCreate: TAccountsToImport
   contactsToCreate: TContact[]
+}
+
+export type TUseNep6GeneratedData = {
+  walletToCreate: TWalletToCreate
+  accountsToCreate: TAccountsToImport
 }
 
 export type TUseNeo3VoteCalculateVoteFeeParams = {

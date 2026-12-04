@@ -1,10 +1,16 @@
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { CaseReducer, PayloadAction } from '@reduxjs/toolkit'
 import cloneDeep from 'lodash/cloneDeep'
 
-import type { TBlockchainServiceKey, TNetwork } from '@shared/types/blockchain'
+import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
+import { NetworkHelper } from '@renderer/helpers/NetworkHelper'
+
+import type { TNetwork } from '@shared/types/blockchain'
 import type { TAccount, TCurrency, TLanguage, TSelectedNetworks, TWallet } from '@shared/types/store'
 
 import type { TSettingsReducer } from './index'
+
+type TCustomNetworkParams = { blockchain: TBSServiceName; network: TNetwork }
 
 const setSelectedNetworkByBlockchain: CaseReducer<TSettingsReducer, PayloadAction<TSelectedNetworks>> = (
   state,
@@ -13,7 +19,7 @@ const setSelectedNetworkByBlockchain: CaseReducer<TSettingsReducer, PayloadActio
   state.data.selectedNetworkByBlockchain = action.payload
 }
 
-const setSelectedNetwork = <T extends TBlockchainServiceKey>(
+const setSelectedNetwork = <T extends TBSServiceName>(
   state: TSettingsReducer,
   action: PayloadAction<{ blockchain: T; network: TNetwork }>
 ) => {
@@ -27,7 +33,7 @@ const setSelectedNetwork = <T extends TBlockchainServiceKey>(
 
 const setSelectedNetworkUrl: CaseReducer<
   TSettingsReducer,
-  PayloadAction<{ blockchain: TBlockchainServiceKey; url: string; isAutomatic?: boolean }>
+  PayloadAction<{ blockchain: TBSServiceName; url: string; isAutomatic?: boolean }>
 > = (state, action) => {
   const { blockchain, url, isAutomatic } = action.payload
 
@@ -36,6 +42,40 @@ const setSelectedNetworkUrl: CaseReducer<
   cloneSelectedNetworkByBlockchain[blockchain].isAutomatic = isAutomatic
 
   state.data.selectedNetworkByBlockchain = cloneSelectedNetworkByBlockchain
+}
+
+const saveCustomNetwork: CaseReducer<TSettingsReducer, PayloadAction<TCustomNetworkParams>> = (state, action) => {
+  const { blockchain, network } = action.payload
+
+  if (NetworkHelper.isDefaultCustomNetwork(network)) return
+
+  const networks = state.data.customNetworks[blockchain]
+  const index = networks.findIndex(item => item.id === network.id)
+
+  if (index >= 0) {
+    networks[index] = network
+  } else {
+    networks.push(network)
+  }
+
+  const selectedNetworkByBlockchain = state.data.selectedNetworkByBlockchain
+
+  if (selectedNetworkByBlockchain[blockchain].id === network.id) {
+    selectedNetworkByBlockchain[blockchain] = network
+  }
+}
+
+const deleteCustomNetwork: CaseReducer<TSettingsReducer, PayloadAction<TCustomNetworkParams>> = (state, action) => {
+  const { blockchain, network } = action.payload
+
+  if (NetworkHelper.isDefaultCustomNetwork(network)) return
+
+  state.data.customNetworks[blockchain] = state.data.customNetworks[blockchain].filter(({ id }) => id !== network.id)
+
+  if (state.data.selectedNetworkByBlockchain[blockchain].id === network.id) {
+    state.data.selectedNetworkByBlockchain[blockchain] =
+      BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain].defaultNetwork
+  }
 }
 
 const setLanguage: CaseReducer<TSettingsReducer, PayloadAction<TLanguage>> = (state, action) => {
@@ -60,6 +100,8 @@ export const settingsSliceReducers = {
   setSelectedNetwork,
   setSelectedNetworkUrl,
   setSelectedNetworkByBlockchain,
+  saveCustomNetwork,
+  deleteCustomNetwork,
   setSelectedWallet,
   setSelectedAccount,
 }

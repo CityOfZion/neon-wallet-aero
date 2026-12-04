@@ -9,6 +9,10 @@
       "requestingPermission": "Aguardando confirmação do dispositivo físico…"
     },
     "accountTasksManagerSetup": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "O BNeo está encerrando em 1º de agosto de 2026. A distribuição de GAS já foi interrompida. Troque seus BNeo agora para não perder o acesso aos seus fundos.",
+        "title": "O BNeo está encerrando!"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationTitle": "\"{{ value }}\" é um token fraudulento!",
         "notificationDescription": "Identificamos \"{{ value }}\" que foi sinalizado como token fraudulento pela comunidade. Sugerimos ocultá-lo e evitar qualquer outro tipo de interação com ele."
@@ -60,7 +64,7 @@
     "title": "Bem-vindo a",
     "neonAccountTabLabel": "Conta Neon",
     "hardwareWalletTabLabel": "Hardware",
-    "addressOrKeyTabLabel": "Endereço ou Chave"
+    "addressOrKeyTabLabel": "Endereço ou chave"
   },
   "loginNeonAccountPassword": {
     "description": "Faça login em sua carteira",
@@ -75,8 +79,14 @@
   "loginKey": {
     "description": "Digite um endereço, chave ou palavras mnemônicas:",
     "inputPlaceholder": "Digite um endereço, chave ou mnemônico…",
+    "inputLabel": "Endereço, chave ou mnemônico",
     "buttonContinueLabel": "Continuar",
-    "shouldConfirmActionKeyCheckboxLabel": "Solicitar confirmação de ações"
+    "shouldConfirmActionKeyCheckboxLabel": "Solicitar confirmação de ações",
+    "encryptedKey": {
+      "title": "Importar chave criptografada",
+      "blockchainSelectionDescription": "Selecione o blockchain desejado para sua chave criptografada:",
+      "decryptKeyDescription": "Digite a senha para sua chave criptografada:"
+    }
   },
   "forgottenPassword": {
     "title": "Esqueci minha senha",
@@ -140,8 +150,9 @@
     "errors": {
       "passwordsDoNotMatch": "As senhas não correspondem"
     },
-    "blockchainSelectionModalDescription": "Selecione as blockchains para as quais você deseja criar uma conta",
-    "blockchainSelectionModalTitle": "Selecione blockchains"
+    "blockchainSelectionModalDescription": "Selecione as blockchains para as quais você deseja criar uma conta:",
+    "blockchainSelectionModalTitle": "Selecione blockchains",
+    "createNewWalletButtonLabel": "Criar nova carteira"
   },
   "onboardingLoginNewWalletStep3": {
     "description": "Sua carteira foi criada!",
@@ -166,8 +177,7 @@
       "unexpectedError": "Erro inesperado",
       "locateFileButtonLabel": "Localizar arquivo…",
       "neon2Warning": "Este arquivo é criado durante o processo de migração em sua carteira Neon 2. Inicie o processo na Neon 2 para criar o arquivo.",
-      "importSuccess": "Arquivo compatível identificado!",
-      "importError": "Arquivo compatível não reconhecido"
+      "fileSelected": "Arquivo selecionado"
     },
     "step4": {
       "title": "Por favor aguarde, estamos configurando sua carteira"
@@ -181,8 +191,8 @@
   },
   "help": {
     "title": "Ajuda",
-    "chatWithUsItemLabel": "Converse conosco",
-    "openSupportTicketItemLabel": "Abrir ticket de suporte"
+    "liveSupportItemLabel": "Suporte ao vivo",
+    "discordItemLabel": "Entrar no nosso Discord"
   },
   "import": {
     "title": "Importar",
@@ -218,15 +228,15 @@
     },
     "settingsRestoreWallet": {
       "title": "Restaurar",
-      "description": "Em caso de perda de acesso à sua carteira, você pode importá-la de um arquivo de backup local. Localize seu arquivo de backup local e digite a senha que você usou ao criar o arquivo de backup e seu acesso será restaurado.",
+      "description": "Se você perdeu o acesso à sua carteira ou simplesmente deseja abrir uma a partir de um backup, pode importá-la de um arquivo de backup local — incluindo backups da Neon e NEP-6. Basta localizar o arquivo e digitar a senha que você definiu ao criá-lo.",
       "saveBackupLabel": "Localize seu arquivo de backup",
       "browse": "Procurar…",
       "backup": "Importar backup",
       "compatibleFile": "Arquivo compatível identificado!",
-      "nameExtension": "Arquivos de backup NEON"
+      "nameExtension": "Arquivos de backup Neon"
     },
     "confirmPasswordRecover": {
-      "title": "Importar backup NEON",
+      "title": "Importar backup Neon",
       "description": "Para importar seu arquivo de backup, forneça a senha que você usou ao criar o backup:",
       "subtitle": "Senha de backup",
       "passwordInputLabel": "Forneça sua senha de backup",
@@ -237,27 +247,27 @@
       "returnToSettings": "Retornar para configurações"
     },
     "migrateFromNeon2": {
-      "title": "Migrar da NEON 2.0",
-      "subtitleWhy": "Por que migrar para a NEON 3?",
-      "descriptionWhy": "Migrar sua carteira NEON 2 lhe dará acesso a uma gama mais ampla de ativos suportados e uma experiência de usuário mais elegante e melhorada que vai deixar a gestão dos seus ativos muito mais simples!",
-      "subtitleHow": "Como faço para migrar da NEON 2?",
-      "importButtonLabel": "Importar sua carteira NEON 2",
+      "title": "Migrar da Neon 2",
+      "subtitleWhy": "Por que migrar para a Neon?",
+      "descriptionWhy": "Migrar sua carteira Neon 2 lhe dará acesso a uma gama mais ampla de ativos suportados e uma experiência de usuário mais elegante e melhorada que vai deixar a gestão dos seus ativos muito mais simples!",
+      "subtitleHow": "Como faço para migrar da Neon 2?",
+      "importButtonLabel": "Importar sua carteira Neon 2",
       "migrateSteps": {
         "inNeon2": {
-          "label": "Na NEON 2",
-          "step1": "Exporte sua carteira NEON 2"
+          "label": "Na Neon 2",
+          "step1": "Exporte sua carteira Neon 2"
         },
-        "inNeon3": {
-          "label": "Na NEON 3",
-          "step2": "Importe suas contas NEON 2",
+        "inNeon": {
+          "label": "Na Neon",
+          "step2": "Importe suas contas Neon 2",
           "step3": "Escolha as contas para migrar",
           "step4": "Digite suas senhas de conta"
         }
       },
       "step2": {
-        "title": "Importe suas contas NEON 2",
-        "description": "Para completar o processo de migração NEON 2, por favor, localize seu arquivo de migração da carteira NEON 2:",
-        "inputLabel": "Localize seu arquivo de migração NEON 2",
+        "title": "Importe suas contas Neon 2",
+        "description": "Para completar o processo de migração Neon 2, por favor, localize seu arquivo de migração da carteira Neon 2:",
+        "inputLabel": "Localize seu arquivo de migração Neon 2",
         "buttonBrowseLabel": "Procurar…",
         "buttonImportLabel": "Importar",
         "buttonPlaceholder": "Procurar arquivos…",
@@ -287,9 +297,9 @@
     "title": "Mudar senha",
     "step1": {
       "subtitle": "Se você gostaria de criar uma nova senha, simplesmente mude-a aqui e confirme a mudança com sua senha atual!",
-      "titleInput1": "Nova senha",
+      "inputNewPasswordLabel": "Nova senha",
       "inputNewPasswordPlaceholder": "Digite uma nova senha…",
-      "titleInput2": "Senha atual da Neon",
+      "inputCurrentPasswordLabel": "Senha atual",
       "inputCurrentPasswordPlaceholder": "Digite sua senha atual…",
       "generatePassword": "Gerar senha",
       "buttonContinue": "Continuar",
@@ -302,7 +312,7 @@
       "error": "Houve um problema ao salvar as mudanças"
     },
     "step3": {
-      "subtitle": "Sua senha NEON 3 foi alterada com sucesso!",
+      "subtitle": "Sua senha Neon foi alterada com sucesso!",
       "buttonLabel": "Retornar para configurações"
     }
   },
@@ -314,6 +324,7 @@
       "step1": {
         "description": "Para criar seu arquivo de backup, por favor, digite sua senha Neon abaixo:",
         "passwordInputLabel": "Senha Neon atual",
+        "passwordInputPlaceholder": "Digite sua senha atual…",
         "backup": "Backup",
         "warning": "Você precisará dessa senha para restaurar sua carteira. <1>Por favor, mantenha-a segura!</1>",
         "error": {
@@ -336,7 +347,7 @@
     "sendRecipient": {
       "title": "Destinatário {{order}}",
       "addressPlaceholder": "Digite o destinatário…",
-      "myAccountButtonLabel": "Minha conta",
+      "myAccountsButtonLabel": "Minhas contas",
       "tokenToReceiveLabel": "Token para receber",
       "receivingAddressLabel": "Endereço de recebimento",
       "amountLabel": "Quantidade",
@@ -347,7 +358,9 @@
       }
     },
     "sendTip": {
-      "supportLabel": "Quero apoiar a COZ com uma gorjeta de",
+      "customAmountLabel": "Quantidade",
+      "supportLabel": "Quero apoiar a COZ com uma gorjeta de {{percentage}}% de",
+      "supportCustomAmountLabel": "Quero apoiar a COZ com uma gorjeta de",
       "optionalLabel": "*Opcional"
     },
     "sendSuccess": {
@@ -371,8 +384,9 @@
       "amountIsLessOrEqualZero": "O valor é menor ou igual a zero",
       "hardwareWalletShouldBeValid": "Para prosseguir com esta operação, certifique-se de que sua carteira de hardware está desbloqueada",
       "noTokenToTip": "Nenhum token para pagar a gorjeta",
-      "noAmountToTip": "Quantidade insuficiente para pagar a gorjeta",
-      "noFiatPriceToTip": "Preço fiduciário não encontrado para a gorjeta"
+      "noAmountToTip": "Saldo insuficiente para pagar a gorjeta",
+      "noFiatPriceToTip": "Preço fiduciário não encontrado para a gorjeta",
+      "memoRequired": "O destinatário exige um memo, preencha o campo de memo e tente novamente"
     }
   },
   "contacts": {
@@ -400,7 +414,6 @@
       "tokenToReceiveTitle": "Receber isso",
       "receiveHere": "Receber aqui",
       "addressToReceivePlaceholder": "Digite o endereço…",
-      "myAccountButtonLabel": "Minha conta",
       "extraIdToReceive": "Tag de destino/memo",
       "extraIdToReceivePlaceholder": "Digite tag/memo…",
       "openSwapAboutExtraIdToReceiveModal": "Abrir modal sobre tag de destino/memo",
@@ -409,13 +422,20 @@
       "submitLabel": "Trocar agora",
       "max": "Máx.",
       "receiverAddressPlaceholder": "Selecionar…",
+      "stellarTrustlineWarnings": {
+        "source": "Para fazer swap de {{token}} na Stellar, a conta de origem deve ter uma Trustline ativa para este token. Caso contrário o swap falhará. Você pode cadastrar uma Trustline na tela de sua conta.",
+        "receiver": "Para receber {{token}} na Stellar, a conta de destino deve ter uma Trustline ativa para este token. Caso contrário o swap falhará. Você pode cadastrar uma Trustline na tela de sua conta."
+      },
       "errors": {
         "invalidAddress": "Endereço inválido",
         "invalidExtraIdToReceive": "Tag de destino/memo inválida",
         "amountMin": "Quantidade muito baixa. Quantidade mínima é {{amount}}",
         "amountMax": "Quantidade muito alta. Quantidade máxima é {{amount}}",
         "insufficientFunds": "Você não tem saldo suficiente",
-        "insufficientFundsFee": "Você não tem saldo suficiente para pagar a taxa"
+        "insufficientFundsFee": "Você não tem saldo suficiente para pagar a taxa",
+        "amountZero": "A quantidade deve ser maior que zero",
+        "noQuotesAvailable": "Nenhuma cotação disponível para este swap, tente uma quantidade ou token diferente",
+        "generic": "Não foi possível preparar este swap. Tente aumentar a quantidade, escolher outro token ou tente novamente mais tarde"
       },
       "hints": {
         "enterValidAddress": "Digite um endereço válido"
@@ -428,7 +448,7 @@
       "title": "Como funciona?",
       "description1": "Transfira facilmente seus ativos criptográficos entre redes, sem nunca sair de sua carteira.",
       "description2": "As blockchains são independentes umas das outras e não podem interagir entre si - é aí que as bridges entram. Semelhante ao câmbio durante viagens para diferentes países, uma bridge permite transferir ativos entre várias blockchains.",
-      "description3": "Fazer bridge de tokens diretamente e imediatamente na NEON é conveniente e permite economizar tempo e pagar taxas mais baixas.",
+      "description3": "Fazer bridge de tokens diretamente e imediatamente na Neon é conveniente e permite economizar tempo e pagar taxas mais baixas.",
       "alert": "A COZ não é mantenedora deste processo de bridging - Neo Global Development é o mantenedor."
     },
     "form": {
@@ -475,7 +495,7 @@
       "title": "Como funciona?",
       "description": "Compre e venda tokens sem depender de uma exchange! A Neon oferece uma maneira fácil e segura de comprar e vender ativos digitais usando dinheiro fiduciário.",
       "observation": "Após a conclusão da transferência, seus novos tokens levarão alguns momentos para chegar.",
-      "helpButtonLabel": "Precisa de ajuda? Converse conosco",
+      "helpButtonLabel": "Precisa de ajuda? Suporte ao vivo",
       "processBuyTokens": {
         "text": "<1>Este processo usa um widget incorporado.</1> Ao comprar tokens, alguns dados pessoais podem ser solicitados para fins de KYC. <2>Vendas maiores exigem uma maior quantidade de dados de KYC.</2>",
         "kyc": "<1>Após a conclusão do processo de KYC:</1> Você precisará fornecer um endereço de destino para seus tokens. No painel 'Carteiras e contas', copie o endereço de destino de sua conta Neon desejada.",
@@ -495,9 +515,12 @@
       "walletsAndAccountsClosedLabel": "Acordeão de carteiras e contas está fechado",
       "restartButtonLabel": "Reiniciar"
     },
+    "buyContent": {
+      "iframeError": "Ocorreu um erro ao comprar tokens, por favor, tente novamente."
+    },
     "sellContent": {
       "depositButtonLabel": "Fazer depósito",
-      "iframeError": "Há um erro com Vender Tokens, por favor, tente novamente."
+      "iframeError": "Ocorreu um erro ao vender tokens, por favor, tente novamente."
     },
     "accordionAccounts": {
       "title": "Sua(s) carteira(s) e conta(s)",
@@ -514,6 +537,7 @@
     "title": "Votar",
     "howDoesItWorkButtonLabel": "Como funciona?",
     "searchPlaceholder": "Pesquisar um candidato…",
+    "searchLabel": "Pesquisar candidatos",
     "changeAccountButtonLabel": "Mudar",
     "selectAccountButtonLabel": "Selecionar conta",
     "voteErrorMessages": {
@@ -562,7 +586,6 @@
       "title": "Nada para ver aqui",
       "description": "Ainda não há notificações"
     },
-
     "item": {
       "relatedAddressLabel": "Endereço: {{ address }}",
       "relatedAccountLabel": "Conta: {{ name }}",
@@ -575,6 +598,7 @@
     }
   },
   "connectHardwareWallet": {
+    "pageTitle": "Conectar carteira de hardware",
     "title": "Procurando sua carteira de hardware",
     "searchUsbButtonLabel": "Buscar dispositivos conectados",
     "searchBluetoothButtonLabel": "Buscar dispositivos próximos",
@@ -586,5 +610,51 @@
     "title": "Trustlines",
     "emptyMessage": "Nenhuma trustline encontrada",
     "addTrustlineButtonLabel": "Adicionar trustline"
+  },
+  "liveSupport": {
+    "title": "Suporte ao vivo",
+    "error": "Há um erro com o suporte ao vivo, por favor, tente novamente.",
+    "howItWorks": {
+      "title": "Suporte ao vivo",
+      "description": "Precisa de ajuda? Você pode conversar com nossa equipe <1>direta e seguramente</1> direto da carteira — sem precisar sair. Sinta-se à vontade para perguntar qualquer coisa sobre a carteira e os recursos. <1>Nunca compartilhe suas chaves privadas, mnemônicos ou dados pessoais</1> com ninguém — incluindo nossa equipe de suporte. Nossa equipe <1>nunca</1> solicitará essas informações. Sua segurança sempre vem em primeiro lugar.",
+      "takeCareAlert": "Entrar no nosso Discord é uma ótima maneira de conversar em um chat público e interagir com a comunidade. No entanto, <1>cuidado com golpistas</1> que podem enviar mensagens privadas se passando pela nossa equipe. Nossa equipe nunca entrará em contato por mensagem privada pedindo informações confidenciais.",
+      "discordLinkLabel": "Entrar no nosso Discord"
+    }
+  },
+  "dapiPermission": {
+    "title": "Permitir solicitação do dApp",
+    "dappDetails": {
+      "dappLabel": "dApp"
+    },
+    "genericContent": {
+      "description": "Confirme que deseja permitir esta ação",
+      "rejectButtonLabel": "Rejeitar",
+      "acceptButtonLabel": "Aceitar",
+      "infosLabel": "Informações",
+      "currentNetworkLabel": "Rede atual",
+      "requestLabel": "Solicitação",
+      "methodLabel": "Método"
+    },
+    "authenticateContent": {
+      "description": "Selecione uma conta para autenticar",
+      "rejectButtonLabel": "Cancelar",
+      "acceptButtonLabel": "Confirmar",
+      "networksLabel": "Redes",
+      "infosLabel": "Informações"
+    },
+    "pickAddressContent": {
+      "infosLabel": "Informações",
+      "chooseAddressLabel": "Escolha um endereço",
+      "description": "O dApp deseja escolher um endereço",
+      "rejectButtonLabel": "Cancelar",
+      "acceptButtonLabel": "Selecionar"
+    },
+    "feeLabel": "Taxa",
+    "feeOverridesMessage": "O dApp sobrescreveu as taxas",
+    "errors": {
+      "expired": "A solicitação expirou",
+      "cancelled": "Solicitação cancelada",
+      "fee": "Erro ao calcular a taxa. A solicitação foi cancelada."
+    }
   }
 }

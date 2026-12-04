@@ -1,18 +1,19 @@
 import { useCallback } from 'react'
 
-import type { TBSAccount } from '@cityofzion/blockchain-service'
+import { BSUtilsHelper, type TBSAccount } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
-import { EncryptionHelper } from '@renderer/helpers/EncryptionHelper'
-import { AppError } from '@renderer/helpers/ErrorHelper'
 import { HardwareWalletHelper } from '@renderer/helpers/HardwareWalletHelper'
 import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
 
 import { authReducerActions } from '@renderer/store/reducers/auth'
 import { settingsReducerActions } from '@renderer/store/reducers/settings'
 import { utilityReducerActions } from '@renderer/store/reducers/utility'
+import { EncryptionHelper } from '@shared/helpers/EncryptionHelper'
+import { AppError } from '@shared/helpers/ErrorHelper'
 import { rendererApi } from '@shared/message-api/renderer'
-import type { TAccountsToImport, TBlockchainServiceKey, TWalletToCreate } from '@shared/types/blockchain'
+import type { TAccountsToImport, TWalletToCreate } from '@shared/types/blockchain'
 import type { TLoginSession } from '@shared/types/store'
 
 import { useLoginSessionSelector } from './useAuthSelector'
@@ -88,7 +89,7 @@ export const useLogin = () => {
         wallet,
       })
 
-      await UtilsHelper.sleep(1000)
+      await BSUtilsHelper.wait(1000)
 
       navigateReset('/wallets')
     },
@@ -96,7 +97,7 @@ export const useLogin = () => {
   )
 
   const loginWithHardwareWallet = useCallback(
-    async (accounts: TBSAccount<TBlockchainServiceKey>[]) => {
+    async (accounts: TBSAccount<TBSServiceName>[]) => {
       const randomPassword = UtilsHelper.uuid()
       const encryptedPassword = await EncryptionHelper.encryptedPassword(randomPassword)
 
@@ -110,7 +111,7 @@ export const useLogin = () => {
       dispatch(authReducerActions.setLoginSession(loginSession))
 
       // Prevent the login session from being not set within createHardwareWallet
-      await UtilsHelper.sleep(500)
+      await BSUtilsHelper.wait(500)
 
       await createHardwareWallet(accounts)
     },

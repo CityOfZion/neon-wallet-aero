@@ -1,4 +1,4 @@
-import changelog from '../changelog.json'
+import ptBrChangelog from './changelog.json'
 import ptBrCommon from './common.json'
 import ptBrComponents from './components.json'
 import ptBrHooks from './hooks.json'
@@ -7,7 +7,7 @@ import ptBrPages from './pages.json'
 import ptBrSearch from './search.json'
 
 export const ptBrResources = {
-  changelog,
+  changelog: ptBrChangelog,
   common: ptBrCommon,
   pages: ptBrPages,
   components: ptBrComponents,

@@ -9,6 +9,10 @@
       "requestingPermission": "等待硬件设备确认…"
     },
     "accountTasksManagerSetup": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "BNeo 将于 2026 年 8 月 1 日关闭。GAS 分发已停止。请立即兑换您的 BNeo，以避免失去对资金的访问权限。",
+        "title": "BNeo 即将关闭！"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationTitle": "\"{{ value }}\"是一个欺诈代币！",
         "notificationDescription": "我们发现\"{{ value }}\"被社区标记为欺诈代币，建议将其隐藏，并避免与其进行任何其他交互。"
@@ -75,8 +79,14 @@
   "loginKey": {
     "description": "请输入地址、密钥或助记词：",
     "inputPlaceholder": "输入地址、密钥或助记词…",
+    "inputLabel": "地址、密钥或助记词",
     "buttonContinueLabel": "继续",
-    "shouldConfirmActionKeyCheckboxLabel": "要求确认操作"
+    "shouldConfirmActionKeyCheckboxLabel": "要求确认操作",
+    "encryptedKey": {
+      "title": "导入加密密钥",
+      "blockchainSelectionDescription": "选择您加密密钥所用的区块链：",
+      "decryptKeyDescription": "请输入您的加密密钥的密码："
+    }
   },
   "forgottenPassword": {
     "title": "忘记密码",
@@ -140,8 +150,9 @@
     "errors": {
       "passwordsDoNotMatch": "两次输入的密码不一致"
     },
-    "blockchainSelectionModalDescription": "选择您想要创建账户的区块链",
-    "blockchainSelectionModalTitle": "选择区块链"
+    "blockchainSelectionModalDescription": "选择您想要创建账户的区块链：",
+    "blockchainSelectionModalTitle": "选择区块链",
+    "createNewWalletButtonLabel": "创建新钱包"
   },
   "onboardingLoginNewWalletStep3": {
     "description": "您的钱包已创建！",
@@ -166,8 +177,7 @@
       "unexpectedError": "意外错误",
       "locateFileButtonLabel": "定位文件…",
       "neon2Warning": "此文件是在 Neon 2 钱包的迁移过程中创建的。在 Neon 2 中启动该过程以创建文件。",
-      "importSuccess": "兼容文件已识别！",
-      "importError": "未识别兼容文件"
+      "fileSelected": "已选择文件"
     },
     "step4": {
       "title": "请耐心等待，我们正在设置您的钱包"
@@ -181,8 +191,8 @@
   },
   "help": {
     "title": "帮助",
-    "chatWithUsItemLabel": "与我们聊天",
-    "openSupportTicketItemLabel": "提交支持工单"
+    "liveSupportItemLabel": "在线支持",
+    "discordItemLabel": "加入我们的 Discord"
   },
   "import": {
     "title": "导入",
@@ -218,15 +228,15 @@
     },
     "settingsRestoreWallet": {
       "title": "恢复",
-      "description": "如果您失去对钱包的访问权限，可以从本地备份文件导入钱包。只需找到您的本地备份文件，输入创建备份文件时使用的密码，您的访问权限将被恢复。",
+      "description": "无论您是丢失了钱包访问权限，还是只想从备份中打开钱包，都可以通过本地备份文件导入——包括 Neon 和 NEP-6 备份。只需找到该文件并输入创建备份时设置的密码即可。",
       "saveBackupLabel": "找到您的备份文件",
       "browse": "浏览…",
       "backup": "导入备份",
       "compatibleFile": "已识别兼容文件！",
-      "nameExtension": "NEON 备份文件"
+      "nameExtension": "Neon备份文件"
     },
     "confirmPasswordRecover": {
-      "title": "导入 NEON 备份",
+      "title": "导入 Neon 备份",
       "description": "为了导入您的备份文件，请提供您用于创建备份的密码：",
       "subtitle": "备份密码",
       "passwordInputLabel": "提供您的备份密码",
@@ -237,27 +247,27 @@
       "returnToSettings": "返回设置"
     },
     "migrateFromNeon2": {
-      "title": "从 NEON 2.0 迁移",
-      "subtitleWhy": "为什么要迁移到 NEON 3？",
-      "descriptionWhy": "迁移您的 NEON 2 钱包将让您访问更广泛的支持资产，以及更时尚、改进的用户体验，让您的资产管理变得轻而易举！",
+      "title": "从 Neon 2 迁移",
+      "subtitleWhy": "为什么要迁移到 Neon？",
+      "descriptionWhy": "迁移您的 Neon 2 钱包将让您访问更广泛的支持资产，以及更时尚、改进的用户体验，让您的资产管理变得轻而易举！",
       "subtitleHow": "如何从 Neon 2 迁移？",
-      "importButtonLabel": "导入您的 NEON 2 钱包",
+      "importButtonLabel": "导入您的 Neon 2 钱包",
       "migrateSteps": {
         "inNeon2": {
-          "label": "在 NEON 2 中",
-          "step1": "导出您的 NEON 2 钱包"
+          "label": "在 Neon 2 中",
+          "step1": "导出您的 Neon 2 钱包"
         },
-        "inNeon3": {
-          "label": "在 NEON 3 中",
-          "step2": "导入您的 NEON 2 账户",
+        "inNeon": {
+          "label": "在 Neon 中",
+          "step2": "导入您的 Neon 2 账户",
           "step3": "选择要迁移的账户",
           "step4": "输入您的账户密码"
         }
       },
       "step2": {
-        "title": "导入您的 NEON 2 账户",
-        "description": "为了完成 NEON 2 迁移过程，请找到您的 NEON 2 钱包迁移文件：",
-        "inputLabel": "找到您的 NEON 2 迁移文件",
+        "title": "导入您的 Neon 2 账户",
+        "description": "为了完成 Neon 2 迁移过程，请找到您的 Neon 2 钱包迁移文件：",
+        "inputLabel": "找到您的 Neon 2 迁移文件",
         "buttonBrowseLabel": "浏览…",
         "buttonImportLabel": "导入",
         "buttonPlaceholder": "浏览文件…",
@@ -287,9 +297,9 @@
     "title": "更改密码",
     "step1": {
       "subtitle": "如果您想创建新密码，只需在此更改并用当前密码确认即可！",
-      "titleInput1": "新密码",
+      "inputNewPasswordLabel": "新密码",
       "inputNewPasswordPlaceholder": "输入新密码…",
-      "titleInput2": "当前 Neon 密码",
+      "inputCurrentPasswordLabel": "当前密码",
       "inputCurrentPasswordPlaceholder": "输入当前密码…",
       "generatePassword": "生成密码",
       "buttonContinue": "继续",
@@ -302,7 +312,7 @@
       "error": "保存更改时出现问题"
     },
     "step3": {
-      "subtitle": "您的 NEON 3 密码已成功更改！",
+      "subtitle": "您的 Neon 密码已成功更改！",
       "buttonLabel": "返回设置"
     }
   },
@@ -314,6 +324,7 @@
       "step1": {
         "description": "为了创建备份文件，请在下面提供您的 Neon 密码：",
         "passwordInputLabel": "当前 Neon 密码",
+        "passwordInputPlaceholder": "输入当前密码…",
         "backup": "备份",
         "warning": "您需要此密码才能恢复钱包。<1>请妥善保管！</1>",
         "error": {
@@ -336,7 +347,7 @@
     "sendRecipient": {
       "title": "收件人 {{order}}",
       "addressPlaceholder": "输入收件人…",
-      "myAccountButtonLabel": "我的账户",
+      "myAccountsButtonLabel": "我的账户",
       "tokenToReceiveLabel": "接收代币",
       "receivingAddressLabel": "接收地址",
       "amountLabel": "数量",
@@ -347,7 +358,9 @@
       }
     },
     "sendTip": {
-      "supportLabel": "我想通过小费支持 COZ，金额为",
+      "customAmountLabel": "金额",
+      "supportLabel": "我想通过 {{percentage}}% 的小费支持 COZ，金额为",
+      "supportCustomAmountLabel": "我想以小费支持 COZ，金额为",
       "optionalLabel": "*可选"
     },
     "sendSuccess": {
@@ -371,8 +384,9 @@
       "amountIsLessOrEqualZero": "金额小于或等于零",
       "hardwareWalletShouldBeValid": "请确保您的硬件钱包已解锁以继续操作",
       "noTokenToTip": "没有代币支付小费",
-      "noAmountToTip": "金额不足以支付小费",
-      "noFiatPriceToTip": "未找到法定货币价格以进行打赏"
+      "noAmountToTip": "余额不足以支付小费",
+      "noFiatPriceToTip": "未找到法定货币价格以进行打赏",
+      "memoRequired": "收款方需要备注，请填写备注字段后重试"
     }
   },
   "contacts": {
@@ -400,7 +414,6 @@
       "tokenToReceiveTitle": "接收此代币",
       "receiveHere": "在此接收",
       "addressToReceivePlaceholder": "输入地址…",
-      "myAccountButtonLabel": "我的账户",
       "extraIdToReceive": "目标标签/备注",
       "extraIdToReceivePlaceholder": "输入标签/备注…",
       "openSwapAboutExtraIdToReceiveModal": "打开目标标签/备注说明",
@@ -409,13 +422,20 @@
       "submitLabel": "立即交换",
       "max": "最大",
       "receiverAddressPlaceholder": "选择…",
+      "stellarTrustlineWarnings": {
+        "source": "要在 Stellar 上兑换 {{token}}，源账户必须为此代币设置有效的信任线。否则兑换将失败。您可以在账户界面设置信任线。",
+        "receiver": "要在 Stellar 上接收 {{token}}，接收账户必须为此代币设置有效的信任线。否则兑换将失败。您可以在账户界面设置信任线。"
+      },
       "errors": {
         "invalidAddress": "地址无效",
         "invalidExtraIdToReceive": "目标标签/备注无效",
         "amountMin": "数量太低。最小数量为 {{amount}}",
         "amountMax": "数量太高。最大数量为 {{amount}}",
         "insufficientFunds": "余额不足",
-        "insufficientFundsFee": "余额不足以支付手续费"
+        "insufficientFundsFee": "余额不足以支付手续费",
+        "amountZero": "数量必须大于零",
+        "noQuotesAvailable": "此兑换没有可用报价，请尝试其他数量或代币",
+        "generic": "无法准备此兑换。请尝试增加金额、选择其他代币，或稍后重试"
       },
       "hints": {
         "enterValidAddress": "请输入有效地址"
@@ -428,7 +448,7 @@
       "title": "工作原理？",
       "description1": "轻松在网络之间桥接您的加密资产，无需离开您的钱包。",
       "description2": "区块链彼此独立，无法相互交互 - 这就是跨链桥的作用所在。其原理类似于在不同国家旅行时兑换货币，跨链桥允许您在各种区块链之间转移资产。",
-      "description3": "在NEON中直接即时桥接代币既方便又能节省时间和费用。",
+      "description3": "在Neon中直接即时桥接代币既方便又能节省时间和费用。",
       "alert": "COZ不是此桥接过程的维护者 - Neo全球开发是维护者。"
     },
     "form": {
@@ -475,7 +495,7 @@
       "title": "它是如何运作的？",
       "description": "无需依赖交易所即可买卖代币！Neon 提供了一种轻松且安全的方式，使用法币买卖数字资产。",
       "observation": "转账完成后，新代币将在短时间内到账。",
-      "helpButtonLabel": "需要帮助？与我们聊天",
+      "helpButtonLabel": "需要帮助？在线支持",
       "processBuyTokens": {
         "text": "<1>此流程使用嵌入式小部件。</1> 在购买代币时，可能会要求提供一些个人信息用于 KYC（身份验证）。<2>较大金额的交易需要更多的 KYC 数据。</2>",
         "kyc": "<1>完成 KYC 过程后：</1> 您需要提供一个用于接收代币的目标地址。请在“钱包和账户”面板中复制您希望接收代币的 Neon 账户地址。",
@@ -495,9 +515,12 @@
       "walletsAndAccountsClosedLabel": "钱包和账户面板已收起",
       "restartButtonLabel": "重新开始"
     },
+    "buyContent": {
+      "iframeError": "购买代币时出错，请重试。"
+    },
     "sellContent": {
       "depositButtonLabel": "进行存款",
-      "iframeError": "出售代币出错，请重试。"
+      "iframeError": "出售代币时出错，请重试。"
     },
     "accordionAccounts": {
       "title": "您的钱包和账户",
@@ -514,6 +537,7 @@
     "title": "投票",
     "howDoesItWorkButtonLabel": "它是如何工作的？",
     "searchPlaceholder": "搜索候选人…",
+    "searchLabel": "搜索候选人",
     "changeAccountButtonLabel": "更改",
     "selectAccountButtonLabel": "选择账户",
     "voteErrorMessages": {
@@ -562,7 +586,6 @@
       "title": "这里什么都没有",
       "description": "还没有通知"
     },
-
     "item": {
       "relatedAddressLabel": "地址：{{ address }}",
       "relatedAccountLabel": "账户：{{ name }}",
@@ -575,6 +598,7 @@
     }
   },
   "connectHardwareWallet": {
+    "pageTitle": "连接硬件钱包",
     "title": "正在查找您的硬件钱包",
     "searchUsbButtonLabel": "搜索已连接的设备",
     "searchBluetoothButtonLabel": "搜索附近的设备",
@@ -586,5 +610,51 @@
     "title": "信任线",
     "emptyMessage": "未找到信任线",
     "addTrustlineButtonLabel": "添加信任线"
+  },
+  "liveSupport": {
+    "title": "在线支持",
+    "error": "即时支持出现错误，请重试。",
+    "howItWorks": {
+      "title": "在线支持",
+      "description": "需要帮助？您可以<1>直接安全地</1>在钱包中与我们的团队聊天——无需离开。欢迎随时提问有关钱包和功能的任何问题。<1>切勿将私钥、助记词或个人数据</1>分享给任何人——包括我们的支持团队。我们的团队<1>绝不会</1>要求提供这些信息。您的安全始终是第一位的。",
+      "takeCareAlert": "加入我们的 Discord 是参与公开聊天并与社区互动的好方式。然而，<1>请警惕骗子</1>，他们可能会冒充我们团队发送私信。我们的团队绝不会私信向您索取敏感信息。",
+      "discordLinkLabel": "加入我们的 Discord"
+    }
+  },
+  "dapiPermission": {
+    "title": "允许 dApp 请求",
+    "dappDetails": {
+      "dappLabel": "dApp"
+    },
+    "genericContent": {
+      "description": "确认您要允许此操作",
+      "rejectButtonLabel": "拒绝",
+      "acceptButtonLabel": "接受",
+      "infosLabel": "信息",
+      "currentNetworkLabel": "当前网络",
+      "requestLabel": "请求",
+      "methodLabel": "方法"
+    },
+    "authenticateContent": {
+      "description": "选择一个账户进行身份验证",
+      "rejectButtonLabel": "取消",
+      "acceptButtonLabel": "确认",
+      "networksLabel": "网络",
+      "infosLabel": "信息"
+    },
+    "pickAddressContent": {
+      "infosLabel": "信息",
+      "chooseAddressLabel": "选择一个地址",
+      "description": "dApp 想要选择一个地址",
+      "rejectButtonLabel": "取消",
+      "acceptButtonLabel": "选择"
+    },
+    "feeLabel": "手续费",
+    "feeOverridesMessage": "该 dApp 已覆盖手续费",
+    "errors": {
+      "expired": "请求已过期",
+      "cancelled": "请求已取消",
+      "fee": "计算手续费出错。请求已取消。"
+    }
   }
 }

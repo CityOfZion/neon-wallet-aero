@@ -51,6 +51,12 @@
     "title": "Taxa total",
     "value": "Valor"
   },
+  "transactionMemoActionStep": {
+    "title": "Memo",
+    "optionalLabel": "Opcional",
+    "placeholder": "Insira um memo…",
+    "invalidMemo": "Memo inválido"
+  },
   "transactionActivityList": {
     "exportTransactionsButtonLabel": "Exportar transações",
     "items": {
@@ -117,6 +123,7 @@
     "nextYearButtonLabel": "Ir para os próximos anos"
   },
   "networkBanner": {
-    "testnetLabel": "Rede de teste"
+    "nonMainnetLabel_one": "Rede não mainnet",
+    "nonMainnetLabel_other": "Redes não mainnet"
   }
 }

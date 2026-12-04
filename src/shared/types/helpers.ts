@@ -1,13 +1,13 @@
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { Event } from '@sentry/react'
 import type { JSX, ReactNode } from 'react'
 import type { ToastT } from 'sonner'
 
-import type { TBlockchainServiceKey } from './blockchain'
-import type { TAccount, TCurrency, TLanguage, TLastIndexesByWallet } from './store'
+import type { TCurrency, TLanguage, TLastIndexesByWallet } from './store'
 
 export type TAccountHelperPredicateParams = {
   address: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
 }
 
 export type THardwareWalletHelperConnectParams = {
@@ -17,32 +17,25 @@ export type THardwareWalletHelperConnectParams = {
 
 export type THardwareWalletHelperGetAccountParams = {
   index: number
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
 }
 
 export type THardwareWalletHelperEnsureConnectionParams = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   address: string
   bipPath?: string
 }
 
 export type THardwareWalletHelperConnectionType = 'usb' | 'bluetooth'
 
-export type TClickupHelperCreateSupportTicketParams = {
-  name: string
-  email: string
-  description: string
-}
+export type TBuyAndSellTokensHelperType = 'buy' | 'sell'
 
-export type TBuyAndSellTokensHelperGetSellUrlParams = {
-  account?: TAccount
+export type TBuyAndSellTokensHelperBuildUrlParams = {
+  type: TBuyAndSellTokensHelperType
   currency: TCurrency
-}
-
-export type TBuyAndSellTokensHelperInitBuyParams = {
-  account?: TAccount
-  currency: TCurrency
-  id: string
+  merchantTransactionId: string
+  address?: string
+  refundAddress?: string
 }
 
 export type TCurrencyHelperFormatOptions = {
@@ -90,6 +83,10 @@ export type TStringHelperRemoveSpecialCharacterOptions = {
   trimText?: boolean
 }
 
+export type TStringHelperCapitalizeOptions = {
+  preserveRest?: boolean
+}
+
 export type TToastHelperToastProps = {
   message: ReactNode
   className?: string
@@ -110,4 +107,10 @@ export type TLoggerHelperOptions = {
 
 export type TSentryHelperOptions = TLoggerHelperOptions & {
   level: Event['level']
+}
+
+export type TNetworkHelperIsNeoxAntiMevParams = {
+  blockchain: TBSServiceName
+  networkId: string
+  url: string
 }

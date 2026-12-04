@@ -9,7 +9,8 @@
     "exportButtonLabel": "Export",
     "exportWalletTitle": "Export wallet",
     "exportError": "Error exporting wallet",
-    "walletWithoutBackupLabel": "Wallet without backup"
+    "walletWithoutBackupLabel": "Wallet without backup",
+    "backupButtonLabel": "Back up wallet"
   },
   "stellarPersistTrustlines": {
     "title": "Trustline",
@@ -79,7 +80,7 @@
     "title": "Menu",
     "walletsItemLabel": "Wallets",
     "importItemLabel": "Import",
-    "buyAndSellTokensItemLabel": "Buy & Sell",
+    "buyAndSellTokensItemLabel": "Buy & sell",
     "exportItemLabel": "Export",
     "connectHardwareWalletItemLabel": "Connect hardware wallet",
     "helpItemLabel": "Help",
@@ -95,7 +96,9 @@
     "subtitle": "Select the address(es) you’d like to import:",
     "form": {
       "submitButtonLabel": "Import",
-      "notFoundLabel": "No accounts found or already exist, check your input and try again later, please."
+      "notFoundLabel": "No accounts found or already exist, check your input and try again later, please.",
+      "selectAllButtonLabel": "Select all",
+      "deselectAllButtonLabel": "Deselect all"
     },
     "accordionItem": {
       "accountsSizeLabel": "{{ size }} address(es) found",
@@ -112,13 +115,13 @@
     }
   },
   "blockchainSelection": {
-    "nextButtonLabel": "Next"
+    "nextButtonLabel": "Next",
+    "selectAllButtonLabel": "Select all",
+    "deselectAllButtonLabel": "Deselect all"
   },
   "decryptKey": {
     "title": "Import",
-    "description": "Enter a pass phrase for your encrypted key:",
-    "inputPlaceholder": "Enter your pass phrase…",
-    "buttonContinueLabel": "Import",
+    "description": "Enter the password for your encrypted key:",
     "passwordLabel": "Password",
     "passwordPlaceholder": "Enter the password",
     "nextButtonLabel": "Next",
@@ -155,6 +158,9 @@
     "walletNameText": "Give your wallet a memorable name, it could be helpful to name it with a label related to what you want to use the wallet for (such as ‘Investments’ or ‘Trading Wallet’).",
     "cancelButtonLabel": "Cancel",
     "createNewWalletButtonLabel": "Create new wallet",
+    "nextButtonLabel": "Next",
+    "blockchainSelectionModalTitle": "Select blockchains",
+    "blockchainSelectionModalDescription": "Select the blockchains which you want to create an account for:",
     "walletNameLabel": "Wallet name",
     "errors": {
       "walletNameEmpty": "Please enter a wallet name"
@@ -219,14 +225,16 @@
     "error": "There was an error exporting the key, please try again later."
   },
   "migrateWallets": {
-    "title": "Migrate from NEON 2",
+    "title": "Migrate from Neon 2",
     "instructionTitle": "Instructions",
     "step3": {
       "title": "Choose the accounts to migrate",
       "selectTitle": "Select which accounts you want to import",
       "selectLabel": "Accounts",
       "selectAllButtonLabel": "Select all",
-      "selectedQuantity": "{{selected}} of {{total}} accounts selected",
+      "deselectAllButtonLabel": "Deselect all",
+      "selectedQuantity_one": "{{selected}} of {{count}} account selected",
+      "selectedQuantity_other": "{{selected}} of {{count}} accounts selected",
       "alreadyImportedLabel": "Imported",
       "buttonLabel": "Choose selected accounts"
     },
@@ -240,7 +248,37 @@
       "migrateError": "There was an error trying to migrate. Please, try again.",
       "success": {
         "title": "Migration successful!",
-        "subtitle": "Your NEON 2 accounts have been successfully migrated!",
+        "subtitle": "Your Neon 2 accounts have been successfully migrated!",
+        "returnToSettingsButtonLabel": "Return to settings"
+      },
+      "useSamePasswordLabel": "Use the same password for all accounts"
+    }
+  },
+  "nep6BackupImport": {
+    "title": "Import wallet",
+    "step3": {
+      "title": "Choose the accounts to import",
+      "selectTitle": "Select which accounts you want to import",
+      "selectLabel": "Accounts",
+      "selectAllButtonLabel": "Select all",
+      "deselectAllButtonLabel": "Deselect all",
+      "selectedQuantity_one": "{{selected}} of {{count}} account selected",
+      "selectedQuantity_other": "{{selected}} of {{count}} accounts selected",
+      "alreadyImportedLabel": "Imported",
+      "buttonLabel": "Choose selected accounts"
+    },
+    "step4": {
+      "title": "Enter your account passwords",
+      "description": "Enter your passwords for each account you want to import",
+      "inputLabel": "Password",
+      "inputPlaceholder": "Enter account password…",
+      "buttonLabel": "Import accounts",
+      "passwordError": "Password not recognised!",
+      "importError": "There was an error trying to import. Please, try again.",
+      "useSamePasswordLabel": "Use the same password for all accounts",
+      "success": {
+        "title": "Import successful!",
+        "subtitle": "Your accounts have been imported!",
         "returnToSettingsButtonLabel": "Return to settings"
       }
     }
@@ -250,6 +288,7 @@
     "description": "All transactions requested by a connected dApp will <strong>require your permission before being broadcast</strong> to the blockchain.",
     "disclaimer": "No actions that are initiated by the dApp will happen without your direct approval.",
     "inputPlaceholder": "Enter your URL here…",
+    "inputLabel": "dApp connection URL",
     "buttonConnectLabel": "Connect",
     "errors": {
       "errorToConnect": "Oops! We've encountered an error. Try to generate a new URI and try again.",
@@ -349,7 +388,7 @@
   "swapInfo": {
     "title": "How does it work?",
     "description1": "Exchange tokens for other token, across chains, without using an exchange.",
-    "description2": "Directly and immediately exchanging tokens in NEON is convenient and allows you to save time and pay lower fees."
+    "description2": "Directly and immediately exchanging tokens in Neon is convenient and allows you to save time and pay lower fees."
   },
   "swapConfirmation": {
     "heading": "Swap Confirmation",
@@ -361,11 +400,32 @@
     "amount": "Amount",
     "swapTo": "Swap to",
     "receivingAddress": "Receiving address",
-    "confirmButtonLabel": "Confirm swap"
+    "confirmButtonLabel": "Confirm swap",
+    "errors": {
+      "executionFailed": "The swap could not be completed. Please try again or contact support if the problem persists."
+    }
   },
   "networkSelection": {
     "title": "Network",
-    "selectNetwork": "Select a network"
+    "selectNetwork": "Select a network",
+    "addCustomNetworkButtonLabel": "Add custom network",
+    "editCustomNetworkButtonLabel": "Edit custom network"
+  },
+  "saveCustomNetwork": {
+    "title": "Custom network",
+    "nameLabel": "Name",
+    "namePlaceholder": "Enter the name",
+    "urlLabel": "URL",
+    "urlPlaceholder": "Enter the URL",
+    "urlHint": "URL example (RPC): https://mainnet1.neo.coz.io:443",
+    "successUrl": "Successfully connected to the network",
+    "deleteNetworkButtonLabel": "Delete network",
+    "errors": {
+      "invalidURL": "Please enter a valid URL",
+      "notConnect": "Could not connect to this network",
+      "nameIsRequired": "Name is required",
+      "nameIsTooLong": "Name is too long"
+    }
   },
   "networkUrlSelection": {
     "title": "Network URL selection",
@@ -382,7 +442,8 @@
     "enterAddressLabel": "Enter address",
     "myAccountsLabel": "My accounts",
     "myContactsLabel": "My contacts",
-    "enterRecipientAddressPlaceholder": "Enter recipient address…",
+    "recipientAddressLabel": "Recipient address",
+    "recipientAddressPlaceholder": "Enter recipient address…",
     "noContactsFound": "No contacts found",
     "noAccountsFound": "No accounts found",
     "useThisAddressButtonLabel": "Use this address",
@@ -398,7 +459,7 @@
     "title": "How does it work?",
     "description1": "Easily bridge your crypto assets between networks, without ever leaving your wallet.",
     "description2": "Blockchains are independent of each other, and can’t interact with each other - That's where bridges come in. It’s similar in principle to exchanging money while traveling to different countries, a bridge allows you to transfer assets across various blockchains.",
-    "description3": "Directly and immediately bridging tokens in NEON is convenient and allows you to save time and pay lower fees.",
+    "description3": "Directly and immediately bridging tokens in Neon is convenient and allows you to save time and pay lower fees.",
     "alert": "COZ are not maintainers of this bridging process - Neo Global Development is the maintainer."
   },
   "neo3NeoXBridgeConfirmation": {
@@ -426,7 +487,7 @@
     "toAddressDetailsItemLabel": "Receiving address",
     "toTokenDetailsItemLabel": "Token",
     "saveContactButtonLabel": "Save contact",
-    "helpButtonLabel": "Need help? Chat with us",
+    "helpButtonLabel": "Need help? Live support",
     "errorsByCode": {
       "FAILED_TO_GET_NONCE": "Failed to get nonce for that transaction",
       "INVALID_TRANSACTION": "Transaction was not successfully confirmed by the network",
@@ -442,8 +503,8 @@
     "alertLabel": "COZ doesn't store any of your data!",
     "sumbsubText": "Your KYC data is encrypted and used by our KYC partner:",
     "sumbsubLinkLabel": "About Sumsub's service",
-    "unlimitText": "All other data is handled by our on/off ramp partner:",
-    "unlimitLinkLabel": "About Unlimit's service"
+    "mercuryoText": "All other data is handled by our on/off ramp partner:",
+    "mercuryoLinkLabel": "About Mercuryo's service"
   },
   "sellTokensDeposit": {
     "title": "Make deposit",
@@ -494,28 +555,6 @@
     "errorMessageLabel": "Error message",
     "unknownError": "Unknown error"
   },
-  "supportTicket": {
-    "cancelButtonLabel": "Cancel",
-    "descriptionLabel": "Description",
-    "descriptionPlaceholder": "Describe your issue…",
-    "emailLabel": "Email",
-    "emailPlaceholder": "Enter your email…",
-    "errors": {
-      "emailRequired": "Email is required",
-      "nameRequired": "Name is required",
-      "descriptionRequired": "Description is required",
-      "submitError": "There was an error trying to submit your ticket. Please try again later."
-    },
-    "nameLabel": "Name",
-    "namePlaceholder": "Enter your name…",
-    "submitTicketButtonLabel": "Submit ticket",
-    "successContent": {
-      "description": "We've received your support ticket and will get back to you soon.",
-      "title": "Ticket submitted successfully!",
-      "closeButtonLabel": "Close"
-    },
-    "title": "Open support ticket"
-  },
   "swapDetails": {
     "title": "Your swap",
     "detailsHeaderLabel": "Details",
@@ -529,10 +568,11 @@
     "receivePanelTokenLabel": "Token",
     "receivePanelAddressLabel": "Receiving address",
     "extraIdToLabel": "Destination tag/memo",
-    "helpButtonLabel": "Need help? Chat with us",
+    "helpButtonLabel": "Need help? Live support",
     "swapLogButtonLabel": "Swap log",
     "saveContactButtonLabel": "Save contact",
-    "contactSavedTooltipLabel": "{{name}} has been saved to your contacts."
+    "contactSavedTooltipLabel": "{{name}} has been saved to your contacts.",
+    "notFound": "We couldn't load the details of this swap"
   },
   "swapDetailsLog": {
     "title": "Swap log",
@@ -609,6 +649,9 @@
     "unsupportedMethodError": "The method {{method}} is not supported",
     "rejectButtonLabel": "Reject",
     "acceptButtonLabel": "Accept",
+    "antiMevDisableUrlNotFoundError": "Unable to disable Anti-MEV: no standard RPC URL is available for the selected network",
+    "antiMevEnableUrlNotFoundError": "Unable to enable Anti-MEV: no Anti-MEV RPC URL is available for the selected network",
+    "antiMevSwitchLabel": "Use Anti-MEV",
     "feeLabel": "Fee",
     "feeOverridesMessage": "The dApp has overwritten the fees",
     "errors": {
@@ -682,6 +725,7 @@
     "descriptionPassword": "For your security, please confirm your action by entering your password.",
     "descriptionNoPassword": "For your security, please confirm your action.",
     "inputPlaceholder": "Enter your password…",
+    "inputLabel": "Password",
     "passwordError": "Password not recognised!",
     "confirmButtonLabel": "Confirm",
     "cancelButtonLabel": "Cancel"
@@ -690,6 +734,7 @@
     "title": "Search Neon",
     "closeButtonLabel": "Close",
     "inputPlaceholder": "Enter your search…",
+    "inputLabel": "Search",
     "idleResultDescription": "Looking for something?",
     "emptyResultDescription": "Nothing found!",
     "resultDescription": "You may be interested in these topics:",
@@ -732,7 +777,7 @@
     }
   },
   "survey": {
-    "description": "We'd love to hear how your experience with NEON has been so far. Your feedback helps us improve, and if you are enjoying the app, a quick review on the Chrome Web Store goes a long way!",
+    "description": "We'd love to hear how your experience with Neon has been so far. Your feedback helps us improve, and if you are enjoying the app, a quick review on the Chrome Web Store goes a long way!",
     "descriptionFeedbackSubmitted": "Your feedback is really appreciated!",
     "detailsInputLabel": "What can we do better?",
     "detailsInputPlaceholder": "Add some more details here…",
