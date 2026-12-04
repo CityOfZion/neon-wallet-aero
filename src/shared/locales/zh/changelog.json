@@ -2,6 +2,20 @@
   "versionLabel": "版本 v{{version}}",
   "notes": [
     {
+      "version": "0.10.0",
+      "date": "2026年12月4日",
+      "changes": [
+        "集成 SwapKit，支持 DeFi 跨链兑换",
+        "支持 24 个单词的助记词",
+        "通过 Mercuryo 买卖加密货币",
+        "Stellar 改进",
+        "WalletConnect 升级",
+        "更多安全自定义选项",
+        "提升稳定性并修复安全问题"
+      ],
+      "url": "https://github.com/CityOfZion/neon-wallet-aero/releases/tag/v0.10.0"
+    },
+    {
       "version": "0.9.1",
       "date": "2026年6月11日",
       "changes": ["支持 Stellar 区块链", "支持 Bitcoin 区块链", "小错误修复"],
