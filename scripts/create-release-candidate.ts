@@ -169,8 +169,9 @@ async function main() {
     await runCommand(`git branch ${branchName}`).catch(() => {})
 
     // Create a temp branch for the release candidate. This branch is important when we are not running this script for
-    // the first time so we need to update the current release candidate branch
-    await runCommand('git checkout -b release-temp')
+    // the first time so we need to update the current release candidate branch. `-B` resets a leftover temp branch from a
+    // previous failed run instead of failing
+    await runCommand('git checkout -B release-temp')
 
     // Merge the latest main into the release candidate branch. Merging (instead of rebasing) keeps the commit hashes,
     // so main and dev share the same history and the next release does not replay already released commits
