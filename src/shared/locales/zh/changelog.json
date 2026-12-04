@@ -1,0 +1,17 @@
+{
+  "versionLabel": "版本 v{{version}}",
+  "notes": [
+    {
+      "version": "0.9.1",
+      "date": "2026年6月11日",
+      "changes": ["支持 Stellar 区块链", "支持 Bitcoin 区块链", "小错误修复"],
+      "url": "https://github.com/CityOfZion/neon-wallet-aero/releases/tag/v0.9.1"
+    },
+    {
+      "version": "0.9.0",
+      "date": "2025年12月1日",
+      "changes": ["首个 Beta 版本发布"],
+      "url": "https://github.com/CityOfZion/neon-wallet-aero/releases/tag/v0.9.0"
+    }
+  ]
+}

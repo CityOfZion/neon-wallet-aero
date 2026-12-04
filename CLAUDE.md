@@ -14,7 +14,11 @@ npm run build       # Lint + typecheck + .env check (scripts/check-env.ts) + pro
 npm run lint        # ESLint
 npm run typecheck   # TypeScript type checking (tsc --noEmit)
 npm run translate   # Translate changed English locale keys to other languages (Claude skill)
+npm run create-release:candidate  # From dev: bump version (first RC), merge main, push `<version>-rc` branch and, if a build is wanted, tag `v<version>-rc` (triggers QA build)
+npm run create-release            # From dev: open PR `<version>-rc` → main (requires gh CLI) and push tag `v<version>` (triggers production build + draft release)
 ```
+
+CircleCI (`.circleci/config.yml`) runs lint + typecheck on every commit and builds only on tags, never on branch pushes. The `v<version>-rc` tag pushed by `create-release:candidate` builds the zip for QA (stored as a build artifact). The `v<version>` tag pushed by `create-release` builds the production zip and creates a **draft** GitHub release (published manually), with a description holding the zip SHA256 checksum and the version's entry from the English changelog `src/shared/locales/en/changelog.json` (written by `scripts/generate-release-notes.ts`). Re-running `create-release` moves the tag and recreates the draft; published releases are never touched. `create-release:candidate` prompts for the English entry and runs `npm run translate` to fill the other locales' `changelog.json`. Env vars (`.env` keys + `GITHUB_TOKEN`) come from CircleCI project settings.
 
 There is no test framework configured. Pre-commit hooks (Husky + lint-staged) run lint and typecheck on staged `.ts`/`.tsx` files.
 

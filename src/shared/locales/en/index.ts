@@ -1,4 +1,4 @@
-import changelog from '../changelog.json'
+import enChangelog from './changelog.json'
 import enCommon from './common.json'
 import enComponents from './components.json'
 import enHooks from './hooks.json'
@@ -7,7 +7,7 @@ import enPages from './pages.json'
 import enSearch from './search.json'
 
 export const enResources = {
-  changelog,
+  changelog: enChangelog,
   common: enCommon,
   pages: enPages,
   components: enComponents,
