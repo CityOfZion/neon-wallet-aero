@@ -340,7 +340,8 @@
       "noAddressesFound": "未找到地址"
     },
     "errors": {
-      "invalidName": "無效姓名"
+      "invalidName": "無效姓名",
+      "nameIsTooLong": "聯絡人名稱最多需 {{amount}} 個字元"
     }
   },
   "contactAddressForm": {

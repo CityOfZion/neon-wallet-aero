@@ -25,6 +25,8 @@ import TbTrash from '@renderer/assets/images/tb-trash.svg?react'
 import type { TModalState } from '@shared/types/modal'
 import type { TContact, TContactAddress } from '@shared/types/store'
 
+const MAX_NAME_LENGTH = 20
+
 type TFormData = {
   name: string
   addresses: TContactAddress[]
@@ -88,6 +90,11 @@ export const SaveContactModal = () => {
       return
     }
 
+    if (nameTrimmed.length > MAX_NAME_LENGTH) {
+      setError('name', t('errors.nameIsTooLong', { amount: MAX_NAME_LENGTH }))
+      return
+    }
+
     const contactData: TContact = {
       name: nameTrimmed,
       addresses: data.addresses,
@@ -109,6 +116,7 @@ export const SaveContactModal = () => {
               label={t('nameInputLabel')}
               clearable
               value={actionData.name}
+              maxLength={MAX_NAME_LENGTH}
               errorMessage={actionState.errors.name}
               onChange={setDataFromEventWrapper('name')}
               placeholder={t('nameInputPlaceholder')}

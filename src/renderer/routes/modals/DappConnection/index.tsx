@@ -77,6 +77,7 @@ export const DappConnectionModal = () => {
           pastable
           clearable
           value={actionData.url}
+          maxLength={500}
           onChange={handleChange}
           errorMessage={actionState.errors.url}
         />

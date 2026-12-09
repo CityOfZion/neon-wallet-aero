@@ -340,7 +340,8 @@
       "noAddressesFound": "未找到地址"
     },
     "errors": {
-      "invalidName": "无效姓名"
+      "invalidName": "无效姓名",
+      "nameIsTooLong": "联系人名称最多为{{amount}}个字符"
     }
   },
   "contactAddressForm": {
