@@ -1,31 +1,116 @@
 version: 2.1
 
-orbs:
-  node: circleci/node@7.0.0
-
-jobs:
-  lint_typecheck:
+executors:
+  node:
     docker:
-      - image: cimg/node:current
+      - image: cimg/node:26.14.0
     working_directory: ~/neon-wallet-aero
+
+commands:
+  install_dependencies:
     steps:
       - checkout
-      - node/install:
-          node-version: '22.14.0'
-      - run: sudo npm install -g npm
       - restore_cache:
-          key: nwa-dependency-cache-{{ checksum "package.json" }}
-      - run: sudo apt-get -y update
+          key: nwa-dependency-cache-{{ checksum "package-lock.json" }}
       - run: npm ci --timeout 1500000
       - save_cache:
           key: nwa-dependency-cache-{{ checksum "package-lock.json" }}
           paths:
             - ~/.npm
-            - ./node_modules
+
+jobs:
+  lint_typecheck:
+    executor: node
+    steps:
+      - install_dependencies
+      - run: npx eslint .
+      - run: npm run typecheck
+
+  # Requires the env vars validated by scripts/check-env.ts (plus SENTRY_* for source map upload) set in the CircleCI
+  # project settings
+  build:
+    executor: node
+    steps:
+      - install_dependencies
+      - run:
+          command: npm run build
+          no_output_timeout: 20m
+      - store_artifacts:
+          path: release
+          destination: release
+      # Only on production release tags (v<version>, pushed by `npm run create-release`)
+      - when:
+          condition:
+            matches:
+              pattern: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+              value: << pipeline.git.tag >>
+          steps:
+            # Build checksums + "What's New" from changelog.json, same pattern as the Neon Wallet Desktop releases
+            - run: npm run generate-release-notes
+            - persist_to_workspace:
+                root: .
+                paths:
+                  - release
+                  - release-notes.md
+
+  # Requires GITHUB_TOKEN (with contents write permission) set in the CircleCI project settings
+  draft_release:
+    executor: node
+    steps:
+      - checkout
+      - attach_workspace:
+          at: .
+      - run:
+          name: Install GitHub CLI
+          command: |
+            GH_VERSION=2.63.2
+            curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_amd64.tar.gz" | tar xz -C /tmp
+            sudo mv "/tmp/gh_${GH_VERSION}_linux_amd64/bin/gh" /usr/local/bin/gh
+      - run:
+          name: Create draft GitHub release
+          command: |
+            export GH_TOKEN="$GITHUB_TOKEN"
+            VERSION=$(node -p "require('./package.json').version")
+
+            if [ "$CIRCLE_TAG" != "v$VERSION" ]; then
+              echo "Tag $CIRCLE_TAG does not match package.json version $VERSION."
+              exit 1
+            fi
+
+            # A draft left by a previous run of `npm run create-release` is replaced; a published release is never touched
+            IS_DRAFT=$(gh release view "$CIRCLE_TAG" --json isDraft --jq .isDraft 2> /dev/null || echo "none")
+            if [ "$IS_DRAFT" = "false" ]; then
+              echo "Release $CIRCLE_TAG is already published."
+              exit 1
+            elif [ "$IS_DRAFT" = "true" ]; then
+              echo "Deleting the previous draft release $CIRCLE_TAG."
+              gh release delete "$CIRCLE_TAG" --yes
+            fi
+
+            gh release create "$CIRCLE_TAG" release/*.zip --draft --verify-tag --title "$VERSION" --notes-file release-notes.md
 
 workflows:
-  version: 2
   verify_commit:
     jobs:
-      # run test on every commit
+      # Run lint and typecheck on every commit
       - lint_typecheck
+
+  build_release:
+    jobs:
+      # Only tags trigger builds, branch pushes never do:
+      # - v<version>-rc (pushed by `npm run create-release:candidate`): zip stored as CircleCI artifact for QA
+      # - v<version> (pushed by `npm run create-release`): production zip + draft GitHub release, published manually
+      - build:
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v[0-9]+\.[0-9]+\.[0-9]+(-rc)?$/
+      - draft_release:
+          requires:
+            - build
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v[0-9]+\.[0-9]+\.[0-9]+$/

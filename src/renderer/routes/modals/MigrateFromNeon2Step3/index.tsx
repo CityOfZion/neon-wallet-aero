@@ -7,12 +7,14 @@ import { Button } from '@renderer/components/Button'
 import { Checkbox } from '@renderer/components/Checkbox'
 import { Separator } from '@renderer/components/Separator'
 
+import { AccountHelper } from '@renderer/helpers/AccountHelper'
+
 import { useAccountUtils } from '@renderer/hooks/useAccountUtils'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
 
 import { BottomModalLayout } from '@renderer/layouts/BottomModalLayout'
 
-import type { TUseNeonMigrateAccountsSchema } from '@shared/types/hooks'
+import type { TUseImportNep6Account } from '@shared/types/hooks'
 import type { TModalState } from '@shared/types/modal'
 
 export const MigrateFromNeon2Step3Modal = () => {
@@ -21,26 +23,29 @@ export const MigrateFromNeon2Step3Modal = () => {
   const { modalNavigateWrapper } = useModalNavigate()
   const { doesAccountExist } = useAccountUtils()
 
-  const [selectedAccountsToMigrate, setSelectedAccountsToMigrate] = useState<TUseNeonMigrateAccountsSchema[]>([])
+  const [accounts, setAccounts] = useState<TUseImportNep6Account[]>([])
 
-  const handleSelect = (account: TUseNeonMigrateAccountsSchema) => {
-    setSelectedAccountsToMigrate(prev => {
-      const index = prev.findIndex(prevAccount => prevAccount.address === account.address)
+  const selectableAccounts = content.accounts.filter(account => !doesAccountExist(account))
+
+  const handleToggleAccount = (account: TUseImportNep6Account) => {
+    setAccounts(previousAccounts => {
+      const index = previousAccounts.findIndex(AccountHelper.predicate(account))
 
       if (index === -1) {
-        return [...prev, account]
+        return [...previousAccounts, account]
       }
 
-      return prev.filter(prevAccount => prevAccount.address !== account.address)
+      return previousAccounts.filter(AccountHelper.predicateNot(account))
     })
   }
 
-  const handleSelectAll = () => {
-    const filteredContent = content.accounts.filter(account => {
-      return !doesAccountExist(account)
-    })
+  const isDisabled = selectableAccounts.length === 0
 
-    setSelectedAccountsToMigrate(filteredContent)
+  const areAllAccountsSelected =
+    !isDisabled && selectableAccounts.every(account => accounts.some(AccountHelper.predicate(account)))
+
+  const handleToggleAllAccounts = () => {
+    setAccounts(areAllAccountsSelected ? [] : selectableAccounts)
   }
 
   return (
@@ -51,17 +56,23 @@ export const MigrateFromNeon2Step3Modal = () => {
         <div className="mt-8 flex w-full justify-between">
           <p className="font-bold text-gray-100 uppercase">{t('selectLabel')}</p>
 
-          <Button label={t('selectAllButtonLabel')} variant="text-slim" flat onClick={handleSelectAll} />
+          <Button
+            label={areAllAccountsSelected ? t('deselectAllButtonLabel') : t('selectAllButtonLabel')}
+            variant="text-slim"
+            flat
+            onClick={handleToggleAllAccounts}
+            disabled={isDisabled}
+          />
         </div>
 
-        <ul className="mt-1 flex min-h-0 w-full flex-grow flex-col overflow-y-auto pr-2">
+        <ul className="mt-1 flex min-h-0 w-full grow flex-col overflow-y-auto pr-2">
           {content.accounts.map((account, index) => {
             const isExistingAccount = doesAccountExist(account)
-            const isChecked = selectedAccountsToMigrate.some(selectAccount => selectAccount.address === account.address)
+            const isChecked = accounts.some(AccountHelper.predicate(account))
 
             return (
               <li key={account.address} className="flex w-full flex-col">
-                <div className="flex items-center justify-between py-4">
+                <label className="flex items-center justify-between py-4">
                   <div className="flex items-center">
                     <BlockchainIcon className="mr-2" blockchain={account.blockchain} />
 
@@ -77,11 +88,11 @@ export const MigrateFromNeon2Step3Modal = () => {
                   </div>
 
                   <Checkbox
-                    onClick={handleSelect.bind(null, account)}
+                    onClick={handleToggleAccount.bind(null, account)}
                     checked={isChecked}
                     disabled={isExistingAccount}
                   />
-                </div>
+                </label>
 
                 {index < content.accounts.length - 1 && <Separator />}
               </li>
@@ -90,15 +101,18 @@ export const MigrateFromNeon2Step3Modal = () => {
         </ul>
 
         <span className="text-blue my-3.5 text-center text-sm font-bold">
-          {t('selectedQuantity', { selected: selectedAccountsToMigrate.length, total: content.accounts.length })}
+          {t('selectedQuantity', {
+            selected: accounts.length,
+            count: content.accounts.length,
+          })}
         </span>
       </div>
       <Button
         label={t('buttonLabel')}
         variant="card"
-        disabled={selectedAccountsToMigrate.length <= 0}
+        disabled={accounts.length <= 0}
         onClick={modalNavigateWrapper('migrate-from-neon2-4', {
-          state: { selectedAccountsToMigrate, content, onDecrypt },
+          state: { accounts, content, onDecrypt },
         })}
       />
     </BottomModalLayout>

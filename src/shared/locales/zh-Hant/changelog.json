@@ -1,0 +1,31 @@
+{
+  "versionLabel": "版本 v{{version}}",
+  "notes": [
+    {
+      "version": "0.10.0",
+      "date": "2026年12月4日",
+      "changes": [
+        "整合 SwapKit，支援 DeFi 跨鏈兌換",
+        "支援 24 個單字的助記詞",
+        "透過 Mercuryo 買賣加密貨幣",
+        "Stellar 改進",
+        "WalletConnect 升級",
+        "更多安全性自訂選項",
+        "提升穩定性並修正安全性問題"
+      ],
+      "url": "https://github.com/CityOfZion/neon-wallet-aero/releases/tag/v0.10.0"
+    },
+    {
+      "version": "0.9.1",
+      "date": "2026年6月11日",
+      "changes": ["支援 Stellar 區塊鏈", "支援 Bitcoin 區塊鏈", "小錯誤修正"],
+      "url": "https://github.com/CityOfZion/neon-wallet-aero/releases/tag/v0.9.1"
+    },
+    {
+      "version": "0.9.0",
+      "date": "2025年12月1日",
+      "changes": ["首個 Beta 版本發佈"],
+      "url": "https://github.com/CityOfZion/neon-wallet-aero/releases/tag/v0.9.0"
+    }
+  ]
+}

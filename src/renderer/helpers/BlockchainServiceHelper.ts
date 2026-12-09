@@ -1,21 +1,22 @@
 import { BSKeychainHelper, hasLedger, type TBSAccount } from '@cityofzion/blockchain-service'
 import { BSBitcoinConstants } from '@cityofzion/bs-bitcoin'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 
-import type { TBlockchainServiceKey, TBSAggregator } from '@shared/types/blockchain'
+import { EncryptionHelper } from '@shared/helpers/EncryptionHelper'
+import { AppError } from '@shared/helpers/ErrorHelper'
+import { I18nextHelper } from '@shared/helpers/I18nextHelper'
+import type { TBSAggregator } from '@shared/types/blockchain'
 import type { TAccount } from '@shared/types/store'
 
-import { EncryptionHelper } from './EncryptionHelper'
-import { AppError } from './ErrorHelper'
-import { I18nextHelper } from './I18nextHelper'
 import { ReduxHelper } from './ReduxHelper'
 
 const { t } = I18nextHelper.get()
 
 export class BlockchainServiceHelper {
   static bsAggregator: TBSAggregator
-  static blockchainNames: TBlockchainServiceKey[]
+  static blockchainNames: TBSServiceName[]
 
-  static async #getHardwareWalletTransport(account: TBSAccount<TBlockchainServiceKey>) {
+  static async #getHardwareWalletTransport(account: TBSAccount<TBSServiceName>) {
     try {
       // Dynamically import to avoid circular dependency
       const { HardwareWalletHelper } = await import('./HardwareWalletHelper')
@@ -26,7 +27,7 @@ export class BlockchainServiceHelper {
     }
   }
 
-  static doesBlockchainSupported(blockchain: string): blockchain is TBlockchainServiceKey {
+  static doesBlockchainSupported(blockchain: string): blockchain is TBSServiceName {
     return Object.prototype.hasOwnProperty.call(this.bsAggregator.blockchainServicesByName, blockchain)
   }
 
@@ -72,9 +73,10 @@ export class BlockchainServiceHelper {
     ])
 
     this.bsAggregator = new BSAggregator(services)
-    this.blockchainNames = services.map(service => service.name) as TBlockchainServiceKey[]
+    this.blockchainNames = services.map(service => service.name) as TBSServiceName[]
   }
-  static async getServiceAccount<T extends TBlockchainServiceKey>(account: TAccount<T>): Promise<TBSAccount<T>> {
+
+  static async getServiceAccount<T extends TBSServiceName>(account: TAccount<T>): Promise<TBSAccount<T>> {
     if (!account.encryptedKey) {
       throw new AppError(t('common:errors.unexpectedError'))
     }

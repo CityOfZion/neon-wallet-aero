@@ -51,6 +51,12 @@
     "title": "Gesamtgebühr",
     "value": "Wert"
   },
+  "transactionMemoActionStep": {
+    "title": "Memo",
+    "optionalLabel": "Optional",
+    "placeholder": "Memo eingeben…",
+    "invalidMemo": "Ungültiges Memo"
+  },
   "transactionActivityList": {
     "exportTransactionsButtonLabel": "Transaktionen exportieren",
     "items": {
@@ -117,6 +123,7 @@
     "nextYearButtonLabel": "Zu den nächsten Jahren"
   },
   "networkBanner": {
-    "testnetLabel": "Testnet-Netzwerk"
+    "nonMainnetLabel_one": "Nicht-Mainnet-Netzwerk",
+    "nonMainnetLabel_other": "Nicht-Mainnet-Netzwerke"
   }
 }

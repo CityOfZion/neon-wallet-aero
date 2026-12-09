@@ -7,8 +7,6 @@ import { Outlet } from 'react-router-dom'
 import { SplashScreen } from '@renderer/components/SplashScreen'
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
-import { EnvHelper } from '@renderer/helpers/EnvHelper'
-import { I18nextHelper } from '@renderer/helpers/I18nextHelper'
 import { LazyHelper } from '@renderer/helpers/LazyHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { ReactQueryHelper } from '@renderer/helpers/ReactQueryHelper'
@@ -23,6 +21,8 @@ import { modalsRouter } from '@renderer/routes/modals-router'
 import { ModalRouterProvider } from '@renderer/contexts/ModalRouterContext'
 import { authReducerActions } from '@renderer/store/reducers/auth'
 import { settingsReducerActions } from '@renderer/store/reducers/settings'
+import { EnvHelper } from '@shared/helpers/EnvHelper'
+import { I18nextHelper } from '@shared/helpers/I18nextHelper'
 import { rendererApi } from '@shared/message-api/renderer'
 
 const ToastProvider = lazy(() =>

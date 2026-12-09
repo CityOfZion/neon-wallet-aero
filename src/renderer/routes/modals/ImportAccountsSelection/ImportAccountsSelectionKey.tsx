@@ -1,8 +1,8 @@
 import type { TBSAccount } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
-import { AppError } from '@renderer/helpers/ErrorHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
@@ -12,22 +12,23 @@ import { useActions } from '@renderer/hooks/useActions'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
 import { useMountUnsafe } from '@renderer/hooks/useMount'
 
-import type { TBlockchainServiceKey } from '@shared/types/blockchain'
+import { AppError } from '@shared/helpers/ErrorHelper'
 
 import type { TBlockchainAccounts } from '.'
 import { ImportAccountsSelectionForm } from './ImportAccountsSelectionForm'
 
 type TActionsData = {
   blockchainAccounts: TBlockchainAccounts
-  selectedAccounts: TBSAccount<TBlockchainServiceKey>[]
+  selectedAccounts: TBSAccount<TBSServiceName>[]
 }
 
 type TProps = {
   value: string
-  onSubmit: (selectedAccounts: TBSAccount<TBlockchainServiceKey>[]) => Promise<void>
+  showSuccessToast: boolean
+  onSubmit: (selectedAccounts: TBSAccount<TBSServiceName>[]) => Promise<void>
 }
 
-export const ImportAccountsSelectionKey = ({ value, onSubmit }: TProps) => {
+export const ImportAccountsSelectionKey = ({ value, showSuccessToast, onSubmit }: TProps) => {
   const { t } = useTranslation('modals', { keyPrefix: 'importAccountsSelection' })
 
   const { modalErase } = useModalNavigate()
@@ -43,7 +44,7 @@ export const ImportAccountsSelectionKey = ({ value, onSubmit }: TProps) => {
 
   const isDisabled = actionState.isActing || !actionState.isValid || selectedAccounts.length === 0
 
-  const handleSelectAccounts = (newSelectedAccounts: TBSAccount<TBlockchainServiceKey>[]) => {
+  const handleSelectAccounts = (newSelectedAccounts: TBSAccount<TBSServiceName>[]) => {
     setData({ selectedAccounts: newSelectedAccounts })
   }
 
@@ -53,7 +54,7 @@ export const ImportAccountsSelectionKey = ({ value, onSubmit }: TProps) => {
     try {
       await onSubmit(selectedAccounts)
 
-      ToastHelper.success({ message: t('successes.accountsImported') })
+      if (showSuccessToast) ToastHelper.success({ message: t('successes.accountsImported') })
 
       modalErase('bottom')
     } catch (error) {
@@ -75,8 +76,6 @@ export const ImportAccountsSelectionKey = ({ value, onSubmit }: TProps) => {
     })
 
     setData({ blockchainAccounts: newBlockchainAccounts })
-
-    handleSelectAccounts(Object.values(newBlockchainAccounts).flat())
   }, 500)
 
   return (

@@ -1,4 +1,5 @@
 import { BSBigHumanAmount, BSBigNumber, type TBSToken } from '@cityofzion/blockchain-service'
+import type { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@renderer/components/Button'
@@ -31,16 +32,19 @@ const StellarPersistTrustlines = () => {
 
   const { actionData, actionState, setData, setError, handleAct } = useActions<TActionsData>({
     token,
-    limit: limit || '',
+    limit: new BSBigHumanAmount(limit).isGreaterThan(0) ? limit! : '',
     isLimitFormatting: false,
   })
 
-  const handleLimitChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const limit = event.target.value
+  const handleLimitChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const limit = event.target.value.trim()
+    const isLimitFormatting = !!limit
 
-    setData({ limit, isLimitFormatting: true })
+    setData({ limit, isLimitFormatting })
 
     debounce(() => {
+      if (!isLimitFormatting) return
+
       setData({
         limit: new BSBigHumanAmount(limit, actionData.token?.decimals).toFormatted(),
         isLimitFormatting: false,
@@ -73,6 +77,7 @@ const StellarPersistTrustlines = () => {
           </span>
 
           <SearchableTokenSelect.Root
+            blockchain={stellarAccount.blockchain}
             value={actionData.token}
             onValueChange={token => setData({ token })}
             onSearch={getTrustlineTokens}
@@ -94,22 +99,29 @@ const StellarPersistTrustlines = () => {
         </div>
 
         <Input
+          id="limit"
+          name="limit"
           label={t('limitLabel')}
           placeholder={t('limitPlaceholder')}
           type="text"
-          id="limit"
           inputMode="decimal"
-          name="limit"
-          compacted
-          contentClassName="bg-asphalt"
-          disabled={!actionData.token || actionState.isActing}
           value={actionData.limit}
-          onChange={handleLimitChange}
+          contentClassName="bg-asphalt px-2"
           errorMessage={actionState.errors.limit}
+          compacted
+          disabled={!actionData.token || actionState.isActing}
           loading={actionData.isLimitFormatting}
+          onChange={handleLimitChange}
         />
 
-        <Button type="submit" className="mt-auto" label={t('saveButtonLabel')} loading={actionState.isActing} flat />
+        <Button
+          label={t('saveButtonLabel')}
+          type="submit"
+          className="mt-auto"
+          flat
+          loading={actionState.isActing}
+          disabled={!actionData.token || actionData.isLimitFormatting}
+        />
       </form>
     </BottomModalLayout>
   )

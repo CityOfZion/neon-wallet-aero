@@ -1,46 +1,80 @@
+import { Fragment, useState } from 'react'
+
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
 import { Button } from '@renderer/components/Button'
+import { Checkbox } from '@renderer/components/Checkbox'
+import { ImportPasswordRow } from '@renderer/components/ImportPasswordRow'
+import { ImportSharedPassword } from '@renderer/components/ImportSharedPassword'
+import { ImportSuccessContent } from '@renderer/components/ImportSuccessContent'
 import { Separator } from '@renderer/components/Separator'
 
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
 import { useActions } from '@renderer/hooks/useActions'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
-import { useNeonImportMigrate } from '@renderer/hooks/useNeonMigrate'
+import { useNeonMigrateFile } from '@renderer/hooks/useNeonMigrateFile'
 
 import { BottomModalLayout } from '@renderer/layouts/BottomModalLayout'
 
-import type { TUseNeonMigrateAccountsSchema, TUseNeonMigrateDecryptedAccountSchema } from '@shared/types/hooks'
+import { AppError } from '@shared/helpers/ErrorHelper'
+import type { TUseImportNep6Account, TUseImportNep6DecryptedAccount } from '@shared/types/hooks'
 import type { TModalState } from '@shared/types/modal'
 
-import { MigrateFromNeon2Password } from './MigrateFromNeon2Password'
-import { MigrateFromNeon2SuccessContent } from './MigrateFromNeon2SuccessContent'
-
-type TActionData = {
-  decryptedAccounts: TUseNeonMigrateDecryptedAccountSchema[]
+type TActionsData = {
+  decryptedAccounts: TUseImportNep6DecryptedAccount[]
 }
 
 export const MigrateFromNeon2Step4Modal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'migrateWallets' })
-  const { selectedAccountsToMigrate, content, onDecrypt } = useModalState<TModalState<'migrate-from-neon2-4'>>()
-  const { actionData, actionState, setData, handleAct } = useActions<TActionData>({
+  const { accounts, content, onDecrypt } = useModalState<TModalState<'migrate-from-neon2-4'>>()
+  const { actionData, actionState, setData, handleAct } = useActions<TActionsData>({
     decryptedAccounts: [],
   })
-  const { handleTryDecryptAccount, handleGenerateData, handleImportBackupData } = useNeonImportMigrate()
+  const { handleTryDecryptAccount, handleGenerateData, handleImportBackupData } = useNeonMigrateFile()
   const { modalNavigate, modalErase } = useModalNavigate()
   const navigate = useNavigate()
 
-  const handlePasswordSubmit = async (accountToMigrate: TUseNeonMigrateAccountsSchema, password: string) => {
-    const decryptedAccount = await handleTryDecryptAccount(accountToMigrate, password)
+  const hasMultipleAccounts = accounts.length > 1
+  const [samePassword, setSamePassword] = useState(hasMultipleAccounts)
+
+  const handlePasswordSubmit = async (account: TUseImportNep6Account, password: string) => {
+    const decryptedAccount = await handleTryDecryptAccount(account, password)
 
     if (!decryptedAccount) return
 
-    setData(prev => ({ ...prev, decryptedAccounts: [...prev.decryptedAccounts, decryptedAccount] }))
+    setData(previousData => ({
+      ...previousData,
+      decryptedAccounts: [...previousData.decryptedAccounts, decryptedAccount],
+    }))
   }
 
-  const handleMigrate = async (data: TActionData) => {
+  const handleSamePasswordSubmit = async (password: string) => {
+    try {
+      const decryptedAccounts: TUseImportNep6DecryptedAccount[] = []
+
+      for (const account of accounts) {
+        const decryptedAccount = await handleTryDecryptAccount(account, password)
+
+        if (!decryptedAccount) throw new AppError(t('step4.passwordError'))
+
+        decryptedAccounts.push(decryptedAccount)
+      }
+
+      setData(previousData => ({ ...previousData, decryptedAccounts }))
+    } catch (error) {
+      setData(previousData => ({ ...previousData, decryptedAccounts: [] }))
+      throw error
+    }
+  }
+
+  const handleToggleSamePassword = (checked: boolean) => {
+    setSamePassword(checked)
+    setData(previousData => ({ ...previousData, decryptedAccounts: [] }))
+  }
+
+  const handleMigrate = async (data: TActionsData) => {
     const generatedData = handleGenerateData(content, data.decryptedAccounts)
 
     const handleEraseModal = () => {
@@ -60,7 +94,7 @@ export const MigrateFromNeon2Step4Modal = () => {
         state: {
           heading: t('step4.success.title'),
           subtitle: t('step4.success.subtitle'),
-          content: <MigrateFromNeon2SuccessContent accounts={accounts} />,
+          content: <ImportSuccessContent accounts={accounts} />,
           footer: (
             <Button
               label={t('step4.success.returnToSettingsButtonLabel')}
@@ -79,23 +113,43 @@ export const MigrateFromNeon2Step4Modal = () => {
     }
   }
 
-  const isDisabled = selectedAccountsToMigrate.some(
-    account => !actionData.decryptedAccounts.some(decryptedAccount => decryptedAccount.address === account.address)
-  )
+  const isDisabled = accounts.length !== actionData.decryptedAccounts.length
 
   return (
     <BottomModalLayout heading={t('step4.title')}>
       <p className="text-center text-white">{t('step4.description')}</p>
 
-      <ul className="mt-1 mb-3 flex min-h-0 w-full flex-grow flex-col overflow-y-auto pr-2">
-        {selectedAccountsToMigrate.map((accountToMigrate, index) => (
-          <li key={accountToMigrate.address} className="flex flex-col">
-            <MigrateFromNeon2Password accountToMigrate={accountToMigrate} onSubmit={handlePasswordSubmit} />
+      {hasMultipleAccounts && (
+        <label className="mt-4 flex w-fit cursor-pointer items-center gap-2 px-2">
+          <Checkbox checked={samePassword} onCheckedChange={handleToggleSamePassword} />
+          <span className="text-xs text-gray-100">{t('step4.useSamePasswordLabel')}</span>
+        </label>
+      )}
 
-            {index < selectedAccountsToMigrate.length - 1 && <Separator />}
-          </li>
-        ))}
-      </ul>
+      <div className="mt-1 mb-3 flex min-h-0 w-full grow flex-col overflow-y-auto pr-2">
+        {samePassword ? (
+          <ImportSharedPassword
+            inputLabel={t('step4.inputLabel')}
+            inputPlaceholder={t('step4.inputPlaceholder')}
+            error={t('step4.passwordError')}
+            onSubmit={handleSamePasswordSubmit}
+          />
+        ) : (
+          accounts.map((account, index) => (
+            <Fragment key={account.address}>
+              <ImportPasswordRow
+                account={account}
+                inputLabel={t('step4.inputLabel')}
+                inputPlaceholder={t('step4.inputPlaceholder')}
+                error={t('step4.passwordError')}
+                onSubmit={handlePasswordSubmit}
+              />
+
+              {index < accounts.length - 1 && <Separator />}
+            </Fragment>
+          ))
+        )}
+      </div>
 
       <Button
         label={t('step4.buttonLabel')}

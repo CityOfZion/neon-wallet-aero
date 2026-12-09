@@ -1,36 +1,26 @@
-import type {
-  IBlockchainService,
-  TBridgeToken,
-  TBSAccount,
-  TBSBridgeName,
-  TBSToken,
-} from '@cityofzion/blockchain-service'
-import type { SimpleSwapOrchestrator, TWalletKitHelperSessionDetails } from '@cityofzion/bs-multichain'
+import type { IBlockchainService, TBridgeToken, TBSBridgeName, TBSToken } from '@cityofzion/blockchain-service'
+import type { ISwapOrchestrator, TBSServiceName, TWalletKitHelperSessionDetails } from '@cityofzion/bs-multichain'
 import type { TBSNeo3Name, TVoteServiceCandidate } from '@cityofzion/bs-neo3'
 import type { TBSStellarName } from '@cityofzion/bs-stellar'
-import type { ErrorResponse } from '@walletconnect/jsonrpc-utils'
 import type { PendingRequestTypes, ProposalTypes, SessionTypes } from '@walletconnect/types'
 import type { JSX } from 'react'
 
+import type { TButtonProps } from '@renderer/components/Button'
+
+import type { TImportAccountsSelectionAccount } from '@renderer/routes/modals/ImportAccountsSelection'
 import type { TBuyAndSellTokensDepositActions } from '@renderer/routes/tab/BuyAndSellTokens'
 
-import type { TBlockchainServiceKey } from '@shared/types/blockchain'
+import type { TNetwork } from '@shared/types/blockchain'
 import type {
-  TUseNeonMigrateAccountsSchema,
+  TUseImportNep6Account,
   TUseNeonMigrateGeneratedData,
   TUseNeonMigrateParsedContent,
+  TUseNep6GeneratedData,
+  TUseNep6ParsedContent,
   TUseTransactionsTransaction,
 } from '@shared/types/hooks'
 
-import type {
-  TAccount,
-  TAccountType,
-  TContact,
-  TContactAddress,
-  TImportAccountsSelectionType,
-  TSwapRecord,
-  TWallet,
-} from './store'
+import type { TAccount, TAccountType, TContact, TContactAddress, TImportAccountsSelectionType, TWallet } from './store'
 
 type TWalletSelectionModalState = {
   selectedWallet?: TWallet
@@ -68,7 +58,7 @@ type TAccountEditModalState = {
 type TAccountSelectionByBlockchainModalState = {
   description?: string
   submitButtonLabel?: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   selectedWallet: TWallet
   selectedAccount?: TAccount
   onSelect(account: TAccount, wallet: TWallet): void
@@ -77,21 +67,23 @@ type TAccountSelectionByBlockchainModalState = {
 type TImportAccountsSelectionModalState = {
   value: string
   type: TImportAccountsSelectionType
-  onSubmit: (selectedAccounts: TBSAccount<TBlockchainServiceKey>[]) => Promise<void>
+  showSuccessToast?: boolean
+  onSubmit: (selectedAccounts: TImportAccountsSelectionAccount[]) => Promise<void>
 }
 
 type TBlockchainSelectionModalState = {
   heading: string
   description: string
   isMulti?: boolean
-  onSelect: (blockchains: TBlockchainServiceKey[]) => void
+  submitButtonProps?: TButtonProps
+  onSelect: (blockchains: TBSServiceName[]) => void | Promise<void>
 }
 
 type TDecryptKeyModalState = {
   heading: string
   description: string
   encryptedKey: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   onSubmit: (key: string) => Promise<void>
 }
 
@@ -144,9 +136,20 @@ type TMigrateFromNeon2Step3ModalState = {
 }
 
 type TMigrateFromNeon2Step4ModalState = {
-  selectedAccountsToMigrate: TUseNeonMigrateAccountsSchema[]
+  accounts: TUseImportNep6Account[]
   content: TUseNeonMigrateParsedContent
   onDecrypt?: (generatedData: TUseNeonMigrateGeneratedData) => void
+}
+
+type TNep6BackupImportStep3ModalState = {
+  content: TUseNep6ParsedContent
+  onDecrypt?: (generatedData: TUseNep6GeneratedData) => void
+}
+
+type TNep6BackupImportStep4ModalState = {
+  accounts: TUseImportNep6Account[]
+  content: TUseNep6ParsedContent
+  onDecrypt?: (generatedData: TUseNep6GeneratedData) => void
 }
 
 type TSuccessModalState = {
@@ -190,23 +193,28 @@ type TDeleteContactAddressModalState = {
 }
 
 type TSwapDetailsModalState = {
-  swapRecord: TSwapRecord
+  orderId: string
 }
 
 type TSwapConfirmationModalState = {
-  swapRecord: TSwapRecord
-  swapOrchestrator: SimpleSwapOrchestrator
+  account: TAccount
+  swapOrchestrator: ISwapOrchestrator
 }
 
 type TNetworkSelectionModalState = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
 }
 
 type TNetworkUrlSelectionModalState = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
 }
 
-type TAccountReceiveSelectionModalState<N extends TBlockchainServiceKey = TBlockchainServiceKey> = {
+type TSaveCustomNetworkModalState = {
+  blockchain: TBSServiceName
+  network?: TNetwork
+}
+
+type TAccountReceiveSelectionModalState<N extends TBSServiceName = TBSServiceName> = {
   accountTypes?: 'standard' | 'hardware'
   blockchain?: N
   selectedAccount?: TAccount<N>
@@ -251,7 +259,7 @@ type TSellTokensDepositErrorModalState = {
 }
 
 type TSwapDetailsLogModalState = {
-  swapRecord: TSwapRecord
+  orderId: string
 }
 
 type TNeo3VoteCandidateDetailsModalState = {
@@ -288,7 +296,7 @@ type TDappPermissionModalState = {
   request: PendingRequestTypes.Struct
   sessionDetails: TWalletKitHelperSessionDetails
   sessionAccount: TAccount
-  onReject: (reason?: ErrorResponse) => Promise<void>
+  onReject: (error?: unknown) => Promise<void>
   onAccept: () => Promise<any>
 }
 
@@ -303,7 +311,7 @@ type TDappPermissionContractDetailsModalState = {
   session: SessionTypes.Struct
   hash: string
   operation: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   values: any[]
   onReject: () => void
 }
@@ -355,6 +363,8 @@ export type TModalRouterRouteTypes = {
   'export-mnemonic': TExportMnemonicModalState
   'migrate-from-neon2-3': TMigrateFromNeon2Step3ModalState
   'migrate-from-neon2-4': TMigrateFromNeon2Step4ModalState
+  'nep6-backup-import-step-3': TNep6BackupImportStep3ModalState
+  'nep6-backup-import-step-4': TNep6BackupImportStep4ModalState
   success: TSuccessModalState
   error: TErrorModalState
   'contact-details': TContactDetailsModalState
@@ -368,6 +378,7 @@ export type TModalRouterRouteTypes = {
   'swap-confirmation': TSwapConfirmationModalState
   'network-selection': TNetworkSelectionModalState
   'network-url-selection': TNetworkUrlSelectionModalState
+  'save-custom-network': TSaveCustomNetworkModalState
   'account-receive-selection': TAccountReceiveSelectionModalState
   'neo3-neox-bridge-info': undefined
   'neo3-neox-bridge-confirmation': TNeo3NeoXBridgeConfirmationModalState
@@ -390,7 +401,6 @@ export type TModalRouterRouteTypes = {
   'dapp-permission-contract-details': TDappPermissionContractDetailsModalState
   search: TSearchModalState
   'hide-fraudulent-token': THideFraudulentTokenModalState
-  'support-ticket': undefined
   'export-transactions': TExportTransactionsModalState
   survey: undefined
   'stellar-persist-trustline': TStellarPersistTrustlinesModalState

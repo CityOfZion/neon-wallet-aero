@@ -51,6 +51,12 @@
     "title": "Total fee",
     "value": "Value"
   },
+  "transactionMemoActionStep": {
+    "title": "Memo",
+    "optionalLabel": "Optional",
+    "placeholder": "Enter a memo…",
+    "invalidMemo": "Invalid memo"
+  },
   "transactionActivityList": {
     "exportTransactionsButtonLabel": "Export transactions",
     "items": {
@@ -80,7 +86,7 @@
       "notFoundDescription": "Make a transaction and it'll appear here"
     }
   },
-   "searchableToken": {
+  "searchableToken": {
     "placeholder": "Search token…",
     "emptyMessage": "Type to search for a token",
     "notFoundMessage": "No tokens found"
@@ -117,6 +123,7 @@
     "nextYearButtonLabel": "Go to the next years"
   },
   "networkBanner": {
-    "testnetLabel": "Testnet network"
+    "nonMainnetLabel_one": "Non-mainnet network",
+    "nonMainnetLabel_other": "Non-mainnet networks"
   }
 }

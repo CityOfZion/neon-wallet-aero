@@ -1,14 +1,12 @@
 import { useEffect } from 'react'
 
-import type { TWalletKitHelperSessionDetails } from '@cityofzion/bs-multichain'
-import { BSNeoXConstants } from '@cityofzion/bs-neox'
-import type { ErrorResponse } from '@walletconnect/jsonrpc-utils'
+import type { TBSServiceName, TWalletKitHelperSessionDetails } from '@cityofzion/bs-multichain'
 import type { PendingRequestTypes, SessionTypes } from '@walletconnect/types'
 import type { JSX } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { WalletConnectError } from '@renderer/helpers/ErrorHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
+import { NetworkHelper } from '@renderer/helpers/NetworkHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
 import { useConfirmAction } from '@renderer/hooks/useConfirmAction'
@@ -18,8 +16,8 @@ import { useSelectedNetworkSelector } from '@renderer/hooks/useSettingsSelector'
 
 import { BottomModalLayout } from '@renderer/layouts/BottomModalLayout'
 
+import { WalletConnectError } from '@shared/helpers/ErrorHelper'
 import { rendererApi } from '@shared/message-api/renderer'
-import type { TBlockchainServiceKey } from '@shared/types/blockchain'
 import type { TModalState } from '@shared/types/modal'
 import type { TAccount } from '@shared/types/store'
 
@@ -34,13 +32,13 @@ export type TDappPermissionProps = {
   sessionDetails: TWalletKitHelperSessionDetails
   sessionAccount: TAccount
   onAccept: () => void
-  onReject: (reason?: ErrorResponse, toastMessage?: string) => void
+  onReject: (error?: unknown, toastMessage?: string) => void
   isAccepting: boolean
   isRejecting: boolean
 }
 
 const CUSTOM_CONTENT_BY_REQUEST: Partial<
-  Record<TBlockchainServiceKey, Record<string, (props: TDappPermissionProps) => JSX.Element>>
+  Record<TBSServiceName, Record<string, (props: TDappPermissionProps) => JSX.Element>>
 > = {
   neo3: {
     invokeFunction: DappPermissionInvokeNeo3Content,
@@ -59,8 +57,8 @@ export const DappPermissionModal = () => {
 
   const { network } = useSelectedNetworkSelector(blockchain)
 
-  const [isRejecting, startReject] = usePressOnce(async (reason?: ErrorResponse, toastMessage?: string) => {
-    await onReject(reason)
+  const [isRejecting, startReject] = usePressOnce(async (error?: unknown, toastMessage?: string) => {
+    await onReject(error)
     modalErase('bottom')
     ToastHelper.error({ message: toastMessage || t('errors.cancelled'), id: 'dapp-permission-cancel' })
   })
@@ -79,7 +77,7 @@ export const DappPermissionModal = () => {
           content: <DappPermissionSuccessContent response={response} />,
         },
       })
-    } catch (error) {
+    } catch (error: any) {
       LoggerHelper.error(error, { where: 'DappPermissionModal', operation: 'startAccept' })
       const walletConnectError = WalletConnectError.wrap(error)
 
@@ -90,12 +88,10 @@ export const DappPermissionModal = () => {
 
       const hasNonce = !!request.params.request.params?.[0]?.nonce
 
-      const isNeoxAntiMev =
-        blockchain === 'neox' &&
-        BSNeoXConstants.ANTI_MEV_RPC_LIST_BY_NETWORK_ID[network.id].some(url => url === network.url)
+      const isNeoxAntiMev = NetworkHelper.isNeoxAntiMev({ blockchain, networkId: network.id, url: network.url })
 
       // It's expected to receive a transaction cached error on first Anti-MEV transaction
-      if (isNeoxAntiMev && hasNonce && walletConnectError.message?.includes('transaction cached')) {
+      if (isNeoxAntiMev && hasNonce && error.message?.includes('transaction cached')) {
         modalNavigate('success', {
           replace: true,
           state: {
@@ -141,8 +137,8 @@ export const DappPermissionModal = () => {
     <BottomModalLayout
       heading={t('title')}
       contentClassName="px-0 flex flex-col pb-5 min-h-0"
-      closeOnEsc={false}
-      closeOnClickOutside={false}
+      eraseOnEsc={false}
+      eraseOnClickOutside={false}
       onClose={startReject}
     >
       <Content

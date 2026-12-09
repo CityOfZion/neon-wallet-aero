@@ -19,7 +19,7 @@
     },
     "failureNotification": {
       "title": "Erro no claim",
-      "previewBody": "Não conseguimos verificar a conclusão do seu claim"
+      "previewBody": "Não conseguimos verificar a conclusão do seu claim."
     }
   },
   "useLogin": {
@@ -32,21 +32,18 @@
       "empty": "Por favor, digite algum valor",
       "invalidMnemonic": "Mnemônico inválido",
       "mnemonicIncomplete": "Mnemônico incompleto",
-      "typeNotSupported": "O tipo de importação fornecido não é compatível"
+      "typeNotSupported": "O tipo de importação fornecido não é compatível ou já existe"
     }
   },
-  "useBackupOrMigrate": {
-    "neon3BackupFileDetected": "Arquivo de backup NEON3 detectado",
-    "neon2MigrateFileDetected": "Arquivo de migração NEON2 detectado",
+  "useImportFromFile": {
     "filterName": "Arquivo de backup ou migração da Neon",
     "error": "Arquivo não reconhecido",
-    "defaultAccountLabel": "Conta migrada",
-    "defaultContactName": "Contato migrado"
+    "migratedContactName": "Contato migrado"
   },
-  "useNeonImportBackup": {
+  "useNeonBackupFile": {
     "errors": {
       "wrongPassword": "A senha está incorreta. Por favor, tente novamente.",
-      "wrongVersion": "A versão do arquivo de backup não é suportada. Tente gerar um novo backup na versão mais recente da NEON.",
+      "wrongVersion": "A versão do arquivo de backup não é suportada. Tente gerar um novo backup na versão mais recente da Neon.",
       "importData": "Houve um erro ao importar os dados (pode ter sido importado parcialmente)."
     }
   },
@@ -69,17 +66,17 @@
     "unauthorizedAction": "Não autorizado. Por favor, tente novamente ou entre em contato com o suporte."
   },
   "useExportMnemonic": {
-    "fileTemplate": "Importante: Mantenha este arquivo seguro e nunca o compartilhe com ninguém! Qualquer pessoa com este mnemônico poderá acessar seus ativos.\n\n--- FRASE MNEMÔNICA ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
+    "fileTemplate": "Importante: Mantenha este arquivo seguro e nunca o compartilhe com ninguém! Qualquer pessoa com este mnemônico poderá acessar seus ativos.\n\n--- Mnemônico ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
   },
   "usePersistTrustlineMutation": {
     "errorToastMessage": "Falha ao persistir trustline",
     "failureNotification": {
-      "previewBody": "Não conseguimos verificar a conclusão da sua trustline",
-      "title": "Alteração de Trustline falhou"
+      "previewBody": "Não conseguimos verificar a conclusão da sua trustline.",
+      "title": "Alteração de trustline falhou"
     },
     "successNotification": {
-      "previewBody": "Sua trustline foi alterada com sucesso",
-      "title": "Alteração de Trustline concluída"
+      "previewBody": "Sua trustline foi alterada com sucesso.",
+      "title": "Alteração de trustline concluída"
     },
     "successToastMessage": "Trustline persistida com sucesso"
   }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@renderer/components/Button'
@@ -79,11 +80,32 @@ export const LoginKeyPage = () => {
     dispatch(authReducerActions.setShouldConfirmAction(isShouldConfirmAction))
   }
 
+  const submitEncryptedKey = async (encryptedKey: string) => {
+    modalNavigate('blockchain-selection', {
+      state: {
+        heading: t('encryptedKey.title'),
+        description: t('encryptedKey.blockchainSelectionDescription'),
+        onSelect: ([blockchain]: TBSServiceName[]) => {
+          modalNavigate('decrypt-key', {
+            state: {
+              heading: t('encryptedKey.title'),
+              description: t('encryptedKey.decryptKeyDescription'),
+              encryptedKey,
+              blockchain,
+              onSubmit: submitKey,
+            },
+          })
+        },
+      },
+    })
+  }
+
   const { actionData, actionState, handleAct, handleSubmit, handleChange } = useImportActions(
     {
       key: submitKey,
       mnemonic: submitMnemonic,
       address: submitAddress,
+      encrypted: submitEncryptedKey,
     },
     { verifyIfAddressAlreadyExists: false }
   )
@@ -98,6 +120,7 @@ export const LoginKeyPage = () => {
 
       <Textarea
         id="login-key-value"
+        aria-label={t('inputLabel')}
         autoFocus
         containerClassName="mt-5"
         placeholder={t('inputPlaceholder')}

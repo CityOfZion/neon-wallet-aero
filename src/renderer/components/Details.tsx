@@ -1,5 +1,6 @@
 import { cloneElement } from 'react'
 
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { ComponentProps, JSX, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -8,8 +9,6 @@ import { ElementHelper } from '@renderer/helpers/ElementHelper'
 import { StyleHelper } from '@renderer/helpers/StyleHelper'
 
 import MdContentCopy from '@renderer/assets/images/md-content-copy.svg?react'
-
-import type { TBlockchainServiceKey } from '@shared/types/blockchain'
 
 import { BlockchainIcon } from './BlockchainIcon'
 import { IconButton } from './IconButton'
@@ -40,10 +39,10 @@ const Header = ({ leftElement, rightElement, children, className, ...props }: TH
       {leftElement &&
         cloneElement(leftElement, {
           'aria-hidden': true,
-          className: StyleHelper.mergeStyles('text-blue size-6', leftElement.props.className),
+          className: StyleHelper.mergeStyles('text-blue size-6 min-size-6 max-size-6', leftElement.props.className),
         })}
 
-      <div className="flex-grow">
+      <div className="grow">
         {ElementHelper.isTextContentValid(children) ? <span className="text-sm text-white">{children}</span> : children}
       </div>
 
@@ -138,7 +137,7 @@ const Item = ({ label, children, copyable, className, contentClassName, rightEle
 }
 
 type TTokenProps = {
-  blockchain?: TBlockchainServiceKey
+  blockchain?: TBSServiceName
   symbol: string
   amount?: string
 } & ComponentProps<'div'>

@@ -5,6 +5,7 @@ import { useHotkeys } from 'react-hotkeys-hook'
 import { useTranslation } from 'react-i18next'
 
 import { IconButton } from '@renderer/components/IconButton'
+import { Tooltip } from '@renderer/components/Tooltip'
 
 import { StyleHelper } from '@renderer/helpers/StyleHelper'
 
@@ -18,8 +19,8 @@ type TProps = ComponentProps<'div'> & {
   heading: string
   icon?: JSX.Element
   contentClassName?: string
-  closeOnEsc?: boolean
-  closeOnClickOutside?: boolean
+  eraseOnEsc?: boolean
+  eraseOnClickOutside?: boolean
   onClose?: () => void
 }
 
@@ -28,8 +29,8 @@ export const SideModalLayout = ({
   icon,
   className,
   contentClassName,
-  closeOnEsc = true,
-  closeOnClickOutside = true,
+  eraseOnEsc = true,
+  eraseOnClickOutside = true,
   onClose,
   children,
   ...props
@@ -40,7 +41,7 @@ export const SideModalLayout = ({
   const isFocused = useModalFocused()
   const layoutRef = useRef<HTMLDivElement>(null)
 
-  const withBack = histories.filter(({ route }) => route.type === 'side').length > 1
+  const withBackButton = histories.filter(({ route }) => route.type === 'side').length > 1
 
   const handleBack = () => {
     onClose?.()
@@ -54,8 +55,8 @@ export const SideModalLayout = ({
     modalErase('side')
   }
 
-  useHotkeys('esc', handleErase, { enabled: closeOnEsc && isFocused })
-  useClickOutside(layoutRef, handleErase, { enabled: closeOnClickOutside && isFocused })
+  useHotkeys('esc', handleErase, { enabled: eraseOnEsc && isFocused })
+  useClickOutside(layoutRef, handleErase, { enabled: eraseOnClickOutside && isFocused })
 
   return (
     <div
@@ -67,13 +68,15 @@ export const SideModalLayout = ({
       )}
     >
       <header className="relative mt-2 mb-5 flex w-full flex-row items-center justify-center">
-        {withBack && (
-          <IconButton
-            aria-label={t('general.back')}
-            className="absolute top-1/2 left-0 -translate-y-1/2"
-            icon={<TbArrowLeft aria-hidden />}
-            onClick={handleBack}
-          />
+        {withBackButton && (
+          <Tooltip title={t('general.back')}>
+            <IconButton
+              aria-label={t('general.back')}
+              className="absolute top-1/2 left-0 -translate-y-1/2"
+              icon={<TbArrowLeft aria-hidden />}
+              onClick={handleBack}
+            />
+          </Tooltip>
         )}
 
         <h2 className="flex w-full max-w-[70%] items-center justify-center gap-x-2 text-center text-sm font-bold">
@@ -86,15 +89,17 @@ export const SideModalLayout = ({
           <span className="truncate">{heading}</span>
         </h2>
 
-        <IconButton
-          aria-label={t('general.close')}
-          className="absolute top-1/2 right-0 -translate-y-1/2"
-          icon={<TbX aria-hidden />}
-          onClick={handleErase}
-        />
+        <Tooltip title={t('general.close')}>
+          <IconButton
+            aria-label={t('general.close')}
+            className="absolute top-1/2 right-0 -translate-y-1/2"
+            icon={<TbX aria-hidden />}
+            onClick={handleErase}
+          />
+        </Tooltip>
       </header>
 
-      <div className={StyleHelper.mergeStyles('flex w-full flex-col gap-y-2', contentClassName)}>{children}</div>
+      <main className={StyleHelper.mergeStyles('flex w-full flex-col gap-y-2', contentClassName)}>{children}</main>
     </div>
   )
 }

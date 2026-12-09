@@ -3,12 +3,20 @@ import * as uuid from 'uuid'
 import { DateHelper } from '@renderer/helpers/DateHelper'
 
 export class UtilsHelper {
-  static sleep(ms: number) {
-    return new Promise(resolve => setTimeout(resolve, ms))
-  }
-
   static uuid() {
     return uuid.v4()
+  }
+
+  static validateURL(value: string) {
+    try {
+      const url = new URL(value)
+
+      return url.protocol === 'http:' || url.protocol === 'https:'
+    } catch {
+      /* empty */
+    }
+
+    return false
   }
 
   static downloadSVGToPng(elementId: string) {
@@ -30,7 +38,7 @@ export class UtilsHelper {
 
       const img = new Image()
 
-      const fileName = `NEON-qr-code-${DateHelper.getNowUnix()}.png`
+      const fileName = `neon-qr-code-${DateHelper.getCurrentFullDateString()}.png`
 
       img.onload = () => {
         canvas.width = img.width

@@ -9,7 +9,8 @@
     "exportButtonLabel": "导出",
     "exportWalletTitle": "导出钱包",
     "exportError": "导出钱包时出错",
-    "walletWithoutBackupLabel": "未备份的钱包"
+    "walletWithoutBackupLabel": "未备份的钱包",
+    "backupButtonLabel": "备份钱包"
   },
   "stellarPersistTrustlines": {
     "title": "信任线",
@@ -95,7 +96,9 @@
     "subtitle": "请选择您要导入的地址：",
     "form": {
       "submitButtonLabel": "导入",
-      "notFoundLabel": "未找到账户或账户已存在，请检查您的输入并稍后再试。"
+      "notFoundLabel": "未找到账户或账户已存在，请检查您的输入并稍后再试。",
+      "selectAllButtonLabel": "全选",
+      "deselectAllButtonLabel": "取消全选"
     },
     "accordionItem": {
       "accountsSizeLabel": "找到 {{ size }} 个地址",
@@ -112,13 +115,13 @@
     }
   },
   "blockchainSelection": {
-    "nextButtonLabel": "下一步"
+    "nextButtonLabel": "下一步",
+    "selectAllButtonLabel": "全选",
+    "deselectAllButtonLabel": "取消全选"
   },
   "decryptKey": {
     "title": "导入",
-    "description": "为您的加密密钥输入密码：",
-    "inputPlaceholder": "输入您的密码…",
-    "buttonContinueLabel": "导入",
+    "description": "请输入您的加密密钥的密码：",
     "passwordLabel": "密码",
     "passwordPlaceholder": "请输入密码",
     "nextButtonLabel": "下一步",
@@ -155,6 +158,9 @@
     "walletNameText": "为您的钱包取一个容易记住的名字，例如“投资”或“交易钱包”等。",
     "cancelButtonLabel": "取消",
     "createNewWalletButtonLabel": "创建新钱包",
+    "nextButtonLabel": "下一步",
+    "blockchainSelectionModalTitle": "选择区块链",
+    "blockchainSelectionModalDescription": "选择您想要创建账户的区块链：",
     "walletNameLabel": "钱包名称",
     "errors": {
       "walletNameEmpty": "请输入钱包名称"
@@ -219,14 +225,16 @@
     "error": "导出密钥时出现问题，请稍后再试。"
   },
   "migrateWallets": {
-    "title": "从 NEON 2 迁移",
+    "title": "从 Neon 2 迁移",
     "instructionTitle": "说明",
     "step3": {
       "title": "选择要迁移的账户",
       "selectTitle": "选择您要导入的账户",
       "selectLabel": "账户",
       "selectAllButtonLabel": "全选",
-      "selectedQuantity": "已选择 {{selected}} / {{total}} 个账户",
+      "deselectAllButtonLabel": "取消全选",
+      "selectedQuantity_one": "已选择 {{selected}} / {{count}} 个账户",
+      "selectedQuantity_other": "已选择 {{selected}} / {{count}} 个账户",
       "alreadyImportedLabel": "已导入",
       "buttonLabel": "选择所选账户"
     },
@@ -240,7 +248,37 @@
       "migrateError": "迁移时出错。请重试。",
       "success": {
         "title": "迁移成功",
-        "subtitle": "您的 NEON 2 账户已成功迁移！",
+        "subtitle": "您的 Neon 2 账户已成功迁移！",
+        "returnToSettingsButtonLabel": "返回设置"
+      },
+      "useSamePasswordLabel": "对所有账户使用相同的密码"
+    }
+  },
+  "nep6BackupImport": {
+    "title": "导入钱包",
+    "step3": {
+      "title": "选择要导入的账户",
+      "selectTitle": "选择您要导入的账户",
+      "selectLabel": "账户",
+      "selectAllButtonLabel": "全选",
+      "deselectAllButtonLabel": "取消全选",
+      "selectedQuantity_one": "已选择 {{selected}} / {{count}} 个账户",
+      "selectedQuantity_other": "已选择 {{selected}} / {{count}} 个账户",
+      "alreadyImportedLabel": "已导入",
+      "buttonLabel": "选择所选账户"
+    },
+    "step4": {
+      "title": "输入您的账户密码",
+      "description": "为您要导入的每个账户输入密码",
+      "inputLabel": "密码",
+      "inputPlaceholder": "输入账户密码…",
+      "buttonLabel": "导入账户",
+      "passwordError": "密码不正确！",
+      "importError": "导入时出错。请重试。",
+      "useSamePasswordLabel": "对所有账户使用相同的密码",
+      "success": {
+        "title": "导入成功",
+        "subtitle": "您的账户已导入！",
         "returnToSettingsButtonLabel": "返回设置"
       }
     }
@@ -250,6 +288,7 @@
     "description": "所有由已连接 dApp 请求的交易在广播到区块链之前都<strong>需要您的许可</strong>。",
     "disclaimer": "没有您的直接批准，dApp 发起的任何操作都不会发生。",
     "inputPlaceholder": "在此输入您的 URL…",
+    "inputLabel": "dApp 连接 URL",
     "buttonConnectLabel": "连接",
     "errors": {
       "errorToConnect": "糟糕！我们遇到了一个错误。请尝试生成新的 URI 并重试。",
@@ -349,7 +388,7 @@
   "swapInfo": {
     "title": "它是如何工作的？",
     "description1": "跨链交换代币，无需使用交易所。",
-    "description2": "在 NEON 中直接且即时交换代币既方便又能节省时间和降低手续费。"
+    "description2": "在 Neon 中直接且即时交换代币既方便又能节省时间和降低手续费。"
   },
   "swapConfirmation": {
     "heading": "交换确认",
@@ -361,11 +400,32 @@
     "amount": "金额",
     "swapTo": "交换至",
     "receivingAddress": "接收地址",
-    "confirmButtonLabel": "确认交换"
+    "confirmButtonLabel": "确认交换",
+    "errors": {
+      "executionFailed": "无法完成兑换。请重试，如问题仍然存在，请联系支持团队。"
+    }
   },
   "networkSelection": {
     "title": "网络",
-    "selectNetwork": "选择网络"
+    "selectNetwork": "选择网络",
+    "addCustomNetworkButtonLabel": "添加自定义网络",
+    "editCustomNetworkButtonLabel": "编辑自定义网络"
+  },
+  "saveCustomNetwork": {
+    "title": "自定义网络",
+    "nameLabel": "名称",
+    "namePlaceholder": "输入名称",
+    "urlLabel": "URL",
+    "urlPlaceholder": "输入 URL",
+    "urlHint": "URL 示例（RPC）：https://mainnet1.neo.coz.io:443",
+    "successUrl": "已成功连接到网络",
+    "deleteNetworkButtonLabel": "删除网络",
+    "errors": {
+      "invalidURL": "请输入有效的 URL",
+      "notConnect": "无法连接到此网络",
+      "nameIsRequired": "名称为必填项",
+      "nameIsTooLong": "名称过长"
+    }
   },
   "networkUrlSelection": {
     "title": "网络 URL 选择",
@@ -382,7 +442,8 @@
     "enterAddressLabel": "输入地址",
     "myAccountsLabel": "我的账户",
     "myContactsLabel": "我的联系人",
-    "enterRecipientAddressPlaceholder": "请输入收款地址…",
+    "recipientAddressLabel": "收款地址",
+    "recipientAddressPlaceholder": "请输入收款地址…",
     "noContactsFound": "未找到联系人",
     "noAccountsFound": "未找到账户",
     "useThisAddressButtonLabel": "使用此地址",
@@ -398,7 +459,7 @@
     "title": "工作原理？",
     "description1": "轻松在网络之间桥接您的加密资产，无需离开您的钱包。",
     "description2": "区块链彼此独立，无法相互交互 - 这就是跨链桥的作用所在。其原理类似于在不同国家旅行时兑换货币，跨链桥允许您在各种区块链之间转移资产。",
-    "description3": "在NEON中直接即时桥接代币既方便又能节省时间和费用。",
+    "description3": "在Neon中直接即时桥接代币既方便又能节省时间和费用。",
     "alert": "COZ不是此桥接过程的维护者 - Neo全球开发是维护者。"
   },
   "neo3NeoXBridgeConfirmation": {
@@ -426,7 +487,7 @@
     "toAddressDetailsItemLabel": "接收地址",
     "toTokenDetailsItemLabel": "代币",
     "saveContactButtonLabel": "保存联系人",
-    "helpButtonLabel": "需要帮助？与我们聊天",
+    "helpButtonLabel": "需要帮助？在线支持",
     "errorsByCode": {
       "FAILED_TO_GET_NONCE": "无法获取该交易的随机数",
       "INVALID_TRANSACTION": "交易未被网络成功确认",
@@ -442,8 +503,8 @@
     "alertLabel": "COZ 不存储您的任何数据！",
     "sumbsubText": "您的 KYC 数据已加密，并由我们的 KYC 合作伙伴使用：",
     "sumbsubLinkLabel": "关于 Sumsub 的服务",
-    "unlimitText": "所有其他数据由我们的上下车合作伙伴处理：",
-    "unlimitLinkLabel": "关于 Unlimit 的服务"
+    "mercuryoText": "所有其他数据由我们的上下车合作伙伴处理：",
+    "mercuryoLinkLabel": "关于 Mercuryo 的服务"
   },
   "sellTokensDeposit": {
     "title": "进行存款",
@@ -494,28 +555,6 @@
     "errorMessageLabel": "错误信息",
     "unknownError": "未知错误"
   },
-  "supportTicket": {
-    "cancelButtonLabel": "取消",
-    "descriptionLabel": "描述",
-    "descriptionPlaceholder": "描述您的问题…",
-    "emailLabel": "邮箱",
-    "emailPlaceholder": "请输入您的邮箱…",
-    "errors": {
-      "emailRequired": "邮箱为必填项",
-      "nameRequired": "姓名为必填项",
-      "descriptionRequired": "描述为必填项",
-      "submitError": "提交工单时出错。请稍后再试。"
-    },
-    "nameLabel": "姓名",
-    "namePlaceholder": "请输入您的姓名…",
-    "submitTicketButtonLabel": "提交工单",
-    "successContent": {
-      "description": "我们已收到您的支持工单，将尽快与您联系。",
-      "title": "工单提交成功！",
-      "closeButtonLabel": "关闭"
-    },
-    "title": "提交支持工单"
-  },
   "swapDetails": {
     "title": "您的兑换",
     "detailsHeaderLabel": "详情",
@@ -529,10 +568,11 @@
     "receivePanelTokenLabel": "代币",
     "receivePanelAddressLabel": "接收地址",
     "extraIdToLabel": "目标标签/备注",
-    "helpButtonLabel": "需要帮助？联系我们",
+    "helpButtonLabel": "需要帮助？在线支持",
     "swapLogButtonLabel": "兑换日志",
     "saveContactButtonLabel": "保存联系人",
-    "contactSavedTooltipLabel": "{{name}} 已保存到您的联系人中。"
+    "contactSavedTooltipLabel": "{{name}} 已保存到您的联系人中。",
+    "notFound": "我们无法加载此兑换的详情"
   },
   "swapDetailsLog": {
     "title": "兑换日志",
@@ -609,6 +649,9 @@
     "unsupportedMethodError": "不支持的方法：{{method}}",
     "rejectButtonLabel": "拒绝",
     "acceptButtonLabel": "接受",
+    "antiMevDisableUrlNotFoundError": "无法禁用防MEV：所选网络没有可用的标准 RPC URL",
+    "antiMevEnableUrlNotFoundError": "无法启用防MEV：所选网络没有可用的防MEV RPC URL",
+    "antiMevSwitchLabel": "使用防MEV",
     "feeLabel": "手续费",
     "feeOverridesMessage": "该 dApp 已覆盖手续费设置",
     "errors": {
@@ -682,6 +725,7 @@
     "descriptionPassword": "为保障您的安全，请输入密码以确认您的操作。",
     "descriptionNoPassword": "为保障您的安全，请确认您的操作。",
     "inputPlaceholder": "请输入您的密码…",
+    "inputLabel": "密码",
     "passwordError": "密码未被识别！",
     "confirmButtonLabel": "确认",
     "cancelButtonLabel": "取消"
@@ -690,6 +734,7 @@
     "title": "搜索 Neon",
     "closeButtonLabel": "关闭",
     "inputPlaceholder": "输入您的搜索…",
+    "inputLabel": "搜索",
     "idleResultDescription": "在找什么吗？",
     "emptyResultDescription": "未找到任何结果！",
     "resultDescription": "您可能对这些主题感兴趣：",
@@ -732,7 +777,7 @@
     }
   },
   "survey": {
-    "description": "我们很想听听您迄今为止对 NEON 的体验。您的反馈帮助我们改进，如果您喜欢这款应用，在 Chrome 网上应用店留下一条简短的评价将大有帮助！",
+    "description": "我们很想听听您迄今为止对 Neon 的体验。您的反馈帮助我们改进，如果您喜欢这款应用，在 Chrome 网上应用店留下一条简短的评价将大有帮助！",
     "descriptionFeedbackSubmitted": "非常感谢您的反馈！",
     "detailsInputLabel": "我们可以做得更好？",
     "detailsInputPlaceholder": "在此添加更多详情…",

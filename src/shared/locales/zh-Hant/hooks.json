@@ -19,7 +19,7 @@
     },
     "failureNotification": {
       "title": "領取錯誤",
-      "previewBody": "我們無法驗證領取是否完成"
+      "previewBody": "我們無法驗證領取是否完成。"
     }
   },
   "useLogin": {
@@ -32,21 +32,18 @@
       "empty": "請輸入一些內容",
       "invalidMnemonic": "助記詞無效",
       "mnemonicIncomplete": "助記詞不完整",
-      "typeNotSupported": "提供的匯入類型不受支持"
+      "typeNotSupported": "提供的匯入類型不受支援或已存在"
     }
   },
-  "useBackupOrMigrate": {
-    "neon3BackupFileDetected": "偵測到 NEON3 備份檔案",
-    "neon2MigrateFileDetected": "偵測到 NEON2 遷移檔案",
+  "useImportFromFile": {
     "filterName": "Neon 備份或遷移檔案",
     "error": "檔案無法識別",
-    "defaultAccountLabel": "已遷移帳戶",
-    "defaultContactName": "已遷移聯絡人"
+    "migratedContactName": "已遷移聯絡人"
   },
-  "useNeonImportBackup": {
+  "useNeonBackupFile": {
     "errors": {
       "wrongPassword": "密碼錯誤。請再試一次。",
-      "wrongVersion": "備份檔案版本不支援。請嘗試在最新 NEON 版本中產生新的備份。",
+      "wrongVersion": "備份檔案版本不支援。請嘗試在最新 Neon 版本中產生新的備份。",
       "importData": "匯入資料時發生錯誤（可能已部分匯入）。"
     }
   },
@@ -69,16 +66,16 @@
     "unauthorizedAction": "未授權。請重試或聯繫支持。"
   },
   "useExportMnemonic": {
-    "fileTemplate": "重要：请保持此文件安全，切勿与任何人分享！任何拥有此助记词的人都可以访问您的资产。\n\n--- 助记词 ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
+    "fileTemplate": "重要：請妥善保管此檔案，切勿與任何人分享！任何擁有此助記詞的人都可以存取您的資產。\n\n--- 助記詞 ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
   },
   "usePersistTrustlineMutation": {
     "errorToastMessage": "保存信任額度失敗",
     "failureNotification": {
-      "previewBody": "我們無法驗證您的信任額度是否完成",
+      "previewBody": "我們無法驗證您的信任額度是否完成。",
       "title": "更改信任額度失敗"
     },
     "successNotification": {
-      "previewBody": "您的信任額度已成功更改",
+      "previewBody": "您的信任額度已成功更改。",
       "title": "更改信任額度完成"
     },
     "successToastMessage": "信任額度保存成功"

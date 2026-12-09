@@ -1,3 +1,4 @@
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 
@@ -8,12 +9,12 @@ import { AccountHelper } from '@renderer/helpers/AccountHelper'
 import { useAccountsSelector } from '@renderer/hooks/useAccountSelector'
 import { useActions } from '@renderer/hooks/useActions'
 import { useMountUnsafe } from '@renderer/hooks/useMount'
+import { usePageTitle } from '@renderer/hooks/usePageTitle'
 
 import { ScreenLayout } from '@renderer/layouts/ScreenLayout'
 
 import TbShoppingBag from '@renderer/assets/images/tb-shopping-bag.svg?react'
 
-import type { TBlockchainServiceKey } from '@shared/types/blockchain'
 import type { TTokenBalance } from '@shared/types/query'
 import type { TAccount } from '@shared/types/store'
 
@@ -70,13 +71,15 @@ export const BuyAndSellTokensPage = () => {
       actions.setData({ tab })
     }
 
-    const address = searchParams.get('account-address')
-    const blockchain = searchParams.get('account-blockchain') as TBlockchainServiceKey | null
+    const address = searchParams.get('address')
+    const blockchain = searchParams.get('blockchain') as TBSServiceName | null
 
     if (!address || !blockchain) return
 
     actions.setData({ account: accountsRef.current.find(AccountHelper.predicate({ address, blockchain })) })
   })
+
+  usePageTitle(t('title'))
 
   return (
     <ScreenLayout

@@ -9,6 +9,10 @@
       "requestingPermission": "Warten Sie Hardware-Gerät-Bestätigung…"
     },
     "accountTasksManagerSetup": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "BNeo wird am 1. August 2026 eingestellt. Die GAS-Verteilung wurde bereits gestoppt. Tauschen Sie Ihre BNeo jetzt um, um den Zugriff auf Ihre Mittel nicht zu verlieren.",
+        "title": "BNeo wird eingestellt!"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationTitle": "\"{{ value }}\" ist ein betrügerisches Token!",
         "notificationDescription": "Wir haben \"{{ value }}\" identifiziert, das von der Community als betrügerisches Token markiert wurde. Wir empfehlen, es zu verbergen und jegliche weitere Interaktion zu vermeiden."
@@ -74,9 +78,15 @@
   },
   "loginKey": {
     "description": "Geben Sie eine Adresse, einen Schlüssel oder Mnemonic-Wörter ein:",
-    "inputPlaceholder": "Geben Sie eine Adresse, einen Schlüssel oder Mnemonic ein…",
+    "inputPlaceholder": "Adresse, Schlüssel oder Mnemonic eingeben…",
+    "inputLabel": "Adresse, Schlüssel oder Mnemonic",
     "buttonContinueLabel": "Weiter",
-    "shouldConfirmActionKeyCheckboxLabel": "Aktionen bestätigen"
+    "shouldConfirmActionKeyCheckboxLabel": "Aktionen bestätigen",
+    "encryptedKey": {
+      "title": "Verschlüsselten Schlüssel importieren",
+      "blockchainSelectionDescription": "Wählen Sie die gewünschte Blockchain für Ihren verschlüsselten Schlüssel:",
+      "decryptKeyDescription": "Geben Sie das Passwort für Ihren verschlüsselten Schlüssel ein:"
+    }
   },
   "forgottenPassword": {
     "title": "Passwort vergessen",
@@ -140,8 +150,9 @@
     "errors": {
       "passwordsDoNotMatch": "Passwörter stimmen nicht überein"
     },
-    "blockchainSelectionModalDescription": "Wählen Sie die Blockchains, für die Sie ein Konto erstellen möchten",
-    "blockchainSelectionModalTitle": "Blockchains auswählen"
+    "blockchainSelectionModalDescription": "Wählen Sie die Blockchains, für die Sie ein Konto erstellen möchten:",
+    "blockchainSelectionModalTitle": "Blockchains auswählen",
+    "createNewWalletButtonLabel": "Neue Wallet erstellen"
   },
   "onboardingLoginNewWalletStep3": {
     "description": "Ihre Wallet wurde erstellt!",
@@ -172,8 +183,7 @@
       "unexpectedError": "Unerwarteter Fehler",
       "locateFileButtonLabel": "Datei suchen…",
       "neon2Warning": "Diese Datei wird während des Migrationsprozesses in Ihrer Neon 2 Wallet erstellt. Starten Sie den Prozess in Neon 2, um die Datei zu erstellen.",
-      "importSuccess": "Kompatible Datei erkannt!",
-      "importError": "Kompatible Datei nicht erkannt"
+      "fileSelected": "Datei ausgewählt"
     },
     "step4": {
       "title": "Bitte haben Sie Geduld, wir richten jetzt Ihre Wallet ein"
@@ -187,8 +197,8 @@
   },
   "help": {
     "title": "Hilfe",
-    "chatWithUsItemLabel": "Chatten Sie mit uns",
-    "openSupportTicketItemLabel": "Support-Ticket öffnen"
+    "liveSupportItemLabel": "Live-Support",
+    "discordItemLabel": "Unserem Discord beitreten"
   },
   "import": {
     "title": "Importieren",
@@ -224,15 +234,15 @@
     },
     "settingsRestoreWallet": {
       "title": "Wiederherstellen",
-      "description": "Falls Sie den Zugriff auf Ihre Wallet verlieren, können Sie sie aus einer lokalen Backup-Datei importieren. Suchen Sie einfach Ihre lokale Backup-Datei und geben Sie das Passwort ein, das Sie beim Erstellen der Backup-Datei verwendet haben, und Ihr Zugriff wird wiederhergestellt.",
+      "description": "Ob Sie den Zugriff auf Ihr Wallet verloren haben oder einfach eines aus einer Sicherung öffnen möchten – Sie können es aus einer lokalen Sicherungsdatei importieren, einschließlich Neon- und NEP-6-Sicherungen. Suchen Sie einfach die Datei und geben Sie das Passwort ein, das Sie beim Erstellen festgelegt haben.",
       "saveBackupLabel": "Suchen Sie Ihre Backup-Datei",
       "browse": "Durchsuchen…",
       "backup": "Backup importieren",
       "compatibleFile": "Kompatible Datei erkannt!",
-      "nameExtension": "NEON Backup-Dateien"
+      "nameExtension": "Neon-Sicherungsdateien"
     },
     "confirmPasswordRecover": {
-      "title": "NEON Backup importieren",
+      "title": "Neon Backup importieren",
       "description": "Um Ihre Backup-Datei zu importieren, geben Sie bitte das Passwort ein, das Sie zum Erstellen des Backups verwendet haben:",
       "subtitle": "Backup-Passwort",
       "passwordInputLabel": "Geben Sie Ihr Backup-Passwort ein",
@@ -243,27 +253,27 @@
       "returnToSettings": "Zurück zu Einstellungen"
     },
     "migrateFromNeon2": {
-      "title": "Von NEON 2.0 migrieren",
-      "subtitleWhy": "Warum zu NEON 3 migrieren?",
-      "descriptionWhy": "Die Migration Ihrer NEON 2 Wallet gibt Ihnen Zugriff auf eine breitere Palette unterstützter Assets und eine schlankere, verbesserte Benutzererfahrung, die die Verwaltung Ihrer Assets zum Kinderspiel macht!",
+      "title": "Von Neon 2 migrieren",
+      "subtitleWhy": "Warum zu Neon migrieren?",
+      "descriptionWhy": "Die Migration Ihrer Neon 2 Wallet gibt Ihnen Zugriff auf eine breitere Palette unterstützter Assets und eine schlankere, verbesserte Benutzererfahrung, die die Verwaltung Ihrer Assets zum Kinderspiel macht!",
       "subtitleHow": "Wie migriere ich von Neon 2?",
-      "importButtonLabel": "Ihre NEON 2 Wallet importieren",
+      "importButtonLabel": "Ihre Neon 2 Wallet importieren",
       "migrateSteps": {
         "inNeon2": {
-          "label": "In NEON 2",
-          "step1": "Exportieren Sie Ihre NEON 2 Wallet"
+          "label": "In Neon 2",
+          "step1": "Exportieren Sie Ihre Neon 2 Wallet"
         },
-        "inNeon3": {
-          "label": "In NEON 3",
-          "step2": "Importieren Sie Ihre NEON 2 Konten",
+        "inNeon": {
+          "label": "In Neon",
+          "step2": "Importieren Sie Ihre Neon 2 Konten",
           "step3": "Wählen Sie die zu migrierenden Konten",
           "step4": "Geben Sie Ihre Kontopasswörter ein"
         }
       },
       "step2": {
-        "title": "Ihre NEON 2 Konten importieren",
-        "description": "Um den NEON 2 Migrationsprozess abzuschließen, suchen Sie bitte Ihre NEON 2 Wallet-Migrationsdatei:",
-        "inputLabel": "Suchen Sie Ihre NEON 2 Migrationsdatei",
+        "title": "Ihre Neon 2 Konten importieren",
+        "description": "Um den Neon 2 Migrationsprozess abzuschließen, suchen Sie bitte Ihre Neon 2 Wallet-Migrationsdatei:",
+        "inputLabel": "Suchen Sie Ihre Neon 2 Migrationsdatei",
         "buttonBrowseLabel": "Durchsuchen…",
         "buttonImportLabel": "Importieren",
         "buttonPlaceholder": "Dateien durchsuchen…",
@@ -293,9 +303,9 @@
     "title": "Passwort ändern",
     "step1": {
       "subtitle": "Wenn Sie ein neues Passwort erstellen möchten, ändern Sie es einfach hier und bestätigen Sie die Änderung mit Ihrem aktuellen Passwort!",
-      "titleInput1": "Neues Passwort",
+      "inputNewPasswordLabel": "Neues Passwort",
       "inputNewPasswordPlaceholder": "Geben Sie ein neues Passwort ein…",
-      "titleInput2": "Aktuelles Neon-Passwort",
+      "inputCurrentPasswordLabel": "Aktuelles Passwort",
       "inputCurrentPasswordPlaceholder": "Geben Sie Ihr aktuelles Passwort ein…",
       "generatePassword": "Passwort generieren",
       "buttonContinue": "Weiter",
@@ -308,7 +318,7 @@
       "error": "Beim Speichern der Änderungen ist ein Problem aufgetreten"
     },
     "step3": {
-      "subtitle": "Ihr NEON 3 Passwort wurde erfolgreich geändert!",
+      "subtitle": "Ihr Neon Passwort wurde erfolgreich geändert!",
       "buttonLabel": "Zurück zu Einstellungen"
     }
   },
@@ -320,6 +330,7 @@
       "step1": {
         "description": "Um Ihre Backup-Datei zu erstellen, geben Sie bitte Ihr Neon-Passwort unten ein:",
         "passwordInputLabel": "Aktuelles Neon-Passwort",
+        "passwordInputPlaceholder": "Geben Sie Ihr aktuelles Passwort ein…",
         "backup": "Backup",
         "warning": "Sie benötigen dieses Passwort, um Ihre Wallet wiederherzustellen. <1>Bitte bewahren Sie es sicher auf!</1>",
         "error": {
@@ -342,7 +353,7 @@
     "sendRecipient": {
       "title": "Empfänger {{order}}",
       "addressPlaceholder": "Empfänger eingeben…",
-      "myAccountButtonLabel": "Mein Konto",
+      "myAccountsButtonLabel": "Meine Konten",
       "tokenToReceiveLabel": "Zu empfangender Token",
       "receivingAddressLabel": "Empfangsadresse",
       "amountLabel": "Betrag",
@@ -353,7 +364,9 @@
       }
     },
     "sendTip": {
-      "supportLabel": "Ich möchte COZ mit einem Trinkgeld unterstützen von",
+      "customAmountLabel": "Betrag",
+      "supportLabel": "Ich möchte COZ mit einem {{percentage}} %-Trinkgeld unterstützen in Höhe von",
+      "supportCustomAmountLabel": "Ich möchte COZ mit einem Trinkgeld unterstützen in Höhe von",
       "optionalLabel": "*Optional"
     },
     "sendSuccess": {
@@ -377,8 +390,9 @@
       "amountIsLessOrEqualZero": "Der Betrag ist kleiner oder gleich Null",
       "hardwareWalletShouldBeValid": "Um mit diesem Vorgang fortzufahren, stellen Sie bitte sicher, dass Ihre Hardware Wallet entsperrt ist",
       "noTokenToTip": "Kein Token zum Bezahlen des Trinkgelds",
-      "noAmountToTip": "Nicht genügend Betrag zum Bezahlen des Trinkgelds",
-      "noFiatPriceToTip": "Fiat-Preis für das Trinkgeld nicht gefunden"
+      "noAmountToTip": "Unzureichendes Guthaben zum Bezahlen des Trinkgelds",
+      "noFiatPriceToTip": "Fiat-Preis für das Trinkgeld nicht gefunden",
+      "memoRequired": "Der Empfänger benötigt ein Memo. Bitte füllen Sie das Memo-Feld aus und versuchen Sie es erneut"
     }
   },
   "contacts": {
@@ -406,7 +420,6 @@
       "tokenToReceiveTitle": "Dies empfangen",
       "receiveHere": "Hier empfangen",
       "addressToReceivePlaceholder": "Adresse eingeben…",
-      "myAccountButtonLabel": "Mein Konto",
       "extraIdToReceive": "Destination Tag/Memo",
       "extraIdToReceivePlaceholder": "Tag/Memo eingeben…",
       "openSwapAboutExtraIdToReceiveModal": "Destination Tag/Memo Info-Modal öffnen",
@@ -415,13 +428,20 @@
       "submitLabel": "Jetzt tauschen",
       "max": "Max",
       "receiverAddressPlaceholder": "Auswählen…",
+      "stellarTrustlineWarnings": {
+        "source": "Um {{token}} auf Stellar zu tauschen, muss das Quellkonto über eine aktive Trustline für dieses Token verfügen. Andernfalls schlägt der Swap fehl. Sie können eine Trustline auf Ihrem Konto-Bildschirm einrichten.",
+        "receiver": "Um {{token}} auf Stellar zu empfangen, muss das empfangende Konto über eine aktive Trustline für dieses Token verfügen. Andernfalls schlägt der Swap fehl. Sie können eine Trustline auf Ihrem Konto-Bildschirm einrichten."
+      },
       "errors": {
         "invalidAddress": "Ungültige Adresse",
         "invalidExtraIdToReceive": "Ungültiges Destination Tag/Memo",
         "amountMin": "Betrag ist zu niedrig. Mindestbetrag ist {{amount}}",
         "amountMax": "Betrag ist zu hoch. Maximalbetrag ist {{amount}}",
         "insufficientFunds": "Sie haben nicht genügend Guthaben",
-        "insufficientFundsFee": "Sie haben nicht genügend Guthaben, um die Gebühr zu bezahlen"
+        "insufficientFundsFee": "Sie haben nicht genügend Guthaben, um die Gebühr zu bezahlen",
+        "amountZero": "Betrag muss größer als null sein",
+        "noQuotesAvailable": "Keine Angebote für diesen Swap verfügbar, versuchen Sie einen anderen Betrag oder Token",
+        "generic": "Dieser Swap kann nicht vorbereitet werden. Versuchen Sie, den Betrag zu erhöhen, einen anderen Token zu wählen, oder versuchen Sie es später erneut"
       },
       "hints": {
         "enterValidAddress": "Geben Sie eine gültige Adresse ein"
@@ -434,7 +454,7 @@
       "title": "Wie funktioniert es?",
       "description1": "Übertragen Sie Ihre Krypto-Assets einfach zwischen Netzwerken, ohne Ihre Wallet zu verlassen.",
       "description2": "Blockchains sind voneinander unabhängig und können nicht miteinander interagieren - hier kommen Bridges ins Spiel. Es ist im Prinzip ähnlich wie Geld beim Reisen in verschiedene Länder zu wechseln, eine Bridge ermöglicht es Ihnen, Assets über verschiedene Blockchains zu übertragen.",
-      "description3": "Das direkte und sofortige Bridging von Token in NEON ist bequem und ermöglicht es Ihnen, Zeit zu sparen und niedrigere Gebühren zu zahlen.",
+      "description3": "Das direkte und sofortige Bridging von Token in Neon ist bequem und ermöglicht es Ihnen, Zeit zu sparen und niedrigere Gebühren zu zahlen.",
       "alert": "COZ sind nicht die Betreuer dieses Bridging-Prozesses - Neo Global Development ist der Betreuer."
     },
     "form": {
@@ -481,7 +501,7 @@
       "title": "Wie funktioniert es?",
       "description": "Kaufen und verkaufen Sie Token ohne auf eine Börse angewiesen zu sein! Neon bietet eine mühelose und sichere Möglichkeit, digitale Assets mit Fiat-Geld zu kaufen und zu verkaufen.",
       "observation": "Nachdem die Übertragung abgeschlossen wurde, dauert es einige Momente, bis Ihre neuen Token ankommen.",
-      "helpButtonLabel": "Hilfe? Chat mit uns",
+      "helpButtonLabel": "Hilfe? Live-Support",
       "processBuyTokens": {
         "text": "<1>Dieser Prozess verwendet ein eingebettetes Widget.</1> Beim Kauf von Token können einige persönliche Daten für KYC-Zwecke angefordert werden. <2>Größere Verkäufe erfordern eine größere Menge an KYC-Daten.</2>",
         "kyc": "<1>Sobald der KYC-Prozess abgeschlossen ist:</1> Sie müssen eine Zieladresse für Ihre Token angeben. Kopieren Sie aus dem Panel 'Wallets & Konten' die Zieladresse Ihres gewünschten Neon-Kontos.",
@@ -501,9 +521,12 @@
       "walletsAndAccountsClosedLabel": "Wallets & Konten Akkordeon ist geschlossen",
       "restartButtonLabel": "Neu starten"
     },
+    "buyContent": {
+      "iframeError": "Beim Kaufen von Tokens ist ein Fehler aufgetreten, bitte versuchen Sie es erneut."
+    },
     "sellContent": {
       "depositButtonLabel": "Einzahlung vornehmen",
-      "iframeError": "Es gibt einen Fehler mit Token verkaufen, bitte versuchen Sie es erneut."
+      "iframeError": "Beim Verkaufen von Tokens ist ein Fehler aufgetreten, bitte versuchen Sie es erneut."
     },
     "accordionAccounts": {
       "title": "Ihre Wallet(s) & Konto(en)",
@@ -520,6 +543,7 @@
     "title": "Abstimmung",
     "howDoesItWorkButtonLabel": "Wie funktioniert es?",
     "searchPlaceholder": "Nach einem Kandidaten suchen…",
+    "searchLabel": "Kandidaten suchen",
     "changeAccountButtonLabel": "Wechseln",
     "selectAccountButtonLabel": "Konto auswählen",
     "voteErrorMessages": {
@@ -580,6 +604,7 @@
     }
   },
   "connectHardwareWallet": {
+    "pageTitle": "Hardware-Wallet verbinden",
     "title": "Suche nach Ihrer Hardware-Wallet",
     "searchUsbButtonLabel": "Verbundene Geräte suchen",
     "searchBluetoothButtonLabel": "Nach Geräten in der Nähe suchen",
@@ -591,5 +616,51 @@
     "title": "Trustlines",
     "emptyMessage": "Keine Trustlines gefunden",
     "addTrustlineButtonLabel": "Trustline hinzufügen"
+  },
+  "liveSupport": {
+    "title": "Live-Support",
+    "error": "Es gibt einen Fehler mit dem Live-Support, bitte versuche es erneut.",
+    "howItWorks": {
+      "title": "Live-Support",
+      "description": "Benötigen Sie Hilfe? Sie können <1>direkt und sicher</1> mit unserem Team direkt aus der Wallet heraus chatten – ohne die Wallet verlassen zu müssen. Stellen Sie gerne jede Frage zur Wallet und zu den Funktionen. <1>Teilen Sie niemals Ihre privaten Schlüssel, Mnemonics oder persönliche Daten</1> mit jemandem – auch nicht mit unserem Support-Team. Unser Team wird <1>niemals</1> nach diesen Informationen fragen. Ihre Sicherheit hat immer höchste Priorität.",
+      "takeCareAlert": "Unserem Discord beizutreten ist eine großartige Möglichkeit, in einem öffentlichen Chat zu kommunizieren und mit der Community zu interagieren. <1>Vorsicht jedoch vor Betrügern</1>, die private Nachrichten senden und dabei unser Team imitieren könnten. Unser Team wird Sie niemals per Direktnachricht kontaktieren und nach vertraulichen Informationen fragen.",
+      "discordLinkLabel": "Unserem Discord beitreten"
+    }
+  },
+  "dapiPermission": {
+    "title": "dApp-Anfrage erlauben",
+    "dappDetails": {
+      "dappLabel": "dApp"
+    },
+    "genericContent": {
+      "description": "Bestätigen Sie, dass Sie diese Aktion zulassen möchten",
+      "rejectButtonLabel": "Ablehnen",
+      "acceptButtonLabel": "Akzeptieren",
+      "infosLabel": "Infos",
+      "currentNetworkLabel": "Aktuelles Netzwerk",
+      "requestLabel": "Anfrage",
+      "methodLabel": "Methode"
+    },
+    "authenticateContent": {
+      "description": "Wählen Sie ein Konto zur Authentifizierung aus",
+      "rejectButtonLabel": "Abbrechen",
+      "acceptButtonLabel": "Bestätigen",
+      "networksLabel": "Netzwerke",
+      "infosLabel": "Infos"
+    },
+    "pickAddressContent": {
+      "infosLabel": "Infos",
+      "chooseAddressLabel": "Wählen Sie eine Adresse",
+      "description": "dApp möchte eine Adresse auswählen",
+      "rejectButtonLabel": "Abbrechen",
+      "acceptButtonLabel": "Auswählen"
+    },
+    "feeLabel": "Gebühr",
+    "feeOverridesMessage": "Die dApp hat die Gebühren überschrieben",
+    "errors": {
+      "expired": "Die Anfrage ist abgelaufen",
+      "cancelled": "Anfrage abgebrochen",
+      "fee": "Fehler bei der Gebührenberechnung. Die Anfrage wurde abgebrochen."
+    }
   }
 }

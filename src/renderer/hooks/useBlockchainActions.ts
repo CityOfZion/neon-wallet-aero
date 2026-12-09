@@ -1,15 +1,13 @@
 import { useCallback } from 'react'
 
-import { hasWalletConnect } from '@cityofzion/blockchain-service'
+import { BSKeychainHelper, hasWalletConnect } from '@cityofzion/blockchain-service'
 import { WalletKitHelper } from '@cityofzion/bs-multichain'
-import { cloneDeep } from 'lodash'
+import cloneDeep from 'lodash/cloneDeep'
 import { useTranslation } from 'react-i18next'
 
 import { AccountHelper } from '@renderer/helpers/AccountHelper'
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { ContactsHelper } from '@renderer/helpers/ContactsHelper'
-import { EncryptionHelper } from '@renderer/helpers/EncryptionHelper'
-import { AppError } from '@renderer/helpers/ErrorHelper'
 import { HardwareWalletHelper } from '@renderer/helpers/HardwareWalletHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
@@ -17,6 +15,8 @@ import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
 import { authReducerActions } from '@renderer/store/reducers/auth'
 import { contactReducerActions } from '@renderer/store/reducers/contact'
 import { utilityReducerActions } from '@renderer/store/reducers/utility'
+import { EncryptionHelper } from '@shared/helpers/EncryptionHelper'
+import { AppError } from '@shared/helpers/ErrorHelper'
 import { rendererApi } from '@shared/message-api/renderer'
 import type {
   TAccountToCreate,
@@ -60,7 +60,10 @@ export function useBlockchainActions() {
       let encryptedMnemonic: string | undefined
 
       if (mnemonic) {
-        encryptedMnemonic = await EncryptionHelper.encrypt(mnemonic, loginSessionRef.current.encryptedPassword)
+        encryptedMnemonic = await EncryptionHelper.encrypt(
+          BSKeychainHelper.normalizeMnemonic(mnemonic),
+          loginSessionRef.current.encryptedPassword
+        )
       }
 
       const newWallet: TWallet = {
@@ -295,7 +298,10 @@ export function useBlockchainActions() {
       let encryptedMnemonic = wallet.encryptedMnemonic
 
       if (data.mnemonic) {
-        encryptedMnemonic = await EncryptionHelper.encrypt(data.mnemonic, loginSessionRef.current.encryptedPassword)
+        encryptedMnemonic = await EncryptionHelper.encrypt(
+          BSKeychainHelper.normalizeMnemonic(data.mnemonic),
+          loginSessionRef.current.encryptedPassword
+        )
 
         delete data.mnemonic
       }
