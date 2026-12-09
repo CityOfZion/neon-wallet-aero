@@ -90,6 +90,7 @@ export const ContactAddressFormModal = () => {
             id="address"
             label={t('addressOrDomain')}
             value={actionData.address}
+            maxLength={200}
             onChange={handleChange}
             clearable
             pastable

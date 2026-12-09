@@ -59,6 +59,7 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(
       label,
       buttons,
       disabled,
+      maxLength,
       ...props
     },
     ref
@@ -85,7 +86,7 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(
 
       const nativeSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
 
-      nativeSetter.call(internalRef.current, value)
+      nativeSetter.call(internalRef.current, maxLength ? value.slice(0, maxLength) : value)
 
       const event = new Event('input', { bubbles: true })
 
@@ -169,6 +170,7 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(
             value={['string', 'number'].includes(typeof props.value) ? props.value!.toString() : ''}
             disabled={disabled}
             readOnly={readOnly}
+            maxLength={maxLength}
             onChange={setValue}
           >
             <input
@@ -185,6 +187,7 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(
               autoComplete="off"
               readOnly={readOnly}
               disabled={disabled}
+              maxLength={maxLength}
               {...props}
             />
           </FieldActionsMenu>

@@ -161,7 +161,7 @@ export const GreyAccountSelect = <N extends TBSServiceName>({
       >
         <RemoveScroll>
           <Command.Root shouldFilter={false}>
-            <Command.Input value={filter} onValueChange={setFilter} />
+            <Command.Input value={filter} maxLength={200} onValueChange={setFilter} />
 
             <Command.List ref={ref} className="max-h-44 overflow-y-auto">
               <Command.Empty>{t('empty')}</Command.Empty>

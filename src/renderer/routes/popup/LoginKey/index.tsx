@@ -125,6 +125,7 @@ export const LoginKeyPage = () => {
         containerClassName="mt-5"
         placeholder={t('inputPlaceholder')}
         value={actionData.text}
+        maxLength={1000}
         pastable
         clearable
         onChange={handleChange}

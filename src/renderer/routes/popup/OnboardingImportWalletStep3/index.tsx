@@ -231,6 +231,7 @@ export const OnboardingImportWalletStep3Page = () => {
               aria-label={t('inputPlaceholder')}
               placeholder={t('inputPlaceholder')}
               value={importActions.actionData.text}
+              maxLength={1000}
               onChange={importActions.handleChange}
               pastable
               clearable

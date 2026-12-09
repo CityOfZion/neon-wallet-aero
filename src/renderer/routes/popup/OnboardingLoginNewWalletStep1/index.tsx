@@ -50,6 +50,7 @@ export const OnboardingLoginNewWalletStep1Page = ({ onSubmit }: TProps) => {
         id="password"
         type="password"
         value={actionData.password}
+        maxLength={PasswordHelper.maximumPasswordLength}
         onChange={handleChange}
         placeholder={t('passwordInputPlaceholder')}
         label={t('passwordInputLabel')}

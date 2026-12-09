@@ -4,6 +4,8 @@ import { AlertErrorBanner } from '@renderer/components/AlertErrorBanner'
 import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
+
 import { useActions } from '@renderer/hooks/useActions'
 import { useModalState } from '@renderer/hooks/useModalRouter'
 
@@ -47,6 +49,7 @@ export const ConfirmPasswordModal = () => {
               label={inputLabel}
               error={!!actionState.errors.password}
               value={actionData.password}
+              maxLength={PasswordHelper.maximumPasswordLength}
               onChange={setDataFromEventWrapper('password')}
               type="password"
             />

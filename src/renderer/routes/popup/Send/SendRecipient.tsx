@@ -211,6 +211,7 @@ export const SendRecipient = ({
               placeholder={t('addressPlaceholder')}
               className="w-full"
               value={recipient.addressInput || ''}
+              maxLength={200}
               errorMessage={isValidAddressOrDomainAddress === false ? t('errors.invalidAddress') : undefined}
               clearable={false}
               pastable
@@ -247,6 +248,7 @@ export const SendRecipient = ({
           <GreyAmountInput
             aria-label={t('amountLabel')}
             value={recipient.amount || ''}
+            maxLength={20}
             onChange={handleChangeAmount}
             disabled={isAmountDisabled}
           >

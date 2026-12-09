@@ -56,6 +56,8 @@ type TLocationState = {
   account?: TAccount
 }
 
+const EXTRA_ID_MAX_LENGTH = 50
+
 const createSwapOrchestrator = (): ISwapOrchestrator => new SwapOrchestrator(BlockchainServiceHelper.bsAggregator)
 
 const isNonNativeStellarToken = (token: TSwapToken) => {
@@ -339,6 +341,7 @@ export const SwapPage = () => {
                     contentClassName="px-4 h-9"
                     containerClassName="w-42"
                     value={state.extraId.value || ''}
+                    maxLength={EXTRA_ID_MAX_LENGTH}
                     onChange={handleChangeExtraIdToReceive}
                   />
                 </ActionStep>
@@ -373,6 +376,7 @@ export const SwapPage = () => {
                   className="w-36"
                   ref={amountInputRef}
                   value={state.amountToUse.value || ''}
+                  maxLength={20}
                   onChange={handleChangeAmountToUse}
                   disabled={!tokenToReceive || state.addressToReceive.valid !== true}
                   loading={state.amountToUse.formatting || state.amountToUse.validating}

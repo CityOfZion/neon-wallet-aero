@@ -4,6 +4,7 @@ import { AlertErrorBanner } from '@renderer/components/AlertErrorBanner'
 import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 import { StyleHelper } from '@renderer/helpers/StyleHelper'
 
 import { useActions } from '@renderer/hooks/useActions'
@@ -72,6 +73,7 @@ export const ConfirmActionContent = ({ onSuccess, onCancel }: TConfirmActionModa
               placeholder={t('inputPlaceholder')}
               error={!!actionState.errors.password}
               value={actionData.password}
+              maxLength={PasswordHelper.maximumPasswordLength}
               onChange={setDataFromEventWrapper('password')}
               type="password"
             />

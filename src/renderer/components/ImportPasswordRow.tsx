@@ -5,6 +5,8 @@ import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { AlertErrorBanner } from '@renderer/components/AlertErrorBanner'
 import { Input } from '@renderer/components/Input'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
+
 import { useActions } from '@renderer/hooks/useActions'
 
 import MdCheck from '@renderer/assets/images/md-check.svg?react'
@@ -60,6 +62,7 @@ export const ImportPasswordRow = ({ account, inputLabel, inputPlaceholder, error
           placeholder={inputPlaceholder}
           type="password"
           value={actionData.password}
+          maxLength={PasswordHelper.maximumPasswordLength}
           onChange={setDataFromEventWrapper('password')}
           onBlur={handleAct(handleSubmit)}
           error={!!actionState.errors.password}
