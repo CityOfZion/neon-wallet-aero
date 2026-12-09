@@ -56,6 +56,9 @@ type TLocationState = {
   account?: TAccount
 }
 
+// Tag/memo format depends on the blockchain and the swap backend does not tell it, so only a generic limit is applied
+const EXTRA_ID_MAX_LENGTH = 100
+
 const createSwapOrchestrator = (): ISwapOrchestrator => new SwapOrchestrator(BlockchainServiceHelper.bsAggregator)
 
 const isNonNativeStellarToken = (token: TSwapToken) => {
@@ -339,6 +342,7 @@ export const SwapPage = () => {
                     contentClassName="px-4 h-9"
                     containerClassName="w-42"
                     value={state.extraId.value || ''}
+                    maxLength={EXTRA_ID_MAX_LENGTH}
                     onChange={handleChangeExtraIdToReceive}
                   />
                 </ActionStep>

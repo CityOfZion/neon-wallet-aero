@@ -340,7 +340,8 @@
       "noAddressesFound": "No addresses found"
     },
     "errors": {
-      "invalidName": "Invalid name"
+      "invalidName": "Invalid name",
+      "nameIsTooLong": "Contact name must be at most {{amount}} characters long"
     }
   },
   "contactAddressForm": {
