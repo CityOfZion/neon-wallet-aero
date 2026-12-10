@@ -38,7 +38,7 @@ export function useBlockchainActions() {
   const { loginSessionRef } = useLoginSessionSelector()
   const { t: tCommon } = useTranslation('common')
   const { t: tHook } = useTranslation('hooks', { keyPrefix: 'useBlockchainActions' })
-  const { wallets } = useWalletsSelector()
+  const { wallets, walletsRef } = useWalletsSelector()
   const { accounts } = useAccountsSelector()
 
   const saveContacts = async (contacts: TContact[]) => {
@@ -80,6 +80,29 @@ export function useBlockchainActions() {
       return newWallet
     },
     [dispatch, loginSessionRef, tCommon]
+  )
+
+  // Returns the standard wallet that was created or imported with the given mnemonic, if there is one
+  const findWalletByMnemonic = useCallback(
+    async (mnemonic: string): Promise<TWallet | undefined> => {
+      if (!loginSessionRef.current) return undefined
+
+      const normalizedMnemonic = BSKeychainHelper.normalizeMnemonic(mnemonic)
+
+      for (const wallet of walletsRef.current) {
+        if (wallet.type !== 'standard' || !wallet.encryptedMnemonic) continue
+
+        const walletMnemonic = await EncryptionHelper.decrypt(
+          wallet.encryptedMnemonic,
+          loginSessionRef.current.encryptedPassword
+        )
+
+        if (BSKeychainHelper.normalizeMnemonic(walletMnemonic) === normalizedMnemonic) return wallet
+      }
+
+      return undefined
+    },
+    [loginSessionRef, walletsRef]
   )
 
   const createStandardAccount = useCallback(
@@ -318,6 +341,7 @@ export function useBlockchainActions() {
   return {
     saveContacts,
     createWallet,
+    findWalletByMnemonic,
     createStandardAccount,
     importAccount,
     importAccounts,
