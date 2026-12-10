@@ -19,7 +19,7 @@ import type { TAccountsToImport } from '@shared/types/blockchain'
 export const ImportPage = () => {
   const { t } = useTranslation('pages', { keyPrefix: 'import' })
   const { modalNavigate } = useModalNavigate()
-  const { createWallet, importAccounts } = useBlockchainActions()
+  const { createWallet, importAccounts, findWalletByMnemonic } = useBlockchainActions()
   const { t: tCommonWallet } = useTranslation('common', { keyPrefix: 'wallet' })
   const navigate = useNavigate()
 
@@ -111,10 +111,15 @@ export const ImportPage = () => {
             type: 'standard',
           }))
 
-          const wallet = await createWallet({
-            name: tCommonWallet('mnemonicWalletName'),
-            mnemonic: value,
-          })
+          // If the mnemonic already belongs to a wallet, the accounts are added to it instead of creating another one
+          let wallet = await findWalletByMnemonic(value)
+
+          if (!wallet) {
+            wallet = await createWallet({
+              name: tCommonWallet('mnemonicWalletName'),
+              mnemonic: value,
+            })
+          }
 
           await importAccounts({ accounts: accountsToImport, wallet })
 
