@@ -53,7 +53,13 @@ export const GreyAmountInput = forwardRef<HTMLInputElement, TProps>(
         )}
         aria-disabled={disabled}
       >
-        <FieldActionsMenu value={value || ''} disabled={disabled} readOnly={readOnly} onChange={onChange}>
+        <FieldActionsMenu
+          value={value || ''}
+          disabled={disabled}
+          readOnly={readOnly}
+          maxLength={maxLength}
+          onChange={onChange}
+        >
           <input
             ref={ref}
             autoFocus={autoFocus}

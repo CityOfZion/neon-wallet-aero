@@ -1,5 +1,6 @@
 export class PasswordHelper {
   static readonly minimumPasswordLength = 4
+  static readonly maximumPasswordLength = 100
 
   static #hasMinimumGoodPasswordLength(password: string) {
     return password.length >= 24

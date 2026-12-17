@@ -106,6 +106,7 @@ const StellarPersistTrustlines = () => {
           type="text"
           inputMode="decimal"
           value={actionData.limit}
+          maxLength={20}
           contentClassName="bg-asphalt px-2"
           errorMessage={actionState.errors.limit}
           compacted

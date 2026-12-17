@@ -7,6 +7,7 @@ import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 
 import { AnalyticsHelper } from '@renderer/helpers/AnalyticsHelper'
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
 import { useActions } from '@renderer/hooks/useActions'
@@ -69,6 +70,7 @@ export const BackupAndRestoreBackupStep1Page = () => {
           label={t('passwordInputLabel')}
           placeholder={t('passwordInputPlaceholder')}
           value={actionData.password}
+          maxLength={PasswordHelper.maximumPasswordLength}
           onChange={setDataFromEventWrapper('password')}
           error={!!actionState.errors.password}
           contentClassName="bg-gray-800"

@@ -147,6 +147,7 @@ export const ImportPage = () => {
           aria-label={t('form.valueLabel')}
           placeholder={t('form.valuePlaceholder')}
           value={actionData.text}
+          maxLength={1000}
           containerClassName="mb-4"
           multiline={actionData.inputType === 'mnemonic'}
           clearable

@@ -177,6 +177,7 @@ export const AccountReceiveSelectionModal = () => {
             <Tabs.Content value="enter-address" className="min-h-0 overflow-y-auto">
               <Input
                 value={actionData.address}
+                maxLength={200}
                 onChange={handleInputAddressChange}
                 name="address"
                 id="address"
@@ -253,6 +254,7 @@ export const AccountReceiveSelectionModal = () => {
                 aria-label={t('searchContactsLabel')}
                 clearable
                 placeholder={t('searchContactsPlaceholder')}
+                maxLength={50}
                 onChange={event => setSearch(event.target.value)}
               />
 

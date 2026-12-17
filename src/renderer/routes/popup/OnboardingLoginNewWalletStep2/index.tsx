@@ -8,6 +8,8 @@ import { useLocation } from 'react-router-dom'
 import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
+
 import { useActions } from '@renderer/hooks/useActions'
 import { useBlockchainActions } from '@renderer/hooks/useBlockchainActions'
 import { useSignup } from '@renderer/hooks/useLogin'
@@ -99,6 +101,7 @@ export const OnboardingLoginNewWalletStep2Page = ({ onSubmit }: TProps) => {
         id="name"
         type="password"
         value={actionData.confirmPassword}
+        maxLength={PasswordHelper.maximumPasswordLength}
         onChange={handleChange}
         placeholder={t('confirmPasswordInputPlaceholder')}
         label={t('confirmPasswordInputLabel')}

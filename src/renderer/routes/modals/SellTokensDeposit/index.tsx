@@ -421,6 +421,7 @@ export const SellTokensDepositModal = () => {
                     contentClassName="pl-3 bg-asphalt"
                     containerClassName="max-w-44"
                     value={actionData.address || ''}
+                    maxLength={200}
                     compacted
                     pastable
                     disabled={isRecipientDisabled}

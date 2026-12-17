@@ -503,6 +503,7 @@ export const Neo3NeoXBridgePage = () => {
                         aria-label={t('form.amountToUseTitle')}
                         className="w-36"
                         value={actionData.amountToUse.value || ''}
+                        maxLength={20}
                         onChange={handleChangeAmountToUse}
                         disabled={isAmountsDisabled}
                         loading={actionData.amountToUse.loading}

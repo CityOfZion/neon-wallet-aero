@@ -11,11 +11,19 @@ type Props = {
   value: string
   disabled?: boolean
   readOnly?: boolean
+  maxLength?: number
   onChange?: (value: string) => void
   children: ReactNode
 }
 
-export const FieldActionsMenu = ({ value, disabled = false, readOnly = false, onChange, children }: Props) => {
+export const FieldActionsMenu = ({
+  value,
+  disabled = false,
+  readOnly = false,
+  maxLength,
+  onChange,
+  children,
+}: Props) => {
   const { t } = useTranslation('components', { keyPrefix: 'fieldActionsMenu' })
 
   const [isPressingCut, startPressCut] = usePressOnce(async () => {
@@ -29,7 +37,9 @@ export const FieldActionsMenu = ({ value, disabled = false, readOnly = false, on
 
   const [isPressingPaste, startPressPaste] = usePressOnce(async () => {
     const text = await ClipboardHelper.read()
-    onChange?.(`${value}${text.trim()}`)
+    const newValue = `${value}${text.trim()}`
+
+    onChange?.(maxLength ? newValue.slice(0, maxLength) : newValue)
   })
 
   const hasValue = value.length > 0

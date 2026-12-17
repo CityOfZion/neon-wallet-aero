@@ -69,6 +69,7 @@ export const ChangePasswordStep1Page = () => {
                 placeholder={t('inputNewPasswordPlaceholder')}
                 onChange={handlePassword}
                 value={actionData.newPassword}
+                maxLength={PasswordHelper.maximumPasswordLength}
                 errorMessage={actionState.errors.newPassword}
                 compacted
                 containerClassName="bg-gray-800"
@@ -89,6 +90,7 @@ export const ChangePasswordStep1Page = () => {
                 placeholder={t('inputCurrentPasswordPlaceholder')}
                 onChange={setDataFromEventWrapper('currentPassword')}
                 value={actionData.currentPassword}
+                maxLength={PasswordHelper.maximumPasswordLength}
                 errorMessage={actionState.errors.currentPassword}
                 compacted
                 containerClassName="bg-gray-800"

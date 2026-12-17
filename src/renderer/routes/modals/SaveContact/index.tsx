@@ -25,7 +25,9 @@ import TbTrash from '@renderer/assets/images/tb-trash.svg?react'
 import type { TModalState } from '@shared/types/modal'
 import type { TContact, TContactAddress } from '@shared/types/store'
 
-type TFormData = {
+const MAX_NAME_LENGTH = 20
+
+type TActionsData = {
   name: string
   addresses: TContactAddress[]
 }
@@ -36,7 +38,7 @@ export const SaveContactModal = () => {
   const { modalNavigate } = useModalNavigate()
   const { saveContacts } = useBlockchainActions()
 
-  const { actionData, actionState, handleAct, setData, setDataFromEventWrapper, setError } = useActions<TFormData>({
+  const { actionData, actionState, handleAct, setData, setDataFromEventWrapper, setError } = useActions<TActionsData>({
     name: contact?.name || '',
     addresses: contact?.addresses || addresses || [],
   })
@@ -78,13 +80,18 @@ export const SaveContactModal = () => {
     })
   }
 
-  const handleSubmit = async (data: TFormData) => {
+  const handleSubmit = async (data: TActionsData) => {
     if (isDisabled) return
 
     const nameTrimmed = data.name.trim()
 
     if (!nameTrimmed.length) {
       setError('name', t('errors.invalidName'))
+      return
+    }
+
+    if (nameTrimmed.length > MAX_NAME_LENGTH) {
+      setError('name', t('errors.nameIsTooLong', { length: MAX_NAME_LENGTH }))
       return
     }
 
@@ -109,6 +116,7 @@ export const SaveContactModal = () => {
               label={t('nameInputLabel')}
               clearable
               value={actionData.name}
+              maxLength={MAX_NAME_LENGTH}
               errorMessage={actionState.errors.name}
               onChange={setDataFromEventWrapper('name')}
               placeholder={t('nameInputPlaceholder')}

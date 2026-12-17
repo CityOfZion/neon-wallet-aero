@@ -7,6 +7,8 @@ import { AlertErrorBanner } from '@renderer/components/AlertErrorBanner'
 import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
+
 import { useActions } from '@renderer/hooks/useActions'
 import { useNeonBackupFile } from '@renderer/hooks/useNeonBackupFile'
 
@@ -67,6 +69,7 @@ export const BackupAndRestoreRestoreStep2Page = () => {
             placeholder={t('inputPlaceholder')}
             type="password"
             value={actionData.password}
+            maxLength={PasswordHelper.maximumPasswordLength}
             onChange={setDataFromEventWrapper('password')}
             autoFocus
           />

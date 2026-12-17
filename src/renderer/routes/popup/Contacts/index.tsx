@@ -81,6 +81,7 @@ export const ContactsPage = () => {
           aria-label={t('searchContactsLabel')}
           clearable
           placeholder={t('searchContactsPlaceholder')}
+          maxLength={50}
           onChange={event => setSearch(event.target.value)}
         />
 

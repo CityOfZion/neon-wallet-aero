@@ -80,6 +80,7 @@ export const TransactionMemoActionStep = ({ className, service, memo, disabled, 
         <Input
           id="memo"
           value={value}
+          maxLength={50}
           placeholder={t('placeholder')}
           className="w-full"
           errorMessage={isInvalid ? t('invalidMemo') : errorMessage}

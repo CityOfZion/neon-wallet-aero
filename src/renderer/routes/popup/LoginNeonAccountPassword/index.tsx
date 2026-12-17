@@ -7,6 +7,8 @@ import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 import { Link } from '@renderer/components/Link'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
+
 import { useActions } from '@renderer/hooks/useActions'
 import { useLogin } from '@renderer/hooks/useLogin'
 import { useHasLoginControlSelector } from '@renderer/hooks/useUtilitySelector'
@@ -62,6 +64,7 @@ export const LoginNeonAccountPasswordPage = () => {
           placeholder={t('passwordInputPlaceholder')}
           type="password"
           value={actionData.password}
+          maxLength={PasswordHelper.maximumPasswordLength}
           onChange={handleChangePassword}
           errorMessage={actionState.errors.password}
           autoFocus

@@ -155,7 +155,7 @@ export const GreyTokenSelect = <T extends TGreyTokenSelectToken>({
       <Popover.Content className="w-48 max-w-48 min-w-48 bg-transparent" align="end" sideOffset={sideOffset}>
         <RemoveScroll>
           <Command.Root shouldFilter={false}>
-            <Command.Input value={filter} onValueChange={setFilter} />
+            <Command.Input value={filter} maxLength={50} onValueChange={setFilter} />
 
             <Command.List ref={parentRef} className="max-h-44">
               <Command.Empty>{t('empty')}</Command.Empty>

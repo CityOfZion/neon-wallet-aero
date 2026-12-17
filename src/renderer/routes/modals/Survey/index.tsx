@@ -119,6 +119,7 @@ export const SurveyModal = () => {
                 label={t('detailsInputLabel')}
                 placeholder={t('detailsInputPlaceholder')}
                 value={actionData.description}
+                maxLength={500}
                 onChange={setDataFromEventWrapper('description')}
                 className="max-h-40 min-h-40 overflow-y-auto"
               />
