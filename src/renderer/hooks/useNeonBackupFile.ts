@@ -27,7 +27,7 @@ import { useWalletsSelector } from './useWalletSelector'
 
 export const useNeonBackupFile = () => {
   const { t } = useTranslation('hooks', { keyPrefix: 'useNeonBackupFile' })
-  const { createWallet, importAccounts, saveContacts } = useBlockchainActions()
+  const { createWallet, findWalletByMnemonic, importAccounts, saveContacts } = useBlockchainActions()
   const { doesAccountExist } = useAccountUtils()
 
   const validateAndParseFile = async (
@@ -118,8 +118,13 @@ export const useNeonBackupFile = () => {
       if (generatedData.contacts) await saveContacts(generatedData.contacts)
 
       const promises = generatedData.wallets.map(async walletData => {
-        const newWallet = await createWallet(walletData)
-        await importAccounts({ wallet: newWallet, accounts: walletData.accounts })
+        let wallet = walletData.mnemonic ? await findWalletByMnemonic(walletData.mnemonic) : null
+
+        if (!wallet) {
+          wallet = await createWallet(walletData)
+        }
+
+        await importAccounts({ wallet, accounts: walletData.accounts })
       })
 
       await Promise.allSettled(promises)
