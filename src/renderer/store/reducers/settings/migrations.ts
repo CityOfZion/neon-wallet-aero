@@ -21,7 +21,6 @@ export const settingsMigrations = {
       ...state.data,
       customNetworks: {
         neo3: [],
-        neoLegacy: [],
         ethereum: [],
         neox: [],
         bitcoin: [],
@@ -47,4 +46,25 @@ export const settingsMigrations = {
       },
     },
   }),
+  3: (state: any) => {
+    const { neoLegacy: _network, ...selectedNetworkByBlockchain } = state.data.selectedNetworkByBlockchain || {}
+    const { neoLegacy: _customNetworks, ...customNetworks } = state.data.customNetworks || {}
+    const { selectedWallet, selectedAccount } = state.data
+
+    return {
+      ...state,
+      data: {
+        ...state.data,
+        selectedNetworkByBlockchain,
+        customNetworks,
+        selectedWallet: selectedWallet
+          ? {
+              ...selectedWallet,
+              accounts: (selectedWallet.accounts || []).filter((account: any) => account.blockchain !== 'neoLegacy'),
+            }
+          : undefined,
+        selectedAccount: selectedAccount?.blockchain === 'neoLegacy' ? undefined : selectedAccount,
+      },
+    }
+  },
 }
