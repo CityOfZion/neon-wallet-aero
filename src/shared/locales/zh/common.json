@@ -39,7 +39,6 @@
   },
   "blockchain": {
     "neo3": "Neo 3",
-    "neoLegacy": "Neo 旧版",
     "ethereum": "以太坊",
     "neox": "Neo X",
     "polygon": "Polygon",

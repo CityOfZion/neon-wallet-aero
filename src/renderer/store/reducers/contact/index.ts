@@ -1,11 +1,12 @@
 import type { CaseReducerActions } from '@reduxjs/toolkit'
 import { createSlice } from '@reduxjs/toolkit'
 import type { PersistConfig } from 'redux-persist'
-import persistReducer from 'redux-persist/es/persistReducer'
+import { createMigrate, persistReducer } from 'redux-persist'
 import { localStorage } from 'redux-persist-webextension-storage'
 
 import type { TContact, TContactEncryptedAddress } from '@shared/types/store'
 
+import { contactMigrations } from './migrations'
 import { contactSliceReducers } from './reducer'
 
 export type TContactReducer = {
@@ -22,6 +23,8 @@ export function getContactReducer() {
   const contactReducerConfig: PersistConfig<TContactReducer> = {
     key: 'contactReducer',
     storage: localStorage,
+    version: 0,
+    migrate: createMigrate(contactMigrations),
   }
 
   const contactSlice = createSlice({

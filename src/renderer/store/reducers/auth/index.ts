@@ -38,7 +38,7 @@ export function getAuthReducer() {
     key: 'authReducer',
     storage: localStorage,
     blacklist: ['memoryData'],
-    version: 1,
+    version: 2,
     migrate: createMigrate(authMigrations),
   }
 
