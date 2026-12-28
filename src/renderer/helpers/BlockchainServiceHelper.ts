@@ -34,29 +34,19 @@ export class BlockchainServiceHelper {
   static async setup() {
     if (this.bsAggregator) return
 
-    const [
-      { BSAggregator },
-      { BSNeo3 },
-      { BSNeoLegacy },
-      { BSNeoX },
-      { BSBitcoin },
-      { BSEthereum },
-      { BSSolana },
-      { BSStellar },
-    ] = await Promise.all([
-      import('@cityofzion/bs-multichain'),
-      import('@cityofzion/bs-neo3'),
-      import('@cityofzion/bs-neo-legacy'),
-      import('@cityofzion/bs-neox'),
-      import('@cityofzion/bs-bitcoin'),
-      import('@cityofzion/bs-ethereum'),
-      import('@cityofzion/bs-solana'),
-      import('@cityofzion/bs-stellar'),
-    ])
+    const [{ BSAggregator }, { BSNeo3 }, { BSNeoX }, { BSBitcoin }, { BSEthereum }, { BSSolana }, { BSStellar }] =
+      await Promise.all([
+        import('@cityofzion/bs-multichain'),
+        import('@cityofzion/bs-neo3'),
+        import('@cityofzion/bs-neox'),
+        import('@cityofzion/bs-bitcoin'),
+        import('@cityofzion/bs-ethereum'),
+        import('@cityofzion/bs-solana'),
+        import('@cityofzion/bs-stellar'),
+      ])
 
     const services = await Promise.all([
       Promise.resolve(new BSNeo3(undefined, this.#getHardwareWalletTransport.bind(this))),
-      Promise.resolve(new BSNeoLegacy(undefined, this.#getHardwareWalletTransport.bind(this))),
       Promise.resolve(new BSNeoX(undefined, this.#getHardwareWalletTransport.bind(this))),
       Promise.resolve(new BSStellar(undefined, this.#getHardwareWalletTransport.bind(this))),
       Promise.resolve(
