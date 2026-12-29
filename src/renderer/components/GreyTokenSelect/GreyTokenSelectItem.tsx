@@ -22,9 +22,10 @@ const defaultTokenImageUrl = `${ConstantsURLHelper.neonIconsUrl}/tokens/default-
 
 export const GreyTokenSelectItem = ({ token, blockchain, textClassName }: TProps) => {
   const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
-  const { network } = token
-  const blockchainName = blockchain ? tCommonBlockchain(blockchain) : network
-  const defaultImageUrl = `${ConstantsURLHelper.neonIconsUrl}/tokens/${blockchain || network}/${token.hash}.png`
+
+  const blockchainName = blockchain || token.network || token.chain
+  const blockchainLabel = blockchain ? tCommonBlockchain(blockchain, { defaultValue: blockchainName }) : blockchainName
+  const defaultImageUrl = `${ConstantsURLHelper.neonIconsUrl}/tokens/${blockchainName}/${token.hash}.png`
 
   const [img, setImg] = useState(defaultImageUrl)
 
@@ -46,7 +47,7 @@ export const GreyTokenSelectItem = ({ token, blockchain, textClassName }: TProps
 
       <span className="flex min-w-0 grow items-center">
         <Tooltip
-          title={blockchainName ? `${token.symbol} | ${blockchainName}` : ''}
+          title={blockchainLabel ? `${token.symbol} | ${blockchainLabel}` : ''}
           contentProps={{ className: 'uppercase' }}
         >
           <span
@@ -56,7 +57,7 @@ export const GreyTokenSelectItem = ({ token, blockchain, textClassName }: TProps
             )}
           >
             <span className="text-white">{StringHelper.truncate(token.symbol, 4)}</span>
-            {blockchainName && <span className="text-gray-100">{` | ${blockchainName}`}</span>}
+            {blockchainLabel && <span className="text-gray-100">{` | ${blockchainLabel}`}</span>}
           </span>
         </Tooltip>
       </span>
